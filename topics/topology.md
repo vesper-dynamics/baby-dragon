@@ -15,6 +15,7 @@ Follow dependency direction from the application to the smaller libraries it use
 | Process | CLI and search, plus UI, theme and terminal for the default `tui` feature |
 | CLI, Praxis, search, terminal and theme | No local dependencies |
 | Synweft | Collaboration, editor, Git and GUI |
+| Spool | Git, search, terminal, theme and UI |
 | GUI | Theme |
 | Collaboration and Git | No local dependencies |
 
