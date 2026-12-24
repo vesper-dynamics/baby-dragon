@@ -1,6 +1,6 @@
 # Native graphical applications
 
-Share GPUI window setup and visual roles across desktop views.
+Share GPUI window setup and visual roles across desktop views. Start with the [framework guide](../../bd-gui/README.md#build-a-native-application).
 
 Start at `bd-gui/src/lib.rs`. Run `./scripts/check` from bd-gui. A button carries a label and visual state. The application supplies actions, keyboard routing and lifecycle. Keep GPUI out of editor, Git and collaboration APIs.
 

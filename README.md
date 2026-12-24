@@ -4,7 +4,22 @@ Baby Dragon is a family of Rust projects for a Linux computer that people and AI
 
 This repository is the map. Its parent holds separate Git checkouts. The shell and utilities build without the map. No background service or account is required.
 
-For the latest development build, read the [verification record](HANDOFF.md). To try the shell, start with [Weft](../weft/README.md#build-and-start). For a new application, choose an [editing model](../bd-editor/README.md#document-integration) and a [terminal interface](../bd-ui/docs/framework.md#choosing-the-smallest-interface).
+For the latest development build, read the [verification record](HANDOFF.md). To try the shell, start with [Weft](https://github.com/vesper-dynamics/weft#build-and-start).
+
+## Designed for AI-led development
+
+We believe developing software with AI agents will become the default. We designed every Baby Dragon repository from the ground up for AI agents to develop and maintain. Humans set the direction, decide what behavior they want, and review changes. Agents should be able to find the owner of a behavior, read its contract, make a focused change, and verify it from the checkout.
+
+Each repository gives contributors a narrow starting point in `AGENTS.md`, explicit interfaces, and reproducible checks. The integration map shows how to follow a behavior across repositories and records the exact sibling revisions tested together. Humans and agents use the same [contributor guide](CONTRIBUTING.md).
+
+## Interface frameworks
+
+| Build | Start here | Running example |
+| --- | --- | --- |
+| Terminal application | [`bd-ui` framework guide](https://github.com/vesper-dynamics/bd-ui/blob/main/docs/framework.md) for Ratatui layouts, widgets, typed input, and incremental rendering. [`bd-terminal`](https://github.com/vesper-dynamics/bd-terminal) handles terminal I/O and screen lifecycle. | [Spool](https://github.com/vesper-dynamics/spool) for Git and inline diffs. [bd-showcase](https://github.com/vesper-dynamics/bd-showcase) for reusable widgets. |
+| Native graphical application | [`bd-gui` framework guide](https://github.com/vesper-dynamics/bd-gui#build-a-native-application) for GPUI window setup, labeled controls, panel layout, and semantic colors. The application owns focus, actions, and transitions. | [Synweft](https://github.com/vesper-dynamics/synweft) for editor, conversation, and Git views. |
+
+Both frameworks use the visual roles in [`bd-theme`](https://github.com/vesper-dynamics/bd-theme). Keep editing, Git, and collaboration logic in their domain crates so a terminal and a graphical app can use the same operations. Spool and Synweft both use [`bd-git`](https://github.com/vesper-dynamics/bd-git) for Git and in-place diffs.
 
 ## Try Synweft
 

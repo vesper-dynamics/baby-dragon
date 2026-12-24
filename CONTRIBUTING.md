@@ -2,9 +2,15 @@
 
 Keep sibling directories under a common parent. The outer directory is a container. This overview occupies the inner baby-dragon directory. Each Rust project has a separate Cargo root and lockfile. Rust 1.100.1, Rustfmt, Clippy, a linker and Python 3.11 or later are used on Linux x86_64.
 
+## Work with an agent
+
+The [AI-led development approach](README.md#designed-for-ai-led-development) applies across the project family. Give the agent a behavior to change, a concrete success condition, and the scope it may edit. Start with a topic from `./scripts/guide --find TERM` and read the owning repository's `AGENTS.md` and `HANDOFF.md`.
+
+Reproduce the behavior with a focused check, then read the public interface and its callers. Keep edits in the owning crate and exercise a real consumer when a shared contract changes. Record the commands and observed results so the person reviewing the change or the next agent can reproduce them.
+
 ## Narrow checkout
 
-`./scripts/guide --deps bd-process` prints the manifests needed in this layout, dependencies first. Full validation requires all siblings. The utility can be built without Weft, and Weft needs neither the utility nor its CLI framework. There is no published registry or remote assumed here.
+`./scripts/guide --deps bd-process` prints the manifests needed in this layout, dependencies first. Full validation requires all siblings. The utility can be built without Weft, and Weft needs neither the utility nor its CLI framework. The development crates resolve their Baby Dragon dependencies through sibling checkouts.
 
 ```sh
 ./scripts/guide --find receipt
