@@ -12,7 +12,7 @@ LIMIT = 4096
 PROJECTS = (
     "bd-agent", "bd-cli", "bd-context", "bd-editor", "bd-praxis", "bd-process",
     "bd-provider", "bd-search", "bd-showcase", "bd-terminal", "bd-theme", "bd-ui", "weft",
-    "bd-collaboration", "bd-git", "bd-gui", "synweft",
+    "bd-collaboration", "bd-git", "bd-gui", "synweft", "spool",
 )
 TOPICS = (*PROJECTS, "applications", "evidence", "submission", "topology", "utility")
 
@@ -59,7 +59,7 @@ def check():
     """Validate source pointers and local links without fetching anything."""
     for name in TOPICS:
         body = topic(name)
-        for target in re.findall(r"`((?:bd-[a-z]+|weft|synweft)/[a-zA-Z0-9_./-]+)`", body):
+        for target in re.findall(r"`((?:bd-[a-z]+|weft|synweft|spool)/[a-zA-Z0-9_./-]+)`", body):
             path = ROOT / target
             if path.resolve() != path or not path.is_file():
                 raise ValueError(f"stale pointer in {name}: {target}")
