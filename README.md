@@ -1,0 +1,80 @@
+# Baby Dragon
+
+Baby Dragon is a family of Rust projects for a Linux computer that people and AI can work on together. Today you can run a shell, inspect processes and reuse the libraries below. Ordinary commands, collaborative editing, search and manual plans work with inference disabled.
+
+This repository is the map. Its parent holds separate Git checkouts. The shell and utilities build without the map. No background service or account is required.
+
+For the latest development build, read the [verification record](HANDOFF.md). To try the shell, start with [Weft](../weft/README.md#build-and-start). For a new application, choose an [editing model](../bd-editor/README.md#document-integration) and a [terminal interface](../bd-ui/docs/framework.md#choosing-the-smallest-interface).
+
+## Try Synweft
+
+Run `(cd ../synweft && cargo run --locked)` on a Linux desktop to try [First light](../synweft/README.md). A local space holds project folders and tabs. Each draft keeps its own conversation. Ctrl+2 expands the sidebar discussion and F11 focuses the editor. Select a passage, press Ctrl+L and post a local note. After editing above it, click its reference. Add `-- --project . --file README.md --repo .` to open a local draft and read Git status once. Ctrl+S saves a new copy. The [interaction guide](../synweft/docs/interface.md) shows the running application.
+
+Use `./scripts/guide --deps synweft` for the checkout list. Read [the workspace decision](docs/decisions/0003-synweft.md) for ownership and [the task route](topics/synweft.md) to trace a review through the libraries.
+
+## Find one place to start
+
+Run these commands from this repository with Python 3.11 or later. Each topic is a short, standalone reading guide. The guide never reads logs, calls a model or executes the commands it displays.
+
+```sh
+./scripts/guide
+./scripts/guide --find verification
+./scripts/guide bd-editor
+./scripts/guide applications
+./scripts/guide --deps weft
+./scripts/guide --check
+```
+
+For a change spanning applications, read one workflow. [Shell submission](topics/submission.md) follows a proposal through human review. [Local context](topics/evidence.md) follows evidence to a model. [Command design](topics/utility.md) follows a process query to JSON. [Terminal applications](topics/applications.md) traces a live, searchable table from input to screen and back to the shell. [Project boundaries](topics/topology.md) explains the dependency direction.
+
+## Current projects
+
+| Repository | Responsibility | Start here |
+| --- | --- | --- |
+| [Synweft](../synweft/README.md) | Edit a local draft, discuss a passage and review an example change. | [src/workspace.rs](../synweft/src/workspace.rs) |
+| [bd-collaboration](../bd-collaboration/README.md) | Keep attributed messages and review decisions in an embedded journal. | [src/lib.rs](../bd-collaboration/src/lib.rs) |
+| [bd-git](../bd-git/README.md) | Inspect an explicit Git worktree through gix. | [src/lib.rs](../bd-git/src/lib.rs) |
+| [bd-gui](../bd-gui/README.md) | Share GPUI window defaults, controls and semantic colors. | [src/lib.rs](../bd-gui/src/lib.rs) |
+| [bd-search](../bd-search/README.md) | Rank borrowed text with bounded queries and stable results. | [src/query.rs](../bd-search/src/query.rs) |
+| [bd-editor](../bd-editor/README.md) | Edit replicated commands and shared documents with human and assistant contributions. | [src/buffer/proposal.rs](../bd-editor/src/buffer/proposal.rs) |
+| [bd-praxis](../bd-praxis/README.md) | Track revisions, attempts and evidence for a goal. | [src/verification.rs](../bd-praxis/src/verification.rs) |
+| [bd-context](../bd-context/README.md) | Select evidence and assemble requests within explicit budgets. | [src/context/chat.rs](../bd-context/src/context/chat.rs) |
+| [bd-provider](../bd-provider/README.md) | Validate model profiles and transport local or explicit external requests. | [src/settings.rs](../bd-provider/src/settings.rs) |
+| [bd-agent](../bd-agent/README.md) | Coordinate local tool rounds, worker selection and reviewed proposals. | [src/host.rs](../bd-agent/src/host.rs) |
+| [bd-terminal](../bd-terminal/README.md) | Own a prompt or alternate screen, decode keys and restore terminal state. | [src/lib.rs](../bd-terminal/src/lib.rs) |
+| [bd-theme](../bd-theme/README.md) | Provide stable visual roles independently of the renderer. | [src/lib.rs](../bd-theme/src/lib.rs) |
+| [bd-ui](../bd-ui/README.md) | Compose applications with reusable surfaces, typed input, text views, charts and data grids. | [src/lib.rs](../bd-ui/src/lib.rs) |
+| [bd-cli](../bd-cli/README.md) | Parse verbs, validate options and supply completion, help and JSON discovery. | [src/lib.rs](../bd-cli/src/lib.rs) |
+| [bd-showcase](../bd-showcase/README.md) | Run a shared editor, live synthetic monitor and widget gallery. | [src/view.rs](../bd-showcase/src/view.rs) |
+| [bd-process](../bd-process/README.md) | Inspect Linux processes in a live terminal or as plain text and JSON. | [src/lib.rs](../bd-process/src/lib.rs) |
+| [weft](../weft/README.md) | Run a persistent Brush shell with a collaborative prompt and optional assistance. | [shell/src/editor/submission.rs](../weft/shell/src/editor/submission.rs) |
+
+## Build your own application
+
+Run `(cd ../bd-showcase && cargo run --release --locked)` for the [gallery](topics/bd-showcase.md). Press `0` from Overview to compare animated indicators and `c` on any page for sample code. Read the [small downstream program](scripts/downstream.rs) to exercise the six packaged libraries together without a shell. Run `python3 scripts/downstream-test.py` with a populated Cargo cache and Python 3.12+ to verify the packaged crates. This uses a temporary local patch for unpublished versions.
+
+## Run something
+
+Clone the repositories side by side from an empty parent directory.
+
+```sh
+(
+    set -e
+    git clone https://github.com/vesper-dynamics/baby-dragon.git
+    for repo in $(baby-dragon/scripts/guide --projects); do
+        git clone "https://github.com/vesper-dynamics/$repo.git"
+    done
+)
+cd baby-dragon
+./scripts/guide --revisions
+```
+
+Use the pinned Rust compiler, a Linux linker and the locked Cargo dependencies. With a populated Cargo cache add `CARGO_NET_OFFLINE=true`.
+
+```sh
+(cd ../bd-process && cargo run --locked --bin bdprocess -- list --sort memory --limit 5)
+(cd ../bd-process && cargo run --locked --bin bdprocess -- tui)
+(cd ../weft && cargo run --locked -p weft-shell --no-default-features -- --clean)
+```
+
+Read [the checkpoint](HANDOFF.md) for verification gaps, [the roadmap](ROADMAP.md) for future work or [the contributor guide](CONTRIBUTING.md) to change a project. This is a development checkpoint. A bootable distribution, desktop and continuous activity service remain future ideas.

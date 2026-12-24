@@ -1,0 +1,26 @@
+#!/bin/sh
+# Verify the catalog first. Continue after a project failure to expose all gaps.
+set -eu
+cd "$(dirname "$0")/.."
+./scripts/guide --check
+python3 -m unittest discover -s tests
+
+case "${1:-}" in
+    "") exit 0 ;;
+    --all) ;;
+    *) echo "Usage: ./scripts/check [--all]" >&2; exit 2 ;;
+esac
+
+failed=""
+projects=$(./scripts/guide --projects)
+for repo in $projects; do
+    echo "Checking $repo"
+    (cd "../$repo" && ./scripts/check) || failed="$failed $repo"
+done
+echo "Checking isolated Cargo archives"
+python3 scripts/downstream-test.py || failed="$failed downstream"
+
+if [ -n "$failed" ]; then
+    echo "Failed projects:$failed" >&2
+    exit 1
+fi

@@ -1,0 +1,17 @@
+# Theme · bd-theme
+
+Provide stable visual roles independently of the renderer.
+
+Theme::ALL lists five identities. Vesper is the default. resolve(true) yields Mono. colors returns optional indexed foreground, background, selection, accent, highlight, muted and alert values. A renderer supplies typography and emphasis.
+
+**Preserve this.** Keep saved lowercase theme identifiers stable. Monochrome must convey selection and errors without color. Never overwrite the saved theme to satisfy a temporary environment override.
+
+From the parent directory, open `bd-theme/AGENTS.md`, then `bd-theme/src/lib.rs` and `bd-theme/src/lib.rs`. Check with `(cd bd-theme && ./scripts/check)`.
+
+**Open work.** Check light and dark palette contrast on physical terminals with remapped palettes and in monochrome.
+
+Use `bd-theme/src/roles.rs` for stable names, runtime switching and paint roles. FocusMatch combines focus and underline. Resolve monochrome at draw time.
+
+Use `bd-theme/src/design.rs` to resolve 30 roles, `bd-theme/src/color.rs` for downgrades or contrast and `bd-theme/src/files.rs` for optional JSON or TOML overrides. `paper` is a light Design. Keep the saved five Theme identifiers stable. Test changes with `bd-theme/examples/dusk.toml` and gallery reload.
+
+For focused validation, use State::role. Check editor and emphasis overrides in `bd-theme/src/files.rs` with the files feature.
