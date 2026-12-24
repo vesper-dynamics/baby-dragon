@@ -1,0 +1,139 @@
+#!/usr/bin/env python3
+"""Read one trusted topic, inspect declared siblings or check documentation."""
+import argparse
+from pathlib import Path
+import re
+import subprocess
+import tomllib
+
+HOME = Path(__file__).resolve().parents[1]
+ROOT = HOME.parent
+LIMIT = 4096
+PROJECTS = (
+    "bd-agent", "bd-cli", "bd-context", "bd-editor", "bd-praxis", "bd-process",
+    "bd-provider", "bd-search", "bd-showcase", "bd-terminal", "bd-theme", "bd-ui", "weft",
+    "bd-collaboration", "bd-git", "bd-gui", "synweft",
+)
+TOPICS = (*PROJECTS, "applications", "evidence", "submission", "topology", "utility")
+
+
+def topic(name):
+    """Only allow registered short documents, without traversing symlinks."""
+    if name not in TOPICS:
+        raise ValueError("unknown topic")
+    path = HOME / "topics" / f"{name}.md"
+    if path.resolve() != path or not path.is_file():
+        raise ValueError(f"missing or redirected topic: {name}")
+    with path.open("rb") as stream:
+        data = stream.read(LIMIT + 1)
+    if len(data) > LIMIT:
+        raise ValueError(f"split {name} into smaller topics")
+    return data.decode("utf-8")
+
+
+def dependencies(name, active=()):
+    """Resolve the checkout set, including optional and test dependencies."""
+    if name in active or name not in PROJECTS:
+        raise ValueError(f"cyclic or unknown project: {name}")
+    manifest = ROOT / name / "Cargo.toml"
+    if manifest.resolve() != manifest:
+        raise ValueError(f"unexpected manifest location: {name}")
+    with manifest.open("rb") as stream:
+        data = tomllib.load(stream)
+    if data["package"]["name"] != name:
+        raise ValueError(f"package name mismatch: {name}")
+
+    result = {}
+    for dep, spec in data["workspace"]["dependencies"].items():
+        if isinstance(spec, dict) and "path" in spec:
+            if dep == name and spec["path"] == ".":
+                continue
+            if spec["path"] != f"../{dep}":
+                raise ValueError(f"review path dependency: {name} -> {dep}")
+            result.update(dependencies(dep, (*active, name)))
+    result[name] = None
+    return result
+
+
+def check():
+    """Validate source pointers and local links without fetching anything."""
+    for name in TOPICS:
+        body = topic(name)
+        for target in re.findall(r"`((?:bd-[a-z]+|weft|synweft)/[a-zA-Z0-9_./-]+)`", body):
+            path = ROOT / target
+            if path.resolve() != path or not path.is_file():
+                raise ValueError(f"stale pointer in {name}: {target}")
+    for name in PROJECTS:
+        dependencies(name)
+        for filename in ("Cargo.lock", "scripts/check", "rust-toolchain.toml"):
+            if not (ROOT / name / filename).is_file():
+                raise ValueError(f"missing {name}/{filename}")
+    for repo in [HOME, *(ROOT / n for n in PROJECTS)]:
+        for filename in ("README.md", "AGENTS.md", "HANDOFF.md", "LICENSE",
+                         "CONTRIBUTING.md", "SECURITY.md", "ROADMAP.md", "CHANGELOG.md"):
+            if not (repo / filename).is_file():
+                raise ValueError(f"missing {repo.name}/{filename}")
+        for page in [*repo.glob("*.md"), *(repo / "docs").rglob("*.md")]:
+            for link in re.findall(r"\]\(([^)\s]+)\)", page.read_text(encoding="utf-8")):
+                if "://" in link:
+                    continue
+                path = (page.parent / link.partition("#")[0]).resolve()
+                if not path.is_relative_to(ROOT) or not path.exists():
+                    raise ValueError(f"broken link in {page}: {link}")
+    print(f"{len(TOPICS)} topics, {len(PROJECTS)} projects, local links and checkout graph passed")
+
+
+def revisions():
+    """Compare sibling Git heads with the recorded integration checkpoint."""
+    with (HOME / "revisions.toml").open("rb") as stream:
+        pins = tomllib.load(stream)["revisions"]
+    if set(pins) != set(PROJECTS):
+        raise ValueError("incomplete revision set")
+    changed = []
+    for name in PROJECTS:
+        git = ["git", "-C", str(ROOT / name)]
+        head = subprocess.check_output([*git, "rev-parse", "HEAD"], text=True).strip()
+        dirty = subprocess.check_output([*git, "status", "--porcelain"])
+        if head != pins[name] or dirty:
+            changed.append(name)
+    if changed:
+        raise ValueError("changed since checkpoint: " + ", ".join(changed))
+    print(f"All {len(pins)} project revisions match the checkpoint and are clean")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("name", nargs="?", choices=TOPICS)
+    mode.add_argument("--find", metavar="TEXT")
+    mode.add_argument("--deps", choices=PROJECTS)
+    mode.add_argument("--projects", action="store_true", help="all projects in dependency order")
+    mode.add_argument("--check", action="store_true")
+    mode.add_argument("--revisions", action="store_true")
+    args = parser.parse_args()
+    if args.check:
+        check()
+    elif args.revisions:
+        revisions()
+    elif args.projects:
+        # Include even independent libraries without a current application.
+        ordered = {}
+        for name in PROJECTS:
+            ordered.update(dependencies(name))
+        print(*ordered, sep="\n")
+    elif args.deps:
+        print(*dependencies(args.deps), sep="\n")
+    elif args.name:
+        print(topic(args.name), end="")
+    else:
+        for name in TOPICS:
+            body = topic(name)
+            if not args.find or args.find.casefold() in (name + " " + body).casefold():
+                print(f"{name:16} {body.splitlines()[2]}")
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except (KeyError, ValueError, OSError, subprocess.CalledProcessError) as error:
+        raise SystemExit(str(error)) from error

@@ -1,0 +1,150 @@
+# Integration checkpoint · 0.5.0-dev
+
+**Development only.** All seventeen sibling revisions are recorded in [revisions.toml](revisions.toml). Work remains local on main.
+
+The stabilization pass verified `./scripts/check --all` at the new pins, including the six-archive consumer. Weft passed `./scripts/check --release` in default and standalone profiles, the synthetic release recording, and the foreground `bdprocess` and `bdshowcase` handoffs. Physical desktop input, real dialogs and live models were outside this pass.
+
+## Synweft · One conversation per draft
+
+Opening a draft from a relative project folder now selects its existing tab. `cargo test --locked relative_project_entries_match_open_draft_paths` reproduces the former path mismatch and checks that the explorer and the imported draft agree.
+
+Try `(cd ../synweft && env -u DISPLAY cargo run --locked -- --project . --file README.md --repo .)` on Wayland. Open a file in Projects, select a phrase and press Ctrl+L to write in the sidebar. Ctrl+2 expands the same conversation. Return to the editor with Esc. Switch tabs with Ctrl+Tab. F11 hides the panels and tabs. Git is a closed panel showing status at launch. Ctrl+S saves the active draft to a new path. Conversations end with the session.
+
+[Synweft](../synweft/HANDOFF.md) keeps separate journals and anchored passages in each tab. Only the example has a proposal and it still needs explicit approval on the exact revision. bd-editor provides basic Code, Vim and Helix commands. Weft indexes them under document-keys. bd-gui requests Linux client decorations and supplies labelled icon buttons, grips and panel sizing.
+
+`./scripts/check --all` passed including the six-archive consumer after adding the Weft index entry. Synweft passed eleven headless tests. A background layer on the workstation Wayland compositor used software Vulkan with DISPLAY unset. Synthetic input exercised hit testing, marked text and note retention across tabs. Private X11 tested project browsing, tab switching, panel resizing, keymaps, sidebar input, anchored return, review, clipboard and a simulated save picker.
+
+Run [the workstation checks](../synweft/docs/interface.md#workstation-checks) for ordinary Wayland decorations, physical input, GPU rendering, real dialogs and assistive technology. GPUI 0.3.0 includes Windows and macOS backends. Only Linux was built. Recovery, in-place saving, model access and connected peers remain open.
+
+## Animated gallery
+
+Run `(cd ../bd-showcase && cargo run --release --locked -- run --page Spinners)`. Space pauses all eight loops and the reflected scanner. [bd-ui](../bd-ui/HANDOFF.md) handles ASCII, monochrome trails and reduced motion. [bd-showcase](../bd-showcase/HANDOFF.md) supplies the clock. Weft’s archive notices now include the spinner credits.
+
+`./scripts/check --all`, the release gallery PTY and both Weft release archive round trips passed. The gallery fit 42 × 12. A separate PTY probe confirmed quiet output on pause and focus loss. Check actual font coverage and motion in Kwi. The earlier release suite below refers to the preceding checkpoint.
+
+## Previous checkpoint
+
+- [Weft](../weft/HANDOFF.md) now states whether a settings action writes a file and which settings take effect. Every visible completion menu consumes Enter to choose. A directory stays editable until an explicit submission. There is no implicit change of directory.
+- The native Kwi path hides the prompt badge while a panel has focus. A 92 → 85 → 92 column replay in libghostty-vt preserved the parked styled grid, cursor and scrollback, then restored the original prompt. Check physical resizing and scaling on the workstation.
+- [bd-ui](../bd-ui/HANDOFF.md) owns activity glyphs. Weft delays the first frame, supports static and ASCII variants and stops refreshing when text takes the row. The Controls preview displayed braille normally and a stationary marker under reduced motion.
+- [bd-editor](../bd-editor/HANDOFF.md) persists ordered anchors, checks conflicting origins, compares causal versions and carries positions through coordinated compaction. A late batch can be reviewed against one exact archived parent. Dense insertion p95 fell from 17.69–17.86 µs to 4.04–4.65 µs in three local runs per build. Measure other edit shapes separately.
+
+## Verification and limits
+
+`./scripts/check --all` passed, including 252 Rust test executions in the twelve bd projects, Weft’s debug suite and the isolated six-archive consumer. Weft’s release driver passed with libvterm and libghostty-vt, both package round trips and checksums, offline and standalone paths, scripted providers, tmux and job control. The separate synthetic recording and foreground application tests passed. No physical Kwi window, external SSH, live model or independent installation was tested in this pass.
+
+Reviewed the map and the three changed projects’ READMEs, relevant guides, source topics and handoffs. A local scan checked relative inline file targets in 224 tracked Markdown files across the fourteen checkouts. No missing files were found. This excludes heading validation, external links and a prose review of the other ten projects.
+
+For the next editor window, test repeated deletes, concurrent undo and slow writers. The 8,192-operation bound remains. The host must know who can still write before reclaiming history. Keep the exact archive for late work. Automatic cross-lineage reconciliation, distributed membership and a complete collaborative editor remain open.
+
+---
+
+## Earlier integration checkpoint · 2026-12-18
+
+**Development only.** Keep the checkouts together in a single parent directory. The map and thirteen projects are independent local repositories on main. [revisions.toml](revisions.toml) records the sibling commits.
+
+## What changed
+
+- [Weft](../weft/HANDOFF.md) uses a native placement in direct Kwi, a validated frozen pane inside tmux and the previous alternate-display fallback elsewhere. [bd-ui](../bd-ui/HANDOFF.md) owns viewport import and optional rasterization. [bd-terminal](../bd-terminal/HANDOFF.md) owns placement and cleanup. Deferred job notices and exclusive mouse focus keep a picker from disturbing the prompt.
+- Direct TERM or HUP during a foreground program could leave the child running. [Shutdown](../weft/docs/decisions/0025-foreground-shutdown.md) now forwards once to a verified foreground child group, reaps for up to 350 ms and restores tty settings. Programs that ignore the signal can outlive the shell. Normal job control stays with Brush.
+- [bd-editor](../bd-editor/HANDOFF.md) adds optional trusted local replica checkpoints, independent restart and coordinated compaction. At 8,192 events writes stop. Freeze every writer, including silent peers, and compare histories before starting a fresh lineage. Retain the old histories for late reconciliation. No automatic reclamation, command persistence or cross-lineage merge. On a million-byte ASCII line, edit p95 fell from 1.93 ms to 158–166 µs and a 50-operation merge from 18.34 ms to 2.38–2.99 ms in local release smoke runs.
+
+## Verified on Linux
+
+- `./scripts/check --all` passed. All twelve bd projects completed 247 Rust test executions including doctests. Weft passed its debug checks and the independent consumer built from six archives. The map passed six tests and checked eighteen topics. `./scripts/guide --revisions` matched all thirteen siblings.
+- [Weft release checks](../weft/docs/testing.md#transient-displays) passed with both VT readers. Default and standalone ran 89 and 61 Rust tests in each build mode. Both Linux archives passed round trips and SHA-256 checks. The provider TLS fixture, synthetic recording and foreground bdprocess and bdshowcase handoffs passed.
+- Before modification, debug and release each passed 14 PTY cases including the five previous failures. Final debug repeated all 14 and release passed 15 with stress. All three profiles passed nested Bash, foreground stop, resume, reaping, raw child shutdown and isolated tmux. Deleting a temporary working directory did not reproduce the exit error. Explicit exit and EOF preserved expected status and canonical input.
+- In Kwi 0.2.0 on a private virtual display, output remained visible behind History and Configuration. The frames before and after cancellation matched pixel for pixel, as did History before and after nested F2. The VT replay also compared styled cells, scrollback count and cursor. Default and standalone release passed OpenSSH with a loopback AsyncSSH PTY and resize.
+
+## Next checks
+
+Exercise physical desktop timing, font coverage, resize and a real remote host. Use `WEFT_OVERLAY=text` if graphics are disabled or terminal-native text is needed. The portable path hides earlier output until dismissal. Uncoordinated tty writers and terminal reflow can still alter the view. Live inference and independent installation were outside this run. For replicas measure dense replay, save view anchors and test recovery of offline branches at cutover. See [the recovery contract](../bd-editor/docs/replicas.md).
+
+## Historical checkpoint · 2026-12-17
+
+## Current integration
+
+Local main across 13 independent projects. This map pins the exact sibling commits in revisions.toml. The original weft-rust checkout is separate and was left alone. The earlier checkpoint below is historical.
+
+| Owner | Implemented and checked |
+| --- | --- |
+| [bd-ui](../bd-ui/HANDOFF.md) | Scene retains bounded panels, state and caret. Framework tests cover nesting, clipping, repeated dismissal, resize and background refresh. |
+| [bd-terminal](../bd-terminal/HANDOFF.md) | The prompt lease lends a revocable DEC 1049 overlay. Tests cover partial writes, retry, stale sizes and idle output. |
+| [Weft](../weft/HANDOFF.md) | History, completion, shortcuts, configuration and pickers share the temporary display. Up and Down recall stay in the editor. Unknown output remains parked. A sanitized copy of the current draft row appears below the panel when it fits. |
+| [bd-editor](../bd-editor/HANDOFF.md) | Independent in-memory run replicas, causal batches, review, stable anchors and writer-specific undo. Three peers and a 240-step command oracle passed. Line peers invalidate stale proposals. |
+| [bd-showcase](../bd-showcase/HANDOFF.md) | Press p on Monitor for commands while sampling continues. The million-line independent peer test is separate from the shared Editor page. |
+
+## Verification boundary
+
+All twelve bd checks and the isolated consumer built from six archives passed. The map's aggregate command exits nonzero for Weft. Weft's release driver passed the ordinary and standalone Rust tests, editor, help, panels, replay and packaging gates. Its debug and release PTYs timed out on shutdown_prompt, shutdown_panel and shutdown_paste. Release also timed out on suspend and stopped_guard. These cases were red before this window. The environment denied loopback and tmux socket operations. No live model, physical terminal, SSH or multiplexer result is implied.
+
+The [libvterm replay](../weft/docs/testing.md) compared primary text, cursor and scrollback pushes after Ctrl+C and Escape with a wrapped Unicode command at the bottom after external output. Debug, release and standalone passed. The nested F2 check returned to the active history filter without another buffer switch. Alternate-screen preservation depends on terminal support. Background output from arbitrary concurrent writers and resize reflow need workstation testing.
+
+One release smoke run at 120×32 measured p95 frame preparation at 0.194 ms for Monitor and 0.244 ms with commands open. Idle frames encoded zero rows. The short-line replica workload measured 3.09 µs edit p95 and 0.192 ms to merge 50 edits. The million-byte single line measured 2.41 ms and 18.7 ms respectively. See the owner handoffs for workload definitions and memory observations.
+
+## Next five-hour window
+
+1. Begin with [Weft](../weft/HANDOFF.md) and scripts/pty-test.py. Reproduce the five outstanding signal and job control cases on a host with working sockets. Verify alternate-screen teardown during shutdown and suspend before distribution. Keep Brush ownership and inherited child signal masks intact.
+2. Follow [the replica guide](../bd-editor/docs/replicas.md) for long-line storage, replay cost and bounded history. The current 8,192-event lineage uses opaque in-process identities. Durable exchange and safe compaction need a separate design. Never discard referenced tombstones.
+3. Run each owner's checks, refresh revisions.toml and run ./scripts/guide --revisions after local commits. Keep existing attribution trailers and protect the separate original checkout.
+
+## Prior checkpoint
+
+**Framework checkpoint** · [Architecture decision](docs/decisions/0002-terminal-framework.md) · [UI guide](../bd-ui/docs/framework.md) · [Editor models](../bd-editor/docs/documents.md) · [Try both applications](../bd-showcase/README.md).
+
+**Development only.** Thirteen Rust projects and this map are independent local Git repositories. The source baseline is Weft `9ec7747`. Build from sibling checkouts. The [project index](README.md) links each source owner. Use `./scripts/guide --revisions` to check a recorded checkout.
+
+## Evidence
+
+| Area | Observed on Linux x86_64 with Rust 1.100.1 |
+| --- | --- |
+| Twelve bd projects | 226 passing Rust test executions including doctests and the list-only CLI run. Strict Clippy, locked checks and Rustdoc passed. The separate loopback TLS fixture could not bind. |
+| Search | Four queries each found 3,226 matches in 100,000 synthetic rows. Single runs are smoke measurements only. |
+| bdprocess | Batch, list-only build and interactive PTY checks passed, including search, resize, suspend, resume and termination. The real test covers this environment's visible namespace. |
+| Weft | 89 default tests plus 61 standalone tests passed in each of debug and release. Replay ran separately. Both release archives passed extraction and checksums. |
+| Shell compatibility | 60 Bash comparisons passed per profile. The two recorded Brush differences involve return traps and background wait. |
+| Source discovery | 128 bounded Weft topics covering 196 source modules. The overview routes are separate and capped at 4 KiB each. |
+
+## Reusable applications
+
+The nine-page gallery exercises a two-pane document, timed dashboard, control palette and synthetic input. The Linux PTY covered literal paste, undo and redo, proposal review, modal input, process filtering, resize, reload and restoration. Sixteen additional headless cases covered four pages from 42 × 12 through 500 × 150. The [downstream test](scripts/downstream-test.py) compiled a separate consumer from six normalized Cargo archives. It exercised reviewed edits and a wide surface with no shell or models. Local registry patches resolve unpublished versions.
+
+A clean source check cloned bd-cli, bd-editor, bd-search, bd-terminal, bd-theme, bd-ui, bd-process and bd-showcase into a fresh parent. All eight passed their independent checks using an empty shared target directory and the offline Cargo cache. No map or Weft checkout was present.
+
+### Release smoke measurements
+
+Three consecutive runs of `bdshowcase bench --format json` used 240 frames per workload at 120 × 32. The host was shared and unpinned. Numbers below are ranges across those runs, in milliseconds. The monitor and editor start with decoded synthetic input and end with a prepared frame. No terminal writes or key decoding are timed.
+
+| Workload | p95 | p99 | Unchanged rows encoded |
+| --- | --- | --- | --- |
+| Original six-page full frame | 0.165–0.180 | 0.174–0.331 | Full encoding |
+| Monitor with independent ticks | 0.194–0.197 | 0.195–0.257 | 0 |
+| Two-pane Unicode edit | 0.144–0.145 | 0.147–0.149 | 0 |
+
+Editor first draw including generation of one million lines took 63.7–64.6 ms. Three separate child-specific wait4 measurements of the whole benchmark peaked at 59,440–59,808 KiB RSS. The editor encoded 481 of 7,680 possible rows during 240 updates. The monitor encoded 4,722. Reproduce using the [measurement procedure](../bd-showcase/docs/architecture.md). Treat these as development observations.
+
+## Application handoff
+
+See [terminal applications](topics/applications.md). The release handoff test passed in both offline and standalone Weft with bdprocess and the Layout, Monitor and Editor pages of bdshowcase as foreground programs. The PTY checks exercise terminal restoration and reuse of a shell variable after exit. The [process guide](../bd-process/README.md) lists keys, scope and query examples.
+
+## Guided questions
+
+Read [evidence](topics/evidence.md) for a tool or context change and [submission](topics/submission.md) for review and proof. The [Weft checkpoint](../weft/HANDOFF.md) records tests and incoming compatibility changes. In the scripted PTY, the simple pipe question used 664 input bytes and a synthetic CPU/RAM question used 1,514. Each took one primary call. These measurements describe request size on fixed inputs.
+
+Two identical live plan requests on an earlier build produced a plan once and exhausted the output cap once. The current [planning procedure](../weft/docs/decisions/0021-guided-planning.md) narrows a greeting demo to one text choice. Project plans can describe a folder and files. Rust builds the reviewed steps and checks exact content and owner execute permission together.
+
+In two live runs on the preceding build, all 58 rows matched. Three of six primary selections and zero of six worker selections passed. The new [numbered choice protocol](../weft/docs/decisions/0023-numbered-notes.md) passed six scripted questions per role with one request each, 659–922 bytes per request. Local fallback now has its own grade. The host formats the numbers. The grader checks every row, the selected note and the intended role. Run the live presets before comparing performance. The `planning` report includes both attempts after an optional reasoning-only cutoff.
+
+The guided session tests a separate worker probe and two opt-in file transitions. It rejects mismatched bytes, stale traces, interrupted calls and wrong model identities. A successful no-model fallback and a repeated measurement call both fail their respective inference checks.
+
+## Release blockers
+
+The map checks, twelve independent bd projects and archive consumer passed. The aggregate check reported a failure in Weft alone. The Weft release driver exited nonzero. TERM at the prompt or during incomplete paste and HUP in a panel timed out in debug and release. Release suspend and the stopped-job guard also timed out. An independent minimal Tokio SIGTERM receiver previously timed out here. A direct send on a Unix socket pair returned EPERM in this environment. The separate bdprocess signalfd path passed. Local listener creation was denied, blocking the actual TLS and recording fixtures. This does not establish the cause of every failure.
+
+The user reported successful TLS, recording, shutdown, suspend and stopped-job checks on the earlier Weft `521ced6` workstation build. A configured primary also answered the old live session. Repeat [Weft's terminal and socket checks](../weft/docs/testing.md) and [local model presets](../weft/docs/debugging.md#run-an-automated-session) on the new build before release. Live model quality on this revision, physical terminal recovery, SSH, multiplexer and independent installation remain unverified. Large documents currently use host-ordered proposals and global undo. The replicated command buffer remains bounded. Shell task modelling, large single-line edits and long-lived history need further work. Consult individual roadmaps.
+
+No distribution, remote repositories, background monitoring or system installation are part of this checkpoint.
+
+## Clean checkout verification at the initial extraction
+
+Cloned all twelve committed projects into a fresh temporary parent and used a fresh build directory with the offline registry cache. Every bd project passed its independent check again. Both default and standalone Weft built and executed a simple command. The standalone help identified the correct profile. The process binary returned the discovery schema. The source index, dependency graph and contributor tests passed. The clean checkout exercise did not rerun the interactive release suite.
