@@ -2,7 +2,7 @@
 [revisions]
 bd-collaboration = "1b8f033ecac78af428d7ee2aa80785d80370db0c"
 bd-git = "55611b0c77b15efcff6582d0d18a317efb7f1248"
-bd-gui = "c3e17b5d10f1e78310f5f6886968fc90aa9aa412"
+bd-gui = "ba87c97e5e26d77dce3b7f931e13ebe4ab356d01"
 synweft = "b47ecb2f6e4ec1f1198615b6bf07804b2e764b6c"
 spool = "87f3a378d15f84818a312948529d1507bf8cedda"
 bd-agent = "0a6436a4d23112b372018a32f2cb1431223ee630"
