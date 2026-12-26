@@ -1,10 +1,10 @@
 # Local integration checkpoint. See HANDOFF.md for release limitations.
 [revisions]
-bd-collaboration = "1b8f033ecac78af428d7ee2aa80785d80370db0c"
-bd-git = "55611b0c77b15efcff6582d0d18a317efb7f1248"
-bd-gui = "ba87c97e5e26d77dce3b7f931e13ebe4ab356d01"
-synweft = "b47ecb2f6e4ec1f1198615b6bf07804b2e764b6c"
-spool = "87f3a378d15f84818a312948529d1507bf8cedda"
+bd-collaboration = "068ebbf500de304bc30aa9b8b162dc443800ef39"
+bd-git = "c229f53280bd125903569630de0ffac660b4f680"
+bd-gui = "9a0c39d5a4908602897f28d3e7e4eee138d0cf1a"
+synweft = "f661d3b81ef888b53f6ee8200fd386683c2636db"
+spool = "4ac91dd20bf65ba8a95d27640bcb177a9e0e77f2"
 bd-agent = "0a6436a4d23112b372018a32f2cb1431223ee630"
 bd-cli = "da581a299aacc314783a2f52c39ca41df809e72f"
 bd-context = "aa7bcb8bbc30fea201390823893c741fc4d09986"

@@ -1,7 +1,13 @@
-# Embedded activity journal
+# Activity journal and movable context
 
-Record scoped contributions and report missing history after retention.
+Preserve scoped contributions, explicit decisions, revolving context and
+origin-scoped live values. Context moves as an authorized checkpoint; a
+bounded projection is not the durable state.
 
-Read `bd-collaboration/src/lib.rs` and `bd-collaboration/tests/journal.rs`. Run `cargo test --locked --test journal` in bd-collaboration. Distinguish a foreign scope, missing coverage and an unknown reference. A cursor orders events in one activity. A document anchor belongs to bd-editor.
+- Journal: [src/lib.rs](../../bd-collaboration/src/lib.rs) and [tests/journal.rs](../../bd-collaboration/tests/journal.rs).
+- Context movement, conflicts and module ownership: [docs/context.md](../../bd-collaboration/docs/context.md), [tests/context_movement.rs](../../bd-collaboration/tests/context_movement.rs).
+- Run `cargo test --locked --test journal --test context_movement --test store_compatibility` in bd-collaboration.
 
-Check the [Synweft consumer](synweft.md) after a contract change. See [storage and service proposals](../../bd-collaboration/docs/architecture.md) before adding persistence. The host supplies authorization and trusted snapshot storage.
+Distinguish foreign scope, missing coverage and an unknown reference. The
+host supplies authorization and trusted snapshot storage; the editor owns
+anchors. Check the [Synweft consumer](synweft.md) after contract changes.

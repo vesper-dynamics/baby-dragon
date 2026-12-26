@@ -1,6 +1,30 @@
 # Integration checkpoint · 0.5.0-dev
 
-**Development only.** All seventeen sibling revisions are recorded in [revisions.toml](revisions.toml). Work remains local on main.
+**Development only.** [revisions.toml](revisions.toml) pins the sibling repositories.
+
+## 2026-12-26 · Focused context integration
+
+[bd-collaboration](../bd-collaboration/docs/context.md) now transports a window
+or complete engine with per-window focus, preserves competing causal values
+and their introducing dots, and exposes omitted coverage without erasing
+retained context. Record format 2 reads legacy v1 data with unknown old
+provenance. [Synweft](../synweft/HANDOFF.md) allocates consistent journal/window
+scopes and shows conflicting alternatives and coverage in its local-model
+context projection. Two equally named imported documents no longer collide.
+
+The changed sibling pins (bd-collaboration, Synweft, bd-git, bd-gui and Spool)
+each passed their own `./scripts/check` on n-massive. The former two have 11 and
+19 passing tests respectively; Synweft's compositor-only test was ignored.
+The map checks and revision comparison verify the checkout set. This was a
+focused rollover of the five changed revisions, not a new full
+`./scripts/check --all` or release pass. No live model, GPU/compositor or
+distributed persistence test was performed. Portable engine transport still
+requires the host to carry the underlying artifacts independently.
+
+## Previous stabilization checkpoint
+
+The evidence below is historical and does not describe the newest code in
+every repository.
 
 The stabilization pass verified `./scripts/check --all` at the new pins, including the six-archive consumer. Weft passed `./scripts/check --release` in default and standalone profiles, the synthetic release recording, and the foreground `bdprocess` and `bdshowcase` handoffs. Physical desktop input, real dialogs and live models were outside this pass.
 

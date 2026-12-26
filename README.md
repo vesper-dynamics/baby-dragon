@@ -48,7 +48,7 @@ For a change spanning applications, read one workflow. [Shell submission](topics
 | --- | --- | --- |
 | [Synweft](../synweft/README.md) | Edit a local draft, discuss a passage and review an example change. | [src/workspace.rs](../synweft/src/workspace.rs) |
 | [Spool](../spool/README.md) | Navigate Git files, branches, commits and in-place inline diffs in the terminal. | [src/app.rs](../spool/src/app.rs) |
-| [bd-collaboration](../bd-collaboration/README.md) | Keep attributed messages and review decisions in an embedded journal. | [src/lib.rs](../bd-collaboration/src/lib.rs) |
+| [bd-collaboration](../bd-collaboration/README.md) | Keep attributed messages, review decisions and transferable revolving context. | [src/lib.rs](../bd-collaboration/src/lib.rs) |
 | [bd-git](../bd-git/README.md) | Inspect an explicit Git worktree through gix. | [src/lib.rs](../bd-git/src/lib.rs) |
 | [bd-gui](../bd-gui/README.md) | Share GPUI window defaults, controls and semantic colors. | [src/lib.rs](../bd-gui/src/lib.rs) |
 | [bd-search](../bd-search/README.md) | Rank borrowed text with bounded queries and stable results. | [src/query.rs](../bd-search/src/query.rs) |
