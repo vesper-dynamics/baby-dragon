@@ -2,6 +2,15 @@
 
 **Development only.** [revisions.toml](revisions.toml) pins the sibling repositories.
 
+## 2026-12-26 · Context budget regression
+
+[Synweft](../synweft/HANDOFF.md) now includes or omits competing context
+values together within the 2,048-byte context-label budget, reserving
+room to explicitly report omitted unresolved conflicts. The headless
+request regression failed on the previous cutoff and now passes.
+Synweft's full `./scripts/check` passed (20 tests, one compositor test
+ignored). No live model run. The map pin reflects the new revision.
+
 ## 2026-12-26 · Focused context integration
 
 [bd-collaboration](../bd-collaboration/docs/context.md) now transports a window
