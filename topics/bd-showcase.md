@@ -13,3 +13,8 @@ See [terminal applications](applications.md) for the next step into real data an
 Use `bd-showcase/src/editor.rs` for two independent panes and a synthetic assistant proposal. Use `bd-showcase/src/dashboard.rs` for sample deadlines and focus by process key. Run `bdshowcase run --page Editor` or `bdshowcase run --page Monitor`. The measurement recipe lives in `bd-showcase/src/bench.rs`.
 
 Monitor commands live in bd-showcase/src/dashboard/palette.rs. Press p, filter and dismiss while timers run. Run cargo test --locked independent_million_line_peers for replica evidence.
+
+`bd-showcase/scripts/gui` opens the sibling native GPUI reference. Its
+Interaction and Document tabs exercise the same command registry, virtual
+rows, settings draft, local drag, scrollbar and bd-editor-backed multiline
+editing. All data is synthetic.

@@ -9,3 +9,9 @@ Exercise the real consumer with `synweft/scripts/window-test.py` as described in
 For custom chrome, check `client_window`, `resize_grips` and `panel_widths`. Synweft draws window actions only after GPUI reports client decorations on Linux. Check the negotiated frame on a normal desktop window. A background layer verifies painting only.
 
 For new apps or a future desktop shell start with the [foundation contract](../../bd-gui/docs/foundation.md). The headless check exercises real GPUI layout, native-input callbacks and deliberate keyboard actions; desktop layers are explicit requests, not a compositor.
+
+Shared action registry, virtual list, modal scope, local drag intents and
+scrollbar live in bd-gui. The optional document feature wraps bd-editor's
+bounded native session. Run the private gallery via
+`cargo run --locked --features document --example gallery -- --headless`.
+Real screen reader, pointer and IME behavior are not yet certified.

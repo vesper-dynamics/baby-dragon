@@ -23,3 +23,9 @@ For a retained stack see bd-ui/src/scene.rs and the nested dismissal case in tes
 For a verified, already rendered viewport use `bd-ui/src/viewport.rs`. Reject unsupported escapes and keep source controls out of the encoded frame. For an opaque image use `bd-ui/src/raster.rs` with host-supplied fonts. Exercise both with `cargo test --locked --all-features` in bd-ui and the [Weft screen checks](../../weft/docs/testing.md#transient-displays).
 
 Use [activity frames](../../bd-ui/docs/framework.md#activity-and-progress) for an indeterminate wait. Choose `Canvas::spinner_with` for a single cell beside a label or `Canvas::scanner` for a track. The library selects glyphs and applies motion preferences. The host controls timing and cancellation. Check `bd-ui/tests/frames.rs` and Weft’s `scripts/replay-test.py`.
+
+The no-default-features build exports standard-library-only typed commands,
+shortcut binding, focus, tree, virtual rows, bounded streams, draft settings
+and local drag intents. Default terminal rendering is unchanged; native GUI
+consumers do not pull in Ratatui. See `bd-ui/src/command.rs` and
+`bd-ui/src/model.rs`.

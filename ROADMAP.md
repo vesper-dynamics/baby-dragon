@@ -20,3 +20,37 @@ An Arch-based Linux image with a tested rescue path, package tools, typed operat
 ## Deferred exploration
 
 Living Context would connect authorized revisions, commands, observations and evidence across cooperating applications. A possible first experiment is resuming one Weft development task after restart. Full desktop attention management, continuous tracking and cross-application inference remain deferred. No background collection was added.
+
+## Daily-driver suite
+
+Build against the same theme and renderer-neutral interaction contracts; keep
+domain code separate from presentation, and require a published, independently
+testable app before integrating into the desktop.
+
+- **bd-files:** GPUI folder browser, dual panes/tabs, fuzzy filtering, local
+  previews, reviewed bulk rename, archives and trash. Files are read-only until
+  an explicit user action; preview operations and report collisions before writes.
+- **bd-monitor:** per-core CPU, memory, disk/network I/O, process tree and Linux
+  AMD GPU read-only telemetry from sysfs. Keep sampling adapters away from UI.
+- **bd-viewer:** folder navigation, image/PDF previews, zoom/pan and metadata;
+  explicit crop/rotate/export. Measure actual high-refresh performance.
+- **bd-notes:** ordinary Markdown folders, shared **bd-editor** document storage,
+  edit/selection/undo and proposals; the app owns tags, backlinks, fuzzy jump and
+  split Markdown preview. No separate editor engine or mandatory database.
+- **bd-settings:** shared theme/font/keybinding preferences, explicit audio and
+  display controls. Apps read confirmed settings; the hub validates drafts and
+  writes only on explicit apply. Never change host Plasma settings implicitly.
+- **bd-notifications:** private-session D-Bus notification service and themed
+  desktop presentation, with actions, dismissal and history.
+- **bd-greeter:** separate greetd login interface, tested in a disposable session
+  before any optional installation. Do not alter the host login manager.
+- **bd-player MPRIS2:** expose live playback state and deliberate media controls
+  over the session bus. No unsolicited playback or changes to the music library.
+
+Use the terminal bd-showcase and native GPUI gallery as reference apps.
+Physical accessibility, IME, clipboard, drag-and-drop, mixed-direction text,
+SSH/multiplexer behavior and compositor input need real-device validation.
+
+App-specific SVG/PNG assets and desktop entries belong to their apps. Reuse
+the established Baby Dragon icon identity and bd-gui control glyphs rather than
+inventing unrelated branding. Do not replace existing icons or the mascot.
