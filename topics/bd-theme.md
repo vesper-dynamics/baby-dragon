@@ -2,7 +2,7 @@
 
 Provide stable visual roles independently of the renderer.
 
-Theme::ALL lists five identities. Vesper is the default. resolve(true) yields Mono. colors returns optional indexed foreground, background, selection, accent, highlight, muted and alert values. A renderer supplies typography and emphasis.
+Theme::ALL lists thirteen stable identities, including monochrome. Vesper is the default. resolve(true) yields Mono. colors returns optional indexed foreground, background, selection, accent, highlight, muted and alert values. A renderer supplies typography and emphasis.
 
 **Preserve this.** Keep saved lowercase theme identifiers stable. Monochrome must convey selection and errors without color. Never overwrite the saved theme to satisfy a temporary environment override.
 
