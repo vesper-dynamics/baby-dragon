@@ -57,9 +57,10 @@ inventing unrelated branding. Do not replace existing icons or the mascot.
 
 ## Next desktop sequence (2026-12-26)
 
-1. Shared live theme selection in `~/.config/baby-dragon/settings.json`:
+1. **Implemented:** Shared live theme selection in `~/.config/baby-dragon/settings.json`:
    explicit theme changes persist atomically, open apps reload the palette
-   without rewriting it, malformed/external concurrent changes fail safely.
+   without rewriting it. Invalid or contended files preserve the last palette.
+   Two real nested Wayland clients passed live repaint after fixing frame pacing.
 2. Explicit native DRM/KMS and libinput backend, multiple displays and high
    refresh output configuration, optional greeter session file alongside
    Plasma. Keep nested mode and a recovery path; no automatic installation.

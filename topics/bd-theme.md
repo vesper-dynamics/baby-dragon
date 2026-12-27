@@ -15,3 +15,7 @@ Use `bd-theme/src/roles.rs` for stable names, runtime switching and paint roles.
 Use `bd-theme/src/design.rs` to resolve 30 roles, `bd-theme/src/color.rs` for downgrades or contrast and `bd-theme/src/files.rs` for optional JSON or TOML overrides. `paper` is a light Design. Keep the saved five Theme identifiers stable. Test changes with `bd-theme/examples/dusk.toml` and gallery reload.
 
 For focused validation, use State::role. Check editor and emphasis overrides in `bd-theme/src/files.rs` with the files feature.
+
+The optional settings feature owns the shared palette at
+`~/.config/baby-dragon/settings.json` (honors XDG_CONFIG_HOME). Explicit locked
+atomic writes preserve other JSON fields; invalid settings never reset the app.

@@ -6,22 +6,23 @@ if [ "${1:-}" = "--help" ] || [ "$#" -gt 3 ]; then
     echo "Usage: nested-desktop [THEME] [top|bottom] [--audio-controls]"
     exit 0
 fi
-theme=${1:-vesper}
+theme=${1:-shared}
 edge=${2:-top}
 case "$edge" in top|bottom) ;; *) echo "Panel edge must be top or bottom" >&2; exit 2;; esac
 audio=${3:-}
 case "$audio" in ""|--audio-controls) ;; *) echo "Third argument must be --audio-controls" >&2; exit 2;; esac
-case "$theme" in vesper|obsidian|dawn|aurora|ember|matrix|ocean|forest|rose|solar|arctic|midnight) ;; *) echo "Unknown theme" >&2; exit 2;; esac
+case "$theme" in shared|vesper|obsidian|dawn|aurora|ember|matrix|ocean|forest|rose|solar|arctic|midnight) ;; *) echo "Unknown theme" >&2; exit 2;; esac
 command -v foot >/dev/null || { echo "Install foot or use the explicit compositor options for another terminal" >&2; exit 2; }
 (cd "$root/bd-compositor" && cargo build --locked)
 (cd "$root/bd-desktop" && cargo build --locked)
 desktop="$root/bd-desktop/target/debug/bd-desktop"
 set --
-[ -z "$audio" ] || set -- --shell-arg --audio-controls
+[ "$theme" = shared ] || set -- --shell-arg --theme --shell-arg "$theme"
+[ -z "$audio" ] || set -- "$@" --shell-arg --audio-controls
 exec "$root/baby-dragon/scripts/private-bus" "$root/bd-compositor/target/debug/bd-compositor" --nested \
     --shell-program "$desktop" --shell-arg --panel --shell-arg --reserve --shell-arg --live-tasks \
-    --shell-arg --background --shell-arg --notifications --shell-arg --tray --shell-arg --theme --shell-arg "$theme" \
+    --shell-arg --background --shell-arg --notifications --shell-arg --tray \
     --shell-arg --panel-edge --shell-arg "$edge" --shell-arg --system-status "$@" \
     --shell-arg --terminal-program --shell-arg foot \
-    --launcher-program "$desktop" --launcher-arg --launcher --launcher-arg --theme --launcher-arg "$theme" \
+    --launcher-program "$desktop" --launcher-arg --launcher \
     --launcher-arg --terminal-program --launcher-arg foot --terminal-program foot

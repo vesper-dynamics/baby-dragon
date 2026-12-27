@@ -15,3 +15,7 @@ scrollbar live in bd-gui. The optional document feature wraps bd-editor's
 bounded native session. Run the private gallery via
 `cargo run --locked --features document --example gallery -- --headless`.
 Real screen reader, pointer and IME behavior are not yet certified.
+
+Shared theme sync watches the settings file off the render thread and requests
+native repaint for every open window. The two-process private Wayland smoke
+test verifies automatic repaint after an explicit selection.
