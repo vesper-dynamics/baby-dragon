@@ -15,6 +15,13 @@ class Guide(unittest.TestCase):
         for owner in ("bd-git", "bd-collaboration"):
             self.assertEqual(subprocess.check_output([GUIDE, "--deps", owner], text=True).splitlines(), [owner])
 
+    def test_desktop_and_compositor_are_independent(self):
+        deps = subprocess.check_output([GUIDE, "--deps", "bd-desktop"], text=True).splitlines()
+        self.assertEqual(set(deps), {
+            "bd-desktop", "bd-gui", "bd-theme", "bd-search", "bd-context", "bd-collaboration", "bd-praxis",
+        })
+        self.assertEqual(subprocess.check_output([GUIDE, "--deps", "bd-compositor"], text=True).splitlines(), ["bd-compositor"])
+
     def test_independent_utility(self):
         result = subprocess.check_output([GUIDE, "--deps", "bd-process"], text=True)
         self.assertEqual(result.splitlines(), [

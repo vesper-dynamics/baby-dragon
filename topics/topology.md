@@ -17,6 +17,8 @@ Follow dependency direction from the application to the smaller libraries it use
 | Synweft | Collaboration, editor, Git and GUI |
 | Spool | Git, search, terminal, theme and UI |
 | GUI | Theme |
+| Desktop shell | GUI, search, collaboration and context |
+| Compositor | No local dependencies |
 | Collaboration and Git | No local dependencies |
 
 Each directory owns a separate Cargo workspace. Run `./scripts/guide --deps weft` for checkout order. Cargo still resolves optional manifests during a standalone build. Inspect `weft/scripts/architecture.py` for the production feature check.

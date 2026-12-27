@@ -12,6 +12,10 @@ We believe developing software with AI agents will become the default. We design
 
 Each repository gives contributors a narrow starting point in `AGENTS.md`, explicit interfaces, and reproducible checks. The integration map shows how to follow a behavior across repositories and records the exact sibling revisions tested together. Humans and agents use the same [contributor guide](CONTRIBUTING.md).
 
+## Desktop foundations
+
+[bd-desktop](../bd-desktop/README.md) provides the shell and a synthetic attention prototype. [bd-compositor](../bd-compositor/README.md) supplies an isolated nested Wayland compositor; no native session is installed. Both develop independently.
+
 ## Interface frameworks
 
 | Build | Start here | Running example |

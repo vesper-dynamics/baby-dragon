@@ -12,7 +12,7 @@ LIMIT = 4096
 PROJECTS = (
     "bd-agent", "bd-cli", "bd-context", "bd-editor", "bd-praxis", "bd-process",
     "bd-provider", "bd-search", "bd-showcase", "bd-terminal", "bd-theme", "bd-ui", "weft",
-    "bd-collaboration", "bd-git", "bd-gui", "synweft", "spool",
+    "bd-collaboration", "bd-git", "bd-gui", "synweft", "spool", "bd-desktop", "bd-compositor",
 )
 TOPICS = (*PROJECTS, "applications", "evidence", "submission", "topology", "utility")
 
@@ -44,7 +44,11 @@ def dependencies(name, active=()):
         raise ValueError(f"package name mismatch: {name}")
 
     result = {}
-    for dep, spec in data["workspace"]["dependencies"].items():
+    declared = dict(data.get("workspace", {}).get("dependencies", {}))
+    for table in ("dependencies", "dev-dependencies", "build-dependencies"):
+        declared.update({dep: spec for dep, spec in data.get(table, {}).items()
+                         if isinstance(spec, dict) and "path" in spec})
+    for dep, spec in declared.items():
         if isinstance(spec, dict) and "path" in spec:
             if dep == name and spec["path"] == ".":
                 continue
