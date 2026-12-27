@@ -2,6 +2,18 @@
 
 **Development only.** [revisions.toml](revisions.toml) pins the sibling repositories.
 
+## 2026-12-26 · GUI foundation checkpoint
+
+[bd-gui](../bd-gui/docs/foundation.md) owns validated windows, desktop layer
+and popup requests, explicit action/focus contracts and reusable native
+single-line fields. Its private headless GPUI check paints two fields,
+exercises composition and typing, and verifies keyboard activation and
+disabled traversal. The three changed repositories (bd-gui, Synweft,
+bd-mp3diags) passed their full checks; Synweft and the standalone MP3 app
+consume named windows, and MP3 uses the shared input and Apply control.
+No physical compositor, IME or screen reader verification in this pass.
+The desktop preview is synthetic; no session is installed or changed.
+
 ## 2026-12-26 · Context budget regression
 
 [Synweft](../synweft/HANDOFF.md) now includes or omits competing context
