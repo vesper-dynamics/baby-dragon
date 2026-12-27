@@ -1,0 +1,90 @@
+#!/usr/bin/env bash
+# Optional private notifications + actual nested rendering smoke test. Never use the running host display,
+# HOME, existing D-Bus session, login manager, DRM backend or system settings.
+set -euo pipefail
+root=$(cd "$(dirname "$0")/../.." && pwd)
+edge=${1:-top}
+case "$edge" in top|bottom) ;; *) echo "Usage: notification-smoke [top|bottom]" >&2; exit 2;; esac
+for tool in kwin_wayland dbus-run-session dbus-daemon gdbus python3 timeout; do
+  command -v "$tool" >/dev/null || { echo "Missing optional smoke dependency: $tool" >&2; exit 2; }
+done
+(cd "$root/bd-compositor" && cargo build --locked)
+(cd "$root/bd-desktop" && cargo build --locked)
+tmp=$(mktemp -d /tmp/bd-virtual-smoke.XXXXXX)
+mkdir -p "$tmp"/{home,run,config,cache,data}; chmod 700 "$tmp/run"
+echo "Private smoke logs: $tmp"
+# Keep logs for diagnosis. The inner script only terminates its own children.
+cat > "$tmp/smoke.sh" <<'INNER'
+#!/bin/bash
+set -euo pipefail
+host= comp= app= wrapper=
+cleanup() {
+  if [[ -n "${comp:-}" && -r "/proc/$comp/task/$comp/children" ]]; then
+    for pid in $(cat "/proc/$comp/task/$comp/children"); do kill -TERM "$pid" 2>/dev/null || true; done
+  fi
+  for pid in "${app:-}" "${comp:-}" "${host:-}"; do [[ -z "$pid" ]] || kill -TERM "$pid" 2>/dev/null || true; done
+  sleep .2
+  for pid in "${app:-}" "${comp:-}" "${host:-}"; do [[ -z "$pid" ]] || kill -KILL "$pid" 2>/dev/null || true; done
+}
+trap cleanup EXIT
+kwin_wayland --virtual --no-lockscreen --no-global-shortcuts --no-kactivities --socket bd-host --width 1280 --height 800 > "$TMPROOT/host.log" 2>&1 &
+host=$!
+for i in $(seq 1 100); do [[ -S "$XDG_RUNTIME_DIR/bd-host" ]] && break; kill -0 "$host" 2>/dev/null || { cat "$TMPROOT/host.log"; exit 1; }; sleep .1; done
+test -S "$XDG_RUNTIME_DIR/bd-host"
+WAYLAND_DISPLAY=bd-host "$COMP" --nested --shell-program "$DESKTOP" --shell-arg --panel --shell-arg --live-tasks --shell-arg --reserve --shell-arg --notifications --shell-arg --tray --shell-arg --panel-edge --shell-arg "$PANEL_EDGE" > "$TMPROOT/comp.log" 2>&1 &
+comp=$!
+for i in $(seq 1 100); do [[ -S "$XDG_RUNTIME_DIR/bd-dragon-1" ]] && break; kill -0 "$comp" 2>/dev/null || { cat "$TMPROOT/comp.log"; exit 1; }; sleep .1; done
+test -S "$XDG_RUNTIME_DIR/bd-dragon-1"
+WAYLAND_DISPLAY=bd-dragon-1 "$DESKTOP" --attention-preview > "$TMPROOT/app.log" 2>&1 &
+app=$!
+python3 - "$comp" <<'PYNOTIFY'
+import json, os, socket, subprocess, sys, time
+parent=sys.argv[1]
+def state():
+    try:
+        for pid in open(f"/proc/{parent}/task/{parent}/children").read().split():
+            env=dict(x.split(b"=",1) for x in open(f"/proc/{pid}/environ","rb").read().split(b"\0") if b"=" in x)
+            path,token=env.get(b"BD_CONTROL_SOCKET"),env.get(b"BD_CONTROL_TOKEN")
+            if not path or not token: continue
+            with socket.socket(socket.AF_UNIX) as sock:
+                sock.settimeout(.5);sock.connect(path)
+                sock.sendall(json.dumps({"version":1,"token":token.decode(),"action":{"kind":"snapshot"}}).encode()+b"\n")
+                return json.loads(sock.makefile("rb").readline())
+    except (OSError,ValueError): pass
+    return {}
+def wait_for(predicate):
+    deadline=time.monotonic()+9
+    while time.monotonic()<deadline:
+        value=state()
+        if predicate(value): return value
+        time.sleep(.1)
+    raise RuntimeError("Timed out waiting for nested layer state")
+def call(method,*args):
+    address=os.environ["DBUS_SESSION_BUS_ADDRESS"]
+    return subprocess.check_output(["gdbus","call","--address",address,"--dest","org.freedesktop.Notifications","--object-path","/org/freedesktop/Notifications","--method","org.freedesktop.Notifications."+method,*args],stderr=subprocess.STDOUT,text=True,timeout=2)
+base=wait_for(lambda s:s.get("ok") and s.get("windows") and s.get("mapped_layers",0)>=1)
+mapped=base["mapped_layers"]
+assert base["output_height"]-base["work_height"]==44
+deadline=time.monotonic()+8
+while True:
+    try:
+        assert "Baby Dragon" in call("GetServerInformation")
+        break
+    except (subprocess.CalledProcessError,subprocess.TimeoutExpired):
+        if time.monotonic()>=deadline:raise
+        time.sleep(.1)
+tray = subprocess.check_output(["gdbus","call","--address",os.environ["DBUS_SESSION_BUS_ADDRESS"],"--dest","org.kde.StatusNotifierWatcher","--object-path","/StatusNotifierWatcher","--method","org.freedesktop.DBus.Properties.Get","org.kde.StatusNotifierWatcher","IsStatusNotifierHostRegistered"],text=True,timeout=2)
+assert "true" in tray,tray
+result=call("Notify","Smoke","0","","Private test","Synthetic notification","['open','Open']","{}","0")
+assert "uint32 1" in result,result
+shown=wait_for(lambda s:s.get("mapped_layers",0)>mapped)
+assert shown["output_height"]-shown["work_height"]==44,shown
+assert "uint32 1" in call("Notify","Smoke","1","","Replacement","Still private","[]","{}","0")
+call("CloseNotification","1")
+wait_for(lambda s:s.get("mapped_layers")==mapped)
+print("PASS private standard D-Bus notification, mapped GPUI toast, replacement, close, private tray host, unchanged work area.")
+PYNOTIFY
+kill -0 "$comp"; kill -0 "$app"
+
+INNER
+env -i PATH=/usr/bin:/bin USER="$USER" HOME="$tmp/home" XDG_RUNTIME_DIR="$tmp/run" XDG_CONFIG_HOME="$tmp/config" XDG_CACHE_HOME="$tmp/cache" XDG_DATA_HOME="$tmp/data" LIBGL_ALWAYS_SOFTWARE=1 QT_QPA_PLATFORM=offscreen TMPROOT="$tmp" PANEL_EDGE="$edge" COMP="$root/bd-compositor/target/debug/bd-compositor" DESKTOP="$root/bd-desktop/target/debug/bd-desktop" timeout -k 2s 30s "$root/baby-dragon/scripts/private-bus" bash "$tmp/smoke.sh" 2>"$tmp/session.log"

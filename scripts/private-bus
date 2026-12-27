@@ -1,0 +1,49 @@
+#!/bin/sh
+# A new same-user session bus; never contacts/replaces the host user bus.
+# No activation directories: the nested desktop explicitly owns its services.
+set -eu
+[ "$#" -gt 0 ] || { echo "Usage: private-bus COMMAND [ARG...]" >&2; exit 2; }
+runtime=${XDG_RUNTIME_DIR:?XDG_RUNTIME_DIR is required}
+case "$runtime" in /*) ;; *) echo "Runtime directory must be absolute" >&2; exit 2;; esac
+case "$runtime" in *[!a-zA-Z0-9_./-]*) echo "Unsupported runtime directory characters" >&2; exit 2;; esac
+[ -d "$runtime" ] && [ "$(realpath "$runtime")" = "$runtime" ] || { echo "Runtime directory must be canonical" >&2; exit 2; }
+umask 077
+directory=$(mktemp -d "$runtime/bd-session.XXXXXX")
+daemon= child=
+cleanup() {
+    if [ -n "$child" ]; then kill -TERM "$child" 2>/dev/null || true; wait "$child" 2>/dev/null || true; fi
+    if [ -n "$daemon" ]; then kill -TERM "$daemon" 2>/dev/null || true; wait "$daemon" 2>/dev/null || true; fi
+    rm -f -- "$directory/bus" "$directory/bus.conf"
+    rmdir -- "$directory" 2>/dev/null || true
+}
+trap cleanup EXIT
+trap 'exit 130' INT
+trap 'exit 143' TERM HUP
+cat >"$directory/bus.conf" <<CONFIG
+<!DOCTYPE busconfig PUBLIC "-//freedesktop//DTD D-Bus Bus Configuration 1.0//EN" "http://www.freedesktop.org/standards/dbus/1.0/busconfig.dtd">
+<busconfig>
+  <type>session</type>
+  <listen>unix:path=$directory/bus</listen>
+  <auth>EXTERNAL</auth>
+  <limit name="max_message_size">4194304</limit>
+  <policy context="default">
+    <allow send_destination="*"/>
+    <allow receive_sender="*"/>
+    <allow own="*"/>
+  </policy>
+</busconfig>
+CONFIG
+dbus-daemon --nofork --nopidfile --config-file="$directory/bus.conf" &
+daemon=$!
+i=0
+while [ ! -S "$directory/bus" ]; do
+    kill -0 "$daemon" 2>/dev/null || { echo "Private D-Bus failed" >&2; exit 1; }
+    i=$((i+1)); [ "$i" -lt 100 ] || { echo "Private D-Bus timed out" >&2; exit 1; }
+    sleep .05
+done
+DBUS_SESSION_BUS_ADDRESS="unix:path=$directory/bus" BD_PRIVATE_BUS="$directory/bus" "$@" &
+child=$!
+rc=0
+wait "$child" || rc=$?
+child=
+exit "$rc"

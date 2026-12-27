@@ -54,3 +54,18 @@ SSH/multiplexer behavior and compositor input need real-device validation.
 App-specific SVG/PNG assets and desktop entries belong to their apps. Reuse
 the established Baby Dragon icon identity and bd-gui control glyphs rather than
 inventing unrelated branding. Do not replace existing icons or the mascot.
+
+## Next desktop sequence (2026-12-26)
+
+1. Shared live theme selection in `~/.config/baby-dragon/settings.json`:
+   explicit theme changes persist atomically, open apps reload the palette
+   without rewriting it, malformed/external concurrent changes fail safely.
+2. Explicit native DRM/KMS and libinput backend, multiple displays and high
+   refresh output configuration, optional greeter session file alongside
+   Plasma. Keep nested mode and a recovery path; no automatic installation.
+3. Validate real clipboard and drag/drop (data-device is already advertised
+   in the nested compositor); add isolated XWayland and authorized screencopy.
+4. MPRIS2 player service and live Now Playing panel controls.
+5. First application consumers: bd-files and bd-monitor with shared virtual
+   rows. Files mutations and process termination must be explicit, never
+   automatic. Verify targets before applying.
