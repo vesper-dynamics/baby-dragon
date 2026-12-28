@@ -27,9 +27,10 @@ Build against the same theme and renderer-neutral interaction contracts; keep
 domain code separate from presentation, and require a published, independently
 testable app before integrating into the desktop.
 
-- **bd-files:** GPUI folder browser, dual panes/tabs, fuzzy filtering, local
-  previews, reviewed bulk rename, archives and trash. Files are read-only until
-  an explicit user action; preview operations and report collisions before writes.
+- **bd-files (initial available):** native dual panes/tabs, fuzzy filtering, bounded
+  previews, reviewed single-item rename/copy/move, mkdir and home Trash. Next:
+  multi-selection, recursive copy, bulk rename, archive validation and recovery.
+  Files are read-only until explicit Apply; destination collisions fail closed.
 - **bd-monitor:** per-core CPU, memory, disk/network I/O, process tree and Linux
   AMD GPU read-only telemetry from sysfs. Keep sampling adapters away from UI.
 - **bd-viewer:** folder navigation, image/PDF previews, zoom/pan and metadata;
@@ -73,6 +74,6 @@ inventing unrelated branding. Do not replace existing icons or the mascot.
    shared package group and explicit installed text-VT launcher. No host
    installation, automatic greeter entry or system changes. Physical VT recovery
    and screen locking are prerequisites to a normal login-manager session.
-7. First application consumers: bd-files and bd-monitor with shared virtual
-   rows. Files mutations and process termination must be explicit, never
+7. First application consumers: bd-files (initial implemented) and bd-monitor
+   with shared virtual rows. Files mutations and process termination must be explicit, never
    automatic. Verify targets before applying.

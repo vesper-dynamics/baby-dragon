@@ -32,7 +32,7 @@ Each repository gives contributors a narrow starting point in `AGENTS.md`, expli
 
 ## A shared visual identity
 
-<img src="assets/suite-marks.svg" width="840" alt="Twenty-one distinct Baby Dragon repository marks, shown together in the shared dark and lavender family style">
+<img src="assets/suite-marks.svg" width="840" alt="Twenty-two distinct Baby Dragon repository marks, shown together in the shared dark and lavender family style">
 
 The vector marks are new navigational symbols for the component repositories.
 Existing player and MP3 Diags mascot artwork stays unchanged. See [visual identity](docs/visual-identity.md) for the mark palette, staging rules, and how to update the atlas.
@@ -87,6 +87,7 @@ For a change spanning applications, read one workflow. [Shell submission](topics
 | [bd-ui](https://github.com/vesper-dynamics/bd-ui) | Compose applications with reusable surfaces, typed input, text views, charts and data grids. | [src/lib.rs](https://github.com/vesper-dynamics/bd-ui/blob/main/src/lib.rs) |
 | [bd-cli](https://github.com/vesper-dynamics/bd-cli) | Parse verbs, validate options and supply completion, help and JSON discovery. | [src/lib.rs](https://github.com/vesper-dynamics/bd-cli/blob/main/src/lib.rs) |
 | [bd-showcase](https://github.com/vesper-dynamics/bd-showcase) | Run a shared editor, live synthetic monitor and widget gallery. | [src/view.rs](https://github.com/vesper-dynamics/bd-showcase/blob/main/src/view.rs) |
+| [bd-files](https://github.com/vesper-dynamics/bd-files) | Native split-pane folder browser with tabs, filter, previews and explicit reviewed file operations. | [src/lib.rs](https://github.com/vesper-dynamics/bd-files/blob/main/src/lib.rs) |
 | [bd-fetch](https://github.com/vesper-dynamics/bd-fetch) | Fast theme-aware system and hardware snapshots, including AMD GPU telemetry and structured JSON. | [src/lib.rs](https://github.com/vesper-dynamics/bd-fetch/blob/main/src/lib.rs) |
 | [bd-process](https://github.com/vesper-dynamics/bd-process) | Inspect Linux processes in a live terminal or as plain text and JSON. | [src/lib.rs](https://github.com/vesper-dynamics/bd-process/blob/main/src/lib.rs) |
 | [weft](https://github.com/vesper-dynamics/weft) | Run a persistent Brush shell with a collaborative prompt and optional assistance. | [shell/src/editor/submission.rs](https://github.com/vesper-dynamics/weft/blob/main/shell/src/editor/submission.rs) |
@@ -114,6 +115,7 @@ cd baby-dragon
 Use the pinned Rust compiler, a Linux linker and the locked Cargo dependencies. With a populated Cargo cache add `CARGO_NET_OFFLINE=true`.
 
 ```sh
+(cd ../bd-files && cargo run --locked --)
 (cd ../bd-fetch && cargo run --release --locked -- --detail)
 (cd ../bd-process && cargo run --locked --bin bdprocess -- list --sort memory --limit 5)
 (cd ../bd-process && cargo run --locked --bin bdprocess -- tui)

@@ -20,7 +20,7 @@ ALLOWED_ATTRS = {
 
 def make_atlas():
     names = subprocess.check_output([HOME / "scripts" / "guide", "--projects"], text=True).splitlines()
-    cols, unit, row = 7, 140, 124
+    cols, unit, row = 6, 140, 124
     height = ((len(names) + cols - 1) // cols) * row + 8
     svg = ET.Element(T("svg"), {"width": str(cols * unit), "height": str(height),
         "viewBox": f"0 0 {cols * unit} {height}", "role": "img", "aria-label": "Baby Dragon shared repository marks"})
@@ -40,7 +40,9 @@ def make_atlas():
         seen.add(mark)
         if "assets/repo-mark.svg" not in (ROOT / name / "README.md").read_text():
             raise ValueError(f"README missing repository mark: {name}")
-        x, y = (i % cols) * unit + 22, (i // cols) * row + 8
+        remaining = len(names) - (i // cols) * cols
+        center = (cols - min(cols, remaining)) * unit // 2
+        x, y = (i % cols) * unit + 22 + center, (i // cols) * row + 8
         group = ET.SubElement(svg, T("g"), {"transform": f"translate({x} {y})"})
         for shape in source:
             if shape.tag == T("title"):

@@ -2,6 +2,19 @@
 
 **Development only.** [revisions.toml](revisions.toml) pins the sibling repositories.
 
+## 2026-12-28 · bd-files folder browser
+
+The [bd-files](../bd-files/README.md) initial native GPUI file manager
+is implemented: folder-first tabs, independent split panes, fuzzy filter,
+background directory and preview reads, explicit review/apply for mkdir,
+rename, regular-file copy, same-volume move and home Trash. Four core
+synthetic tests, formatting, Clippy, docs, real headless window and private
+nested Wayland mapping/capture passed; layout column alignment was corrected
+after visual inspection. Desktop entry and scalable mark verified, no host
+install or personal file operations. Recursive copy, bulk rename, archive
+validation, cross-volume moves/trash and manual input/accessibility tests
+remain. Package bundles are unchanged during development.
+
 ## 2026-12-28 · bd-fetch system snapshot
 
 New [bd-fetch](../bd-fetch/README.md) provides a read-only compact/detailed
