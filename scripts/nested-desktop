@@ -28,9 +28,9 @@ set --
 [ -z "$audio" ] || set -- "$@" --shell-arg --audio-controls
 [ -z "$capture" ] || set -- "$@" --screencopy on
 exec "$root/baby-dragon/scripts/private-bus" "$root/bd-compositor/target/debug/bd-compositor" --nested \
-    --shell-program "$desktop" --shell-arg --panel --shell-arg --reserve --shell-arg --live-tasks \
+    --media-keys on --shell-program "$desktop" --shell-arg --panel --shell-arg --reserve --shell-arg --live-tasks \
     --shell-arg --background --shell-arg --notifications --shell-arg --tray \
-    --shell-arg --panel-edge --shell-arg "$edge" --shell-arg --system-status "$@" \
+    --shell-arg --panel-edge --shell-arg "$edge" --shell-arg --system-status --shell-arg --media-controls "$@" \
     --shell-arg --terminal-program --shell-arg foot \
     --launcher-program "$desktop" --launcher-arg --launcher \
     --launcher-arg --terminal-program --launcher-arg foot --terminal-program foot

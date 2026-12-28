@@ -11,3 +11,5 @@ and private tray without the host display. Read-only status is default;
 shared audio controls require a separate explicit opt-in. No power effects.
 
 The launcher ranks borrowed name, generic type, keyword, category, comment and desktop ID fields using bd-search. Query edits invalidate launch previews. Quoted terms, explicit filters (e.g. `keyword:mp3 !category:Utility`) and invalid-scope rejection are covered by synthetic catalog tests.
+
+Opt-in Now Playing controls query existing bd-player MPRIS metadata on the private session bus and validate actual owner, track and playback before user-selected methods. The private compositor control channel delivers bounded hardware media key events once. Synthetic D-Bus tests passed; actual hardware media keys remain to be verified.

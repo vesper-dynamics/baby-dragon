@@ -14,7 +14,7 @@ Each repository gives contributors a narrow starting point in `AGENTS.md`, expli
 
 ## Desktop foundations
 
-[bd-desktop](../bd-desktop/README.md) provides the shell and a synthetic attention prototype. [bd-compositor](../bd-compositor/README.md) supplies an isolated nested Wayland compositor; no native session is installed. Both develop independently.
+[bd-desktop](../bd-desktop/README.md) provides the shell and a synthetic attention prototype. [bd-compositor](../bd-compositor/README.md) supplies both isolated nested Wayland rendering and an experimental opt-in native DRM/KMS/session backend; no native greeter session is installed. Both develop independently.
 
 ## Interface frameworks
 
@@ -104,3 +104,5 @@ For a real nested desktop smoke test without touching the host session, run `./s
 Experimental native session: `./scripts/native-desktop --build` compiles from Plasma without accessing devices. Log into a spare active text VT and explicitly run `./scripts/native-desktop --run` to test one connected monitor, libinput and the same desktop shell on direct KMS. Ctrl+Alt+Esc exits; Ctrl+Alt+Fn requests VT switching. Physical rendering and recovery are not yet verified; nested mode remains the default. No login manager changes or installation.
 
 Screenshot access is deliberately opt-in: `./scripts/nested-desktop shared bottom --screencopy` or `./scripts/native-desktop --run --screencopy on` (only from a spare active text VT). The compositor exposes only its own scene. `./scripts/screencopy-smoke` tests synthetic real-client capture on a disposable virtual KWin host.
+
+Both desktop launchers include the private Now Playing strip and compositor media-key route. bd-player publishes standard MPRIS metadata and control on its own launching session bus. Desktop entries for the launcher, Synweft, Weft and both showcase galleries can be staged explicitly using their respective repository scripts; no installation occurs by default.
