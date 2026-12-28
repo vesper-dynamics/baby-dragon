@@ -7,3 +7,5 @@ Nested implementation now includes placement/restore, four workspaces, validated
 Optional cooperating shell control is separate from the normal Wayland socket. Isolated virtual KWin rendering and private window/workspace controls passed via scripts/nested-smoke in the map.
 
 Use `./scripts/native-desktop --build` to compile and preserve a native-feature binary without activating hardware. From a separately logged-in spare text VT, `./scripts/native-desktop --run` starts the experimental DRM/KMS desktop and private session bus. Optional `--device /dev/dri/cardN --connector DP-3` selectors. Do not run on the active Plasma VT; no greeter entry or system installation.
+
+Private protocol tests now prove exact clipboard, primary selection and drag payload transfers across independent clients, and safe cancellation. Explicit `--screencopy on` advertises one-shot screenshots to that session only; off by default. Run `./scripts/screencopy-smoke` in the map to test exact full/cropped and cursor pixels in isolated virtual KWin.

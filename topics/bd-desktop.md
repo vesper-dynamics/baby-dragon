@@ -9,3 +9,5 @@ top/bottom panel, notification toast/history, status tray and local calendar.
 `baby-dragon/scripts/notification-smoke` validates actual nested toast mapping
 and private tray without the host display. Read-only status is default;
 shared audio controls require a separate explicit opt-in. No power effects.
+
+The launcher ranks borrowed name, generic type, keyword, category, comment and desktop ID fields using bd-search. Query edits invalidate launch previews. Quoted terms, explicit filters (e.g. `keyword:mp3 !category:Utility`) and invalid-scope rejection are covered by synthetic catalog tests.
