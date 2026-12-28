@@ -4,7 +4,7 @@ Read a fast local system summary with compact, detailed or versioned JSON output
 
 `bdfetch` reads only explicitly named bounded procfs/sysfs records, PCI IDs,
 and root filesystem statistics. It follows the shared bd-theme palette for
-human output, but never writes settings, opens a hardware device, launches a
+human output, with a classic distro logo side-by-side layout, but never writes settings, opens a hardware device, launches a
 subprocess or uses network access.
 
 **Preserve this.** No hostnames, usernames, addresses, serials, machine IDs,
