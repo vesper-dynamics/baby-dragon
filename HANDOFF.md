@@ -2,6 +2,18 @@
 
 **Development only.** [revisions.toml](revisions.toml) pins the sibling repositories.
 
+## 2026-12-28 · bd-fetch system snapshot
+
+New [bd-fetch](../bd-fetch/README.md) provides a read-only compact/detailed
+Linux system report, theme-aware terminal output and stable selected-section
+JSON. Nine synthetic/CLI tests, formatting, Clippy, documentation and optimized
+build passed. A local full report observed CPU topology, AMD GPU VRAM and
+temperatures, connected DRM output and root capacity, with no personal
+identifiers or external commands. Twenty warm release JSON invocations took
+a median 2.86 ms including startup (shared host; not a cross-tool benchmark).
+The new project, topic and repository mark are pinned in the map; package
+bundles are unchanged during development.
+
 ## 2026-12-28 · Native mode, XWayland and Arch packaging
 
 [bd-compositor](../bd-compositor/HANDOFF.md) now supports explicit

@@ -43,6 +43,11 @@ class Guide(unittest.TestCase):
             for dep in deps[:-1]:
                 self.assertLess(rows.index(dep), rows.index(name))
 
+    def test_fetch_depends_only_on_cli_and_theme(self):
+        deps = subprocess.check_output([GUIDE, "--deps", "bd-fetch"], text=True).splitlines()
+        self.assertEqual(set(deps), {"bd-fetch", "bd-cli", "bd-theme"})
+        self.assertEqual(deps[-1], "bd-fetch")
+
     def test_minimal_slice(self):
         page = subprocess.check_output([GUIDE, "bd-editor"])
         self.assertLessEqual(len(page), 4096)

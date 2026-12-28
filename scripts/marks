@@ -20,7 +20,7 @@ ALLOWED_ATTRS = {
 
 def make_atlas():
     names = subprocess.check_output([HOME / "scripts" / "guide", "--projects"], text=True).splitlines()
-    cols, unit, row = 5, 140, 124
+    cols, unit, row = 7, 140, 124
     height = ((len(names) + cols - 1) // cols) * row + 8
     svg = ET.Element(T("svg"), {"width": str(cols * unit), "height": str(height),
         "viewBox": f"0 0 {cols * unit} {height}", "role": "img", "aria-label": "Baby Dragon shared repository marks"})
