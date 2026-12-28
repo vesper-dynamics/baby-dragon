@@ -31,8 +31,9 @@ testable app before integrating into the desktop.
   previews, reviewed single-item rename/copy/move, mkdir and home Trash. Next:
   multi-selection, recursive copy, bulk rename, archive validation and recovery.
   Files are read-only until explicit Apply; destination collisions fail closed.
-- **bd-monitor:** per-core CPU, memory, disk/network I/O, process tree and Linux
-  AMD GPU read-only telemetry from sysfs. Keep sampling adapters away from UI.
+- **bd-monitor (initial available):** per-core history graphs, memory, disk/network
+  rates, process tree and AMD GPU telemetry; verified pidfd termination review.
+  Next expanded sensors and long-running workload measurements.
 - **bd-viewer:** folder navigation, image/PDF previews, zoom/pan and metadata;
   explicit crop/rotate/export. Measure actual high-refresh performance.
 - **bd-notes:** ordinary Markdown folders, shared **bd-editor** document storage,

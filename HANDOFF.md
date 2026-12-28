@@ -2,6 +2,17 @@
 
 **Development only.** [revisions.toml](revisions.toml) pins the sibling repositories.
 
+## 2026-12-28 · bd-monitor resource monitor
+
+The [bd-monitor](../bd-monitor/README.md) native GPUI monitor supplies real
+interval CPU and I/O rates, per-core histories, memory and GPU telemetry,
+search/sort/process tree and explicit same-user pidfd SIGTERM review. Reuses
+bd-fetch, bd-process and bd-search. Five tests passed including an owned
+disposable child termination and stale identity refusal. Headless and
+isolated Wayland fixture screenshot passed, with GPU cards adjacent to core
+graphs. Actual aggregate sample passed without saving user process details.
+Long-running performance, physical inputs and varied hardware remain.
+
 ## 2026-12-28 · bd-files folder browser
 
 The [bd-files](../bd-files/README.md) initial native GPUI file manager
