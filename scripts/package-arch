@@ -1,0 +1,106 @@
+#!/usr/bin/env python3
+"""Prepare a versioned Arch split-package source bundle from exact Git commits."""
+import argparse
+import gzip
+import hashlib
+import io
+from pathlib import Path
+import re
+import subprocess
+import tarfile
+import tomllib
+
+HOME = Path(__file__).resolve().parents[1]
+ROOT = HOME.parent
+PACKAGING = HOME / "packaging/arch"
+EXTRA = (
+    "LICENSE", "scripts/private-bus", "scripts/run-native-session",
+    "packaging/arch/baby-dragon-session", "packaging/arch/notices.py",
+)
+
+
+def git(repo, *args):
+    return subprocess.check_output(["git", "-C", str(repo), *args])
+
+
+def pins():
+    result = {}
+    for file in (HOME / "revisions.toml", PACKAGING / "app-revisions.toml"):
+        with file.open("rb") as stream:
+            for name, pin in tomllib.load(stream)["revisions"].items():
+                if name in result or not re.fullmatch(r"[a-z0-9-]+", name):
+                    raise ValueError(f"Invalid/duplicate repository: {name}")
+                if not re.fullmatch(r"[0-9a-f]{40}", pin):
+                    raise ValueError(f"Invalid revision: {name}")
+                if git(ROOT / name, "rev-parse", f"{pin}^{{commit}}").decode().strip() != pin:
+                    raise ValueError(f"Missing exact commit: {name} {pin}")
+                result[name] = pin
+    return dict(sorted(result.items()))
+
+
+def add_bytes(archive, name, data, mode, epoch):
+    info = tarfile.TarInfo(name)
+    info.size, info.mode, info.mtime = len(data), mode, epoch
+    archive.addfile(info, io.BytesIO(data))
+
+
+def archive_sources(destination, revisions, epoch):
+    """Git archive excludes working changes, build output and untracked files."""
+    with destination.open("xb") as output, gzip.GzipFile(
+        filename="", mode="wb", fileobj=output, mtime=0
+    ) as compressed, tarfile.open(fileobj=compressed, mode="w|") as archive:
+        for name, pin in revisions.items():
+            repo = ROOT / name
+            with subprocess.Popen(
+                ["git", "-C", str(repo), "archive", "--format=tar",
+                 f"--prefix=source/{name}/", pin], stdout=subprocess.PIPE
+            ) as process:
+                with tarfile.open(fileobj=process.stdout, mode="r|") as entries:
+                    for info in entries:
+                        # Git archives may include a global header with the commit;
+                        # our own revision manifest records every exact source.
+                        info.pax_headers = {}
+                        archive.addfile(info, entries.extractfile(info) if info.isfile() else None)
+                if process.wait() != 0:
+                    raise RuntimeError(f"git archive failed: {name}")
+        for path in EXTRA:
+            source = HOME / path
+            add_bytes(archive, f"source/baby-dragon/{path}", source.read_bytes(),
+                      source.stat().st_mode & 0o777, epoch)
+        revision_text = "".join(f"{name} {pin}\n" for name, pin in revisions.items())
+        add_bytes(archive, "source/REVISIONS", revision_text.encode(), 0o644, epoch)
+
+
+def prepare(destination):
+    revisions = pins()
+    epoch = max(int(git(ROOT / name, "show", "-s", "--format=%ct", pin))
+                for name, pin in revisions.items())
+    # Arch version is monotonically increasing with source revisions; packaging
+    # changes alone should increment pkgrel in the template.
+    version = f"0.5.0.dev.{epoch}"
+    destination.mkdir(parents=True, exist_ok=False)
+    archive = destination / "baby-dragon-source.tar.gz"
+    archive_sources(archive, revisions, epoch)
+    with archive.open("rb") as stream:
+        checksum = hashlib.file_digest(stream, "sha256").hexdigest()
+    template = (PACKAGING / "PKGBUILD.in").read_text()
+    (destination / "PKGBUILD").write_text(
+        template.replace("@VERSION@", version).replace("@SHA256@", checksum))
+    (destination / "REVISIONS").write_text(
+        "".join(f"{name} {pin}\n" for name, pin in revisions.items()))
+    print(f"Prepared Baby Dragon {version} in {destination}")
+    print("Review PKGBUILD, then run makepkg there (no -i or -s).")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("destination", type=Path, help="new output directory")
+    args = parser.parse_args()
+    try:
+        prepare(args.destination.resolve())
+    except (OSError, ValueError, RuntimeError, subprocess.CalledProcessError) as error:
+        parser.exit(1, f"Package preparation failed: {error}\n")
+
+
+if __name__ == "__main__":
+    main()

@@ -2,6 +2,46 @@
 
 **Development only.** [revisions.toml](revisions.toml) pins the sibling repositories.
 
+## 2026-12-28 · Native mode, XWayland and Arch packaging
+
+[bd-compositor](../bd-compositor/HANDOFF.md) now supports explicit
+`--mode WIDTHxHEIGHT@HZ`, opt-in `--vrr on` and `--xwayland on` for a separate
+rootless X11 display. Ten default and fifteen DRM test executions, formatting
+and Clippy passed. The final real X11 smoke ran inside private mount/network
+namespaces and a fresh /tmp with virtual KWin; actual X11 focus, mapping,
+minimize/restore, workspace switching, graceful display cleanup and preservation
+of all 63 deliberately occupied high display slots passed. No actual native
+hardware mode, VRR or accelerated X11/game verification. X11/Wayland mixed
+clipboard and grabs, multiple outputs, HiDPI and secure lock remain work.
+
+An early development smoke exposed Smithay's stale-PID display-lock behavior
+in a shared executor namespace: it attempted the host display :0. The live
+Plasma VT remained active, but its filesystem X11 socket/lock may have been
+disturbed. No attempt to repair, terminate or restart the host session.
+Allocation now randomly chooses only a high-number unused display, rejects
+any existing filesystem/visible abstract socket or lock, and the smoke
+requires its own mount and network namespaces. This is not an X11 security
+sandbox.
+
+The [Arch package guide](docs/arch-packages.md) provides eight independent
+packages, one versioned group, exact Git source revisions and checksums,
+and a single explicit installed text-VT launcher. Package checks exercise
+reproducible Git source archives, unrelated package file ownership,
+desktop metadata, ELF linkage and safe help paths. The checkout native
+binary was rebuilt with both backend features; the current launcher shares
+the same VT guard as the installed path. The final local `makepkg` build
+(`0.5.0.dev.1798444787-2`) passed with all eight package archives,
+46 distinct package-owned files, all executable linkage, source/package
+checksums and local repository database verified. The final build remaps
+workstation-specific source paths and refuses embedded home/build paths;
+no makepkg source-path warnings remain. A desktop-file category hint
+for MP3 Diags is nonfatal. Nested panel/workspace, private notifications,
+real screencopy and shared-theme repaint smoke tests also passed in
+separate private mount/network namespaces. The map's eleven tests and
+all 20 exact revision pins passed. No pacman install or login-manager
+changes were performed; package files are local development artifacts,
+not a public binary release.
+
 ## 2026-12-27 · Full suite audit (n-massive)
 
 The complete `./scripts/check --all` passed across all 20 registered

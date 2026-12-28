@@ -6,7 +6,7 @@ root=$(cd "$(dirname "$0")/../.." && pwd)
 case "${1:-}" in
     --build)
         [ "$#" -eq 1 ] || { echo "Usage: native-desktop --build" >&2; exit 2; }
-        (cd "$root/bd-compositor" && cargo build --locked --features drm)
+        (cd "$root/bd-compositor" && cargo build --locked --features drm,xwayland)
         # Keep a native-feature binary separate from later nested-only builds.
         source="$root/bd-compositor/target/debug/bd-compositor"
         staged=$(mktemp "$source.drm.XXXXXX")
@@ -18,34 +18,11 @@ case "${1:-}" in
         exit 0 ;;
     --run) shift ;;
     ""|--help|-h)
-        printf '%s\n' 'Usage: native-desktop --build' '       native-desktop --run [--device /dev/dri/cardN] [--connector DP-3] [--screencopy on]' 'Build in Plasma; run only in a separately logged-in active text VT.' 'Ctrl+Alt+Esc exits; Ctrl+Alt+Fn switches VTs.'
+        printf '%s\n' 'Usage: native-desktop --build' '       native-desktop --run [--device /dev/dri/cardN] [--connector DP-3] [--mode 3440x1440@144] [--vrr on] [--xwayland on] [--screencopy on]' 'Build in Plasma; run only in a separately logged-in active text VT.' 'Ctrl+Alt+Esc exits; Ctrl+Alt+Fn switches VTs.'
         exit 0 ;;
     *) echo "Unknown option; see --help" >&2; exit 2 ;;
 esac
-# Fail early here; bd-compositor independently validates controlling tty/seat.
-[ -t 0 ] && [ -z "${DISPLAY:-}${WAYLAND_DISPLAY:-}${WAYLAND_SOCKET:-}" ] || {
-    echo "Run only in a spare foreground text VT, not Plasma or SSH." >&2; exit 2;
-}
-case "$(tty)" in /dev/tty[1-9]|/dev/tty[1-6][0-9]) ;; *) echo "A real Linux text VT is required." >&2; exit 2;; esac
-# Accept only the native hardware selectors, not arbitrary launch arguments.
-remaining=$#
-[ $((remaining % 2)) -eq 0 ] || { echo "Missing native option value" >&2; exit 2; }
-while [ "$remaining" -gt 0 ]; do
-    case "$1" in --device|--connector|--screencopy) ;; *) echo "Unknown native option: $1" >&2; exit 2;; esac
-    if [ "$1" = --screencopy ] && [ "$2" != on ]; then echo "Use --screencopy on to explicitly enable capture." >&2; exit 2; fi
-    [ -n "$2" ] || { echo "Missing native option value" >&2; exit 2; }
-    set -- "$@" "$1" "$2"
-    shift 2
-    remaining=$((remaining-2))
-done
-desktop="$root/bd-desktop/target/debug/bd-desktop"
-compositor="$root/bd-compositor/target/debug/bd-compositor-drm"
-[ -x "$desktop" ] && [ -x "$compositor" ] || { echo "Run native-desktop --build first." >&2; exit 2; }
-command -v foot >/dev/null || { echo "foot is required for this session launcher." >&2; exit 2; }
-exec "$root/baby-dragon/scripts/private-bus" "$compositor" --drm "$@" \
-    --media-keys on --shell-program "$desktop" --shell-arg --panel --shell-arg --reserve --shell-arg --live-tasks \
-    --shell-arg --background --shell-arg --notifications --shell-arg --tray \
-    --shell-arg --panel-edge --shell-arg bottom --shell-arg --system-status --shell-arg --media-controls \
-    --shell-arg --terminal-program --shell-arg foot \
-    --launcher-program "$desktop" --launcher-arg --launcher \
-    --launcher-arg --terminal-program --launcher-arg foot --terminal-program foot
+exec "$root/baby-dragon/scripts/run-native-session" \
+    "$root/bd-compositor/target/debug/bd-compositor-drm" \
+    "$root/bd-desktop/target/debug/bd-desktop" \
+    "$root/baby-dragon/scripts/private-bus" "$@"

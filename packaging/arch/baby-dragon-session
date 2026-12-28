@@ -1,0 +1,5 @@
+#!/bin/sh
+# Installed entry point. Explicit text VT only, not an automatic greeter login.
+set -eu
+exec /usr/lib/baby-dragon/run-native-session /usr/bin/bd-compositor \
+    /usr/bin/bd-desktop /usr/lib/baby-dragon/private-bus "$@"

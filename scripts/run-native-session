@@ -1,0 +1,46 @@
+#!/bin/sh
+# Shared checkout/installed entry point. No login-manager or system changes.
+set -eu
+[ "$#" -ge 3 ] || exit 2
+compositor=$1 desktop=$2 bus=$3
+shift 3
+if [ "${1:-}" = --help ] || [ "${1:-}" = -h ]; then
+    printf '%s\n' 'Native Baby Dragon session (experimental, single output).' \
+        'Options: --device /dev/dri/cardN --connector DP-3 --mode 3440x1440@144' \
+        '         --vrr on --xwayland on --screencopy on' \
+        'Run only from a separately logged-in active text VT.' \
+        'Ctrl+Alt+Esc exits; Ctrl+Alt+Fn switches VTs.'
+    exit 0
+fi
+# bd-compositor independently validates controlling tty, foreground and seat.
+[ -t 0 ] && [ -z "${DISPLAY:-}${WAYLAND_DISPLAY:-}${WAYLAND_SOCKET:-}" ] || {
+    echo "Run only in a spare foreground text VT, not Plasma or SSH." >&2; exit 2;
+}
+case "$(tty)" in /dev/tty[1-9]|/dev/tty[1-5][0-9]|/dev/tty6[0-3]) ;; *) echo "A real Linux text VT is required." >&2; exit 2;; esac
+# Only native selectors/explicit opt-ins; never arbitrary launch programs.
+remaining=$#
+[ $((remaining % 2)) -eq 0 ] || { echo "Missing native option value" >&2; exit 2; }
+while [ "$remaining" -gt 0 ]; do
+    case "$1" in
+        --device|--connector|--mode) ;;
+        --screencopy|--vrr|--xwayland)
+            [ "$2" = on ] || { echo "Use $1 on to explicitly enable it." >&2; exit 2; };;
+        *) echo "Unknown native option: $1" >&2; exit 2;;
+    esac
+    [ -n "$2" ] || { echo "Missing native option value" >&2; exit 2; }
+    set -- "$@" "$1" "$2"
+    shift 2
+    remaining=$((remaining-2))
+done
+[ -x "$desktop" ] && [ -x "$compositor" ] && [ -x "$bus" ] || {
+    echo "Build or install the Baby Dragon session first." >&2; exit 2;
+}
+command -v foot >/dev/null || { echo "foot is required for this session launcher." >&2; exit 2; }
+XDG_CURRENT_DESKTOP=BabyDragon XDG_SESSION_DESKTOP=baby-dragon \
+exec "$bus" "$compositor" --drm "$@" \
+    --media-keys on --shell-program "$desktop" --shell-arg --panel --shell-arg --reserve --shell-arg --live-tasks \
+    --shell-arg --background --shell-arg --notifications --shell-arg --tray \
+    --shell-arg --panel-edge --shell-arg bottom --shell-arg --system-status --shell-arg --media-controls \
+    --shell-arg --terminal-program --shell-arg foot \
+    --launcher-program "$desktop" --launcher-arg --launcher \
+    --launcher-arg --terminal-program --launcher-arg foot --terminal-program foot

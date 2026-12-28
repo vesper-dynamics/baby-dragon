@@ -1,0 +1,98 @@
+#!/usr/bin/env python3
+"""Check a complete Baby Dragon Arch package set without installing it."""
+import argparse
+from pathlib import Path, PurePosixPath
+import subprocess
+
+EXPECTED = {
+    "baby-dragon-session": ("baby-dragon-session",),
+    "bd-compositor": ("bd-compositor",),
+    "bd-desktop": ("bd-desktop",),
+    "weft": ("weft",),
+    "synweft": ("synweft",),
+    "spool": ("spool",),
+    "bd-player": ("bd-player",),
+    "bd-mp3diags": ("bd-mp3diags", "bd-mp3diags-cli"),
+}
+DESKTOPS = {
+    "bd-desktop": "org.babydragon.launcher.window", "weft": "org.babydragon.weft",
+    "synweft": "org.babydragon.synweft", "bd-player": "org.babydragon.player",
+    "bd-mp3diags": "org.babydragon.mp3diags",
+}
+METADATA = {".PKGINFO", ".BUILDINFO", ".MTREE"}
+
+
+def read(package, member):
+    return subprocess.check_output(["bsdtar", "-xOf", str(package), member])
+
+
+def check(directory):
+    found = {}
+    owned = set()
+    versions = set()
+    for package in sorted(directory.glob("*.pkg.tar.zst")):
+        info = {}
+        for line in read(package, ".PKGINFO").decode().splitlines():
+            if " = " in line:
+                key, value = line.split(" = ", 1)
+                info.setdefault(key, []).append(value)
+        name, version = info["pkgname"][0], info["pkgver"][0]
+        if name not in EXPECTED or name in found:
+            raise ValueError(f"Unexpected or duplicate package {name}")
+        if "baby-dragon" not in info.get("group", []) or info.get("arch") != ["x86_64"]:
+            raise ValueError(f"Wrong group/architecture: {name}")
+        found[name] = info
+        versions.add(version)
+        members = subprocess.check_output(["bsdtar", "-tf", str(package)], text=True).splitlines()
+        files = set()
+        for member in members:
+            path = PurePosixPath(member)
+            if path.is_absolute() or ".." in path.parts:
+                raise ValueError(f"Unsafe package path: {name}: {member}")
+            if member in METADATA:
+                continue
+            if not path.parts or path.parts[0] != "usr":
+                raise ValueError(f"Unexpected package path: {name}: {member}")
+            if not member.endswith("/"):
+                files.add(member)
+        if files & owned:
+            raise ValueError(f"Duplicate package paths: {name}: {files & owned}")
+        owned.update(files)
+        for command in EXPECTED[name]:
+            member = f"usr/bin/{command}"
+            if member not in files:
+                raise ValueError(f"Missing command: {member}")
+            if name != "baby-dragon-session" and not read(package, member).startswith(b"\x7fELF"):
+                raise ValueError(f"Not an ELF binary: {member}")
+        if f"usr/share/licenses/{name}/LICENSE" not in files:
+            raise ValueError(f"Missing project license: {name}")
+        if name != "baby-dragon-session":
+            if f"usr/share/licenses/{name}/CARGO-NOTICES.txt" not in files:
+                raise ValueError(f"Missing Cargo notices: {name}")
+        if name in DESKTOPS:
+            app = DESKTOPS[name]
+            if f"usr/share/applications/{app}.desktop" not in files or not any(
+                item.startswith("usr/share/icons/hicolor/") and
+                item.rsplit("/", 1)[-1] in {f"{app}.svg", f"{app}.png"} for item in files
+            ):
+                raise ValueError(f"Missing app entry/icon: {name}")
+        if any(item.startswith("usr/share/wayland-sessions/") for item in files):
+            raise ValueError(f"Unexpected greeter entry: {name}")
+    if set(found) != set(EXPECTED) or len(versions) != 1:
+        raise ValueError("Incomplete or mixed-version package group")
+    version = versions.pop()
+    for dep in ("bd-compositor", "bd-desktop"):
+        if f"{dep}={version}" not in found["baby-dragon-session"].get("depend", []):
+            raise ValueError(f"Session does not pin {dep}={version}")
+    print(f"PASS {len(found)} Baby Dragon packages {version}: "
+          f"{len(owned)} distinct files, matching group, licenses, binaries and icons.")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("directory", type=Path)
+    args = parser.parse_args()
+    try:
+        check(args.directory.resolve())
+    except (OSError, ValueError, KeyError, subprocess.CalledProcessError) as error:
+        parser.exit(1, f"Package check failed: {error}\n")

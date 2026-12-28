@@ -1,0 +1,147 @@
+# Generated with scripts/package-arch. Build only; makepkg does not install.
+pkgbase=baby-dragon
+pkgname=(baby-dragon-session bd-compositor bd-desktop weft synweft spool bd-player bd-mp3diags)
+pkgver=@VERSION@
+pkgrel=2
+pkgdesc='Baby Dragon native Linux desktop and independent Rust applications'
+arch=('x86_64')
+url='https://github.com/vesper-dynamics/baby-dragon'
+license=('MIT')
+groups=('baby-dragon')
+makedepends=('rustup' 'python' 'pkgconf' 'clang' 'cmake' 'desktop-file-utils' 'alsa-lib' 'libinput' 'seatd'
+             'libdrm' 'mesa' 'libglvnd' 'systemd-libs' 'wayland' 'libxkbcommon'
+             'libxkbcommon-x11' 'libxcb' 'fontconfig' 'freetype2' 'vulkan-icd-loader')
+source=('baby-dragon-source.tar.gz')
+sha256sums=('@SHA256@')
+# Use the pinned Cargo release profile rather than workstation-specific -march=native.
+options=('!buildflags' '!lto' '!debug')
+
+# All local sibling dependencies and lockfiles are in the verified archive.
+_build_repos=(bd-compositor bd-desktop weft synweft spool bd-player bd-mp3diags)
+_gui_depends=('glibc' 'gcc-libs' 'libxcb' 'libxkbcommon' 'libxkbcommon-x11' 'wayland'
+              'fontconfig' 'freetype2' 'vulkan-icd-loader' 'vulkan-driver' 'ttf-font' 'hicolor-icon-theme')
+prepare() {
+    # Refuse to let rustup provision a toolchain behind the user's back.
+    rustup run 1.100.1 rustc --version
+    local repo
+    for repo in "${_build_repos[@]}"; do
+        (cd "$srcdir/source/$repo"; rustup run 1.100.1 cargo fetch --locked --target x86_64-unknown-linux-gnu)
+    done
+}
+build() {
+    export CARGO_TARGET_DIR="$srcdir/target"
+    # Strip workstation-specific source paths from panic/debug strings as well
+    # as symbols. Encoded flags preserve paths containing spaces.
+    local cargo_home="${CARGO_HOME:-$HOME/.cargo}" rustup_home="${RUSTUP_HOME:-$HOME/.rustup}"
+    export CARGO_ENCODED_RUSTFLAGS="--remap-path-prefix=$srcdir=/usr/src/baby-dragon"$'\x1f'"--remap-path-prefix=$cargo_home=/usr/src/cargo"$'\x1f'"--remap-path-prefix=$rustup_home=/usr/src/rustup"
+    local repo
+    mkdir -p "$srcdir/notices"
+    for repo in "${_build_repos[@]}"; do
+        local args=() features=""
+        case "$repo" in
+            bd-compositor) features=drm,xwayland; args=(--features "$features");;
+            weft) args=(-p weft-shell);;
+            bd-mp3diags) args=(--workspace);;
+        esac
+        (cd "$srcdir/source/$repo"; rustup run 1.100.1 cargo build --release --locked --offline "${args[@]}")
+        python "$srcdir/source/baby-dragon/packaging/arch/notices.py" \
+            "$srcdir/source/$repo" "$srcdir/notices/$repo.txt" "$features"
+    done
+}
+check() {
+    local command file
+    for command in "${_build_repos[@]}" bd-mp3diags-cli; do
+        file="$srcdir/target/release/$command"
+        [[ -x "$file" ]]
+        readelf -h "$file" >/dev/null
+        if grep -aFq "$srcdir/" "$file" || grep -aFq "$HOME/" "$file"; then
+            echo "Local build path embedded in executable: $command" >&2
+            return 1
+        fi
+        if ldd "$file" | grep -q 'not found'; then
+            echo "Unresolved library: $command" >&2
+            return 1
+        fi
+    done
+    # Explicit help paths are headless and never open the actual display/seat.
+    for command in bd-compositor bd-desktop weft spool bd-mp3diags-cli; do
+        "$srcdir/target/release/$command" --help >/dev/null
+    done
+    for file in "$srcdir/source/"{bd-desktop,weft,synweft,bd-player,bd-mp3diags}/assets/*.desktop; do
+        desktop-file-validate "$file"
+    done
+}
+_stage_bin() {
+    install -Dm755 "$srcdir/target/release/$1" "$pkgdir/usr/bin/$1"
+}
+_stage_license() {
+    install -Dm644 "$srcdir/source/$1/LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+    if [[ $1 != baby-dragon ]]; then
+        install -Dm644 "$srcdir/notices/$1.txt" "$pkgdir/usr/share/licenses/$pkgname/CARGO-NOTICES.txt"
+    fi
+}
+_stage_app() {
+    local repo=$1 id=$2 command=$3 icon size
+    _stage_bin "$command"
+    install -Dm644 "$srcdir/source/$repo/assets/$id.desktop" "$pkgdir/usr/share/applications/$id.desktop"
+    for icon in "$srcdir/source/$repo/assets/icons/hicolor/"*/apps/"$id".{png,svg}; do
+        [[ -f "$icon" ]] || continue
+        size=$(basename "$(dirname "$(dirname "$icon")")")
+        install -Dm644 "$icon" "$pkgdir/usr/share/icons/hicolor/$size/apps/$(basename "$icon")"
+    done
+    _stage_license "$repo"
+}
+package_baby-dragon-session() {
+    pkgdesc='Explicit native Baby Dragon text-VT session launcher'
+    depends=("bd-compositor=$pkgver-$pkgrel" "bd-desktop=$pkgver-$pkgrel" 'sh' 'dbus' 'foot' 'coreutils')
+    optdepends=('xorg-xwayland: X11 app compatibility with --xwayland on'
+                'weft: interactive shell' 'wireplumber: audio status and controls'
+                'networkmanager: network status' 'upower: battery status'
+                'ttf-dejavu: baseline fonts')
+    install -Dm755 "$srcdir/source/baby-dragon/packaging/arch/baby-dragon-session" "$pkgdir/usr/bin/baby-dragon-session"
+    install -Dm755 "$srcdir/source/baby-dragon/scripts/private-bus" "$pkgdir/usr/lib/baby-dragon/private-bus"
+    install -Dm755 "$srcdir/source/baby-dragon/scripts/run-native-session" "$pkgdir/usr/lib/baby-dragon/run-native-session"
+    _stage_license baby-dragon
+    install -Dm644 "$srcdir/source/REVISIONS" "$pkgdir/usr/share/doc/baby-dragon-session/REVISIONS"
+}
+package_bd-compositor() {
+    pkgdesc='Smithay nested and experimental native Wayland compositor'
+    depends=('glibc' 'gcc-libs' 'mesa' 'libdrm' 'libglvnd' 'libinput' 'seatd'
+             'systemd-libs' 'wayland' 'libxkbcommon' 'libxcursor' 'libxcb')
+    optdepends=('xorg-xwayland: isolated X11 compatibility')
+    _stage_bin bd-compositor
+    _stage_license bd-compositor
+}
+package_bd-desktop() {
+    pkgdesc='Baby Dragon desktop shell and launcher'
+    depends=("${_gui_depends[@]}" 'dbus')
+    _stage_app bd-desktop org.babydragon.launcher.window bd-desktop
+}
+package_weft() {
+    pkgdesc='Interactive Bash-style Rust shell with optional AI collaboration'
+    depends=('glibc' 'gcc-libs' 'hicolor-icon-theme')
+    _stage_app weft org.babydragon.weft weft
+}
+package_synweft() {
+    pkgdesc='Native collaborative editor'
+    depends=("${_gui_depends[@]}")
+    _stage_app synweft org.babydragon.synweft synweft
+}
+package_spool() {
+    pkgdesc='Terminal Git interface with inline diffs'
+    depends=('glibc' 'gcc-libs')
+    _stage_bin spool
+    _stage_license spool
+}
+package_bd-player() {
+    pkgdesc='Folder-first native music player'
+    depends=("${_gui_depends[@]}" 'alsa-lib' 'dbus')
+    optdepends=('pipewire-alsa: PipeWire audio integration')
+    _stage_app bd-player org.babydragon.player bd-player
+}
+package_bd-mp3diags() {
+    pkgdesc='Native MP3 diagnostics and explicit lossless repairs'
+    depends=("${_gui_depends[@]}")
+    _stage_app bd-mp3diags org.babydragon.mp3diags bd-mp3diags
+    _stage_bin bd-mp3diags-cli
+}

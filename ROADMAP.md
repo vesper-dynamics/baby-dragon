@@ -62,8 +62,17 @@ inventing unrelated branding. Do not replace existing icons or the mascot.
    without rewriting it. Invalid or contended files preserve the last palette.
    Two real nested Wayland clients passed live repaint after fixing frame pacing.
 2. **First native milestone implemented:** Explicit single-output DRM/KMS, GBM/EGL, udev/libseat and libinput backend. Native build/guard/selection checks pass; validate physical mode, events, VT recovery and exit before extending to multiple outputs, HiDPI and an optional greeter entry alongside Plasma. Keep nested mode and no automatic installation.
-3. **Clipboard and screenshot milestones implemented:** two independent private Wayland clients transfer clipboard, primary selection and drag payloads, reject spoofed drag serials and cancel a negotiated drag safely. Opt-in one-shot screencopy passed real isolated full/region/cursor pixel tests. XWayland, physical tests and cross-toolkit file drag remain.
+3. **Clipboard and screenshot milestones implemented:** two independent private Wayland clients transfer clipboard, primary selection and drag payloads, reject spoofed drag serials and cancel a negotiated drag safely. Opt-in one-shot screencopy passed real isolated full/region/cursor pixel tests. Physical tests and cross-toolkit file drag remain.
 4. **MPRIS2 and Now Playing implemented:** bd-player publishes actual playback projection and transport methods; shell displays and deliberately controls its private-session player; authenticated compositor media keys routed once. Tests pass on private D-Bus; restart player and verify KDE/native hardware keys manually.
-5. First application consumers: bd-files and bd-monitor with shared virtual
+5. **Mode selection and XWayland implemented:** startup mode choice and opt-in
+   KMS VRR, a separate rootless XWayland display with real X11 focus and window
+   management. The isolated virtual X11 smoke preserves occupied display slots
+   and releases its own sockets. Test physical scanout/VRR, accelerated X11
+   and games; mixed X11/Wayland clipboard/grabs are not complete.
+6. **Arch packaging:** versioned [split packages](docs/arch-packages.md), a
+   shared package group and explicit installed text-VT launcher. No host
+   installation, automatic greeter entry or system changes. Physical VT recovery
+   and screen locking are prerequisites to a normal login-manager session.
+7. First application consumers: bd-files and bd-monitor with shared virtual
    rows. Files mutations and process termination must be explicit, never
    automatic. Verify targets before applying.
