@@ -1,0 +1,126 @@
+#!/usr/bin/env python3
+"""Stage a disposable Archiso build from verified matching local packages."""
+import argparse
+import hashlib
+import importlib.machinery
+import importlib.util
+from pathlib import Path
+import re
+import shlex
+import shutil
+import subprocess
+
+HOME = Path(__file__).resolve().parents[1]
+LIVE = HOME / "packaging/live"
+RELENG = Path("/usr/share/archiso/configs/releng")
+
+
+def load_script(name):
+    loader = importlib.machinery.SourceFileLoader(name.replace("-", "_"), str(HOME / "scripts" / name))
+    spec = importlib.util.spec_from_loader(loader.name, loader)
+    module = importlib.util.module_from_spec(spec)
+    loader.exec_module(module)
+    return module
+
+
+def digest(path):
+    with path.open("rb") as stream:
+        return hashlib.file_digest(stream, "sha256").hexdigest()
+
+
+def prepare(packages, destination, releng=RELENG):
+    # Only locally built packages from the current source snapshot are accepted.
+    checker = load_script("check-arch-packages")
+    checker.check(packages)
+    pins = load_script("package-arch").pins()
+    manifest = "".join(f"{name} {pin}\n" for name, pin in pins.items()).encode()
+    session = next(packages.glob("baby-dragon-session-*.pkg.tar.zst"))
+    if checker.read(session, "usr/share/doc/baby-dragon-session/REVISIONS") != manifest:
+        raise ValueError("Package revision manifest is not the current pinned source set")
+    if destination.is_symlink():
+        raise ValueError("Staging path must not be a symlink")
+    stage = destination.resolve()
+    # Pacman configuration uses absolute filesystem paths without shell quoting.
+    if not re.fullmatch(r"/[A-Za-z0-9_./-]+", str(stage)):
+        raise ValueError("Staging path must be an absolute path without spaces or special characters")
+    if stage.exists() or stage.is_symlink():
+        raise ValueError("Choose a new staging directory")
+    for item in ("syslinux", "efiboot"):
+        if not (releng / item).exists():
+            raise ValueError(f"Installed archiso releng profile missing {item}")
+    stage.mkdir(parents=True, exist_ok=False)
+    profile = stage / "profile"
+    shutil.copytree(LIVE, profile, symlinks=True)
+    # Copy only upstream boot assets, never its root login, SSH or cloud-init config.
+    for name in ("syslinux", "efiboot"):
+        shutil.copytree(releng / name, profile / name)
+        for config in (profile / name).rglob("*"):
+            if config.is_file() and config.suffix in {".cfg", ".conf"}:
+                body = config.read_text().replace("Arch Linux install medium", "Baby Dragon live desktop")
+                body = body.replace("MENU TITLE Arch Linux", "MENU TITLE Baby Dragon")
+                body = body.replace("It allows you to install Arch Linux or perform system maintenance.",
+                                    "Experimental desktop; no installer is included.")
+                config.write_text(body)
+    # Minimal profile lacks the optional speech and memory-test tools.
+    for entry in (profile / "efiboot/loader/entries").glob("0[23]-*.conf"):
+        entry.unlink()
+    syslinux = profile / "syslinux/archiso_sys-linux.cfg"
+    if syslinux.is_file():
+        body = syslinux.read_text().split("# Accessibility boot option", 1)[0]
+        syslinux.write_text(body)
+    tail = profile / "syslinux/archiso_tail.cfg"
+    if tail.is_file():
+        body = tail.read_text()
+        if "# https://www.memtest.org/" in body and "LABEL reboot" in body:
+            tail.write_text(body.split("# https://www.memtest.org/", 1)[0] +
+                            "LABEL reboot" + body.split("LABEL reboot", 1)[1])
+    repository = stage / "repo"
+    repository.mkdir()
+    (stage / "cache").mkdir()
+    (stage / "keyring").mkdir(mode=0o700)
+    totals = []
+    for original in sorted(packages.glob("*.pkg.tar.zst")):
+        copied = repository / original.name
+        sha = digest(original)
+        shutil.copyfile(original, copied)
+        if digest(copied) != sha:
+            raise ValueError(f"Package changed while staging: {original.name}")
+        totals.append(f"{sha}  {original.name}\n")
+    archive_names = sorted(p.name for p in repository.glob("*.pkg.tar.zst"))
+    subprocess.run(["repo-add", "baby-dragon.db.tar.zst", *archive_names], cwd=repository, check=True)
+    for database in ("baby-dragon.db.tar.zst", "baby-dragon.files.tar.zst"):
+        totals.append(f"{digest(repository / database)}  {database}\n")
+    (repository / "SHA256SUMS").write_text("".join(totals))
+    (stage / "REVISIONS").write_bytes(manifest)
+    # Signature exception is restricted to this local staged repository. All
+    # official Arch packages must be signed by trusted Arch keys.
+    (profile / "pacman.conf").write_text(
+        "[options]\nArchitecture = x86_64\nSigLevel = Required DatabaseOptional\n"
+        f"CacheDir = {stage / 'cache'}\nGPGDir = {stage / 'keyring'}\nParallelDownloads = 5\n"
+        f"\n[baby-dragon]\nSigLevel = Never\nServer = file://{repository}\n"
+        "\n[core]\nServer = https://geo.mirror.pkgbuild.com/$repo/os/$arch\n"
+        "\n[extra]\nServer = https://geo.mirror.pkgbuild.com/$repo/os/$arch\n")
+    # The live filesystem uses the official signed repositories only, not the
+    # ephemeral build host path.
+    (profile / "airootfs/etc/pacman.conf").write_text(
+        "[options]\nArchitecture = auto\nSigLevel = Required DatabaseOptional\n"
+        "\n[core]\nServer = https://geo.mirror.pkgbuild.com/$repo/os/$arch\n"
+        "\n[extra]\nServer = https://geo.mirror.pkgbuild.com/$repo/os/$arch\n")
+    print(f"Prepared live ISO profile: {profile}")
+    print("Build explicitly as an unprivileged user:")
+    print(shlex.join([str(HOME / "scripts/build-live"), str(stage)]))
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("packages", type=Path)
+    parser.add_argument("destination", type=Path)
+    args = parser.parse_args()
+    try:
+        prepare(args.packages.resolve(), args.destination)
+    except (OSError, ValueError, KeyError, subprocess.CalledProcessError) as error:
+        parser.exit(1, f"Live profile preparation failed: {error}\n")
+
+
+if __name__ == "__main__":
+    main()

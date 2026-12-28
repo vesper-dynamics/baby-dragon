@@ -26,7 +26,8 @@ Each repository gives contributors a narrow starting point in `AGENTS.md`, expli
 | --- | --- |
 | `./scripts/nested-desktop shared bottom` | Real desktop shell, tested in an isolated virtual Wayland host. |
 | `./scripts/native-desktop --build` then `--run` from a spare text VT | Direct hardware backend compiled; real rendering, input and VT recovery still need physical verification. |
-| [Arch split packages](docs/arch-packages.md) | Build versioned packages for the native desktop and five standalone apps from pinned commits; no installation required. |
+| [Live image profile](docs/live-image.md) | Experimental Archiso staging and VM-first boot plan; image build/boot not yet verified. |
+| [Arch split packages](docs/arch-packages.md) | Build versioned packages for the native desktop and eight standalone apps from pinned commits; no installation required. |
 | [Weft](https://github.com/vesper-dynamics/weft) · [Synweft](https://github.com/vesper-dynamics/synweft) | Standalone shell and collaborative editor. |
 | [Baby Dragon Player](https://github.com/vesper-dynamics/bd-player) · [MP3 Diags](https://github.com/vesper-dynamics/bd-mp3diags) | Standalone native music tools, with MPRIS in the player. |
 

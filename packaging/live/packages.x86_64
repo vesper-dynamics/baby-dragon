@@ -1,0 +1,47 @@
+# Base, rescue console and live boot
+base
+linux
+linux-firmware
+amd-ucode
+intel-ucode
+mkinitcpio
+mkinitcpio-archiso
+syslinux
+archlinux-keyring
+less
+nano
+btrfs-progs
+e2fsprogs
+dosfstools
+# Native desktop runtime (hardware + virtual graphics)
+mesa
+vulkan-radeon
+vulkan-intel
+vulkan-virtio
+vulkan-swrast
+xorg-xwayland
+foot
+ttf-dejavu
+noto-fonts
+noto-fonts-emoji
+xdg-utils
+# Networking and media
+networkmanager
+pipewire
+pipewire-pulse
+pipewire-alsa
+wireplumber
+alsa-utils
+upower
+# Baby Dragon packages (one matching source snapshot)
+baby-dragon-session
+bd-compositor
+bd-desktop
+weft
+synweft
+spool
+bd-player
+bd-mp3diags
+bd-files
+bd-monitor
+bd-fetch

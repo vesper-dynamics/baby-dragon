@@ -48,6 +48,9 @@ does not register a session or install anything on the host. Do not add
 | spool | Terminal Git interface |
 | bd-player | Native music player with MPRIS |
 | bd-mp3diags | GUI and CLI diagnostics and explicit MP3 repairs |
+| bd-files | Native file manager |
+| bd-monitor | Native system monitor |
+| bd-fetch | Terminal hardware and system summary (bdfetch) |
 
 Each binary and desktop asset is owned by its respective package. Cargo dependency license declarations and available bundled notice texts are included with each app; review upstream notices before public binary redistribution. No install
 hooks enable a service, edit the login manager, set a default application,
@@ -73,6 +76,9 @@ not a pacman configuration. Package version reflects the newest source commit
 timestamp, with a packaging revision for recipe-only updates. Rebuild from a
 new snapshot for upgrades; never mix compositor and shell package versions.
 
+For a disposable live image instead of an installed session, see the
+[Archiso profile](live-image.md).
+
 ## Run safely
 
 The installed command is `baby-dragon-session`. It refuses to run in a Plasma
@@ -95,11 +101,11 @@ does not promise Steam, Proton, or every X11 protocol is ready.
 
 ## Removal
 
-If you have installed all eight packages and want to remove them, exit the
+If you have installed all eleven packages and want to remove them, exit the
 native session before running:
 
 ```sh
-sudo pacman -R baby-dragon-session bd-compositor bd-desktop weft synweft spool bd-player bd-mp3diags
+sudo pacman -R baby-dragon-session bd-compositor bd-desktop weft synweft spool bd-player bd-mp3diags bd-files bd-monitor bd-fetch
 ```
 
 Omit any package you did not install or want to keep. This removes only

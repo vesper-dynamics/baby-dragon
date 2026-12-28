@@ -2,6 +2,24 @@
 
 **Development only.** [revisions.toml](revisions.toml) pins the sibling repositories.
 
+## 2026-12-28 · Live distribution staging
+
+The [live image profile](docs/live-image.md) extends the Arch package group
+to eleven packages (Files, Monitor and Fetch included), stages a verified
+revision manifest and local repository, and defines a disposable non-root
+desktop login plus separate local recovery console. The profile tests use synthetic inputs; they never alter a host session.
+A complete local development package build (`0.5.0.dev.1798468962-3`) passed
+source SHA-256 verification, release compilation and executable checks, and
+all eleven package archives passed validation (60 distinct owned files).
+The actual staging command built a 73 MiB local repository/profile with
+thirteen verified checksums and an independently configured official-package
+trust policy. All 14 integration-map tests and 23 pinned revisions passed.
+The image builder requires rootless Archiso with subordinate UID/GID support.
+The actual build entry point checked all thirteen hashes, then stopped before
+creating its work/output directory: the executor's `newuidmap` could not set
+capabilities. No actual ISO or VM boot is verified. No host configuration or
+packages were changed.
+
 ## 2026-12-28 · bd-monitor resource monitor
 
 The [bd-monitor](../bd-monitor/README.md) native GPUI monitor supplies real

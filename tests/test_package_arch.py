@@ -49,7 +49,7 @@ class ArchPackage(unittest.TestCase):
 
     def test_split_staging_owns_only_its_files(self):
         packages = ("baby-dragon-session", "bd-compositor", "bd-desktop", "weft",
-                    "synweft", "spool", "bd-player", "bd-mp3diags")
+                    "synweft", "spool", "bd-player", "bd-mp3diags", "bd-files", "bd-monitor", "bd-fetch")
         with tempfile.TemporaryDirectory() as tmp:
             directory = Path(tmp)
             source = directory / "source"
@@ -64,7 +64,7 @@ class ArchPackage(unittest.TestCase):
             notices.mkdir()
             for repo in packages[1:]:
                 (notices / f"{repo}.txt").write_text("fixture")
-            for command in (*packages[1:], "bd-mp3diags-cli"):
+            for command in (*packages[1:-1], "bd-mp3diags-cli", "bdfetch"):
                 binary = target / command
                 binary.write_text("#!/bin/sh\nexit 0\n")
                 binary.chmod(0o755)
@@ -92,6 +92,8 @@ class ArchPackage(unittest.TestCase):
                     self.assertTrue(list(stage.glob(f"usr/share/icons/hicolor/*/apps/{entry['Icon']}.*")))
             self.assertIn(Path("usr/bin/baby-dragon-session"), paths)
             self.assertIn(Path("usr/bin/bd-mp3diags-cli"), paths)
+            self.assertIn(Path("usr/bin/bdfetch"), paths)
+            self.assertIn(Path("usr/share/licenses/bd-fetch/LICENSE-fastfetch.txt"), paths)
             self.assertFalse(any("wayland-sessions" in str(path) for path in paths))
 
     def test_non_tty_is_refused_without_launching(self):

@@ -1,8 +1,8 @@
 # Generated with scripts/package-arch. Build only; makepkg does not install.
 pkgbase=baby-dragon
-pkgname=(baby-dragon-session bd-compositor bd-desktop weft synweft spool bd-player bd-mp3diags)
+pkgname=(baby-dragon-session bd-compositor bd-desktop weft synweft spool bd-player bd-mp3diags bd-files bd-monitor bd-fetch)
 pkgver=@VERSION@
-pkgrel=2
+pkgrel=3
 pkgdesc='Baby Dragon native Linux desktop and independent Rust applications'
 arch=('x86_64')
 url='https://github.com/vesper-dynamics/baby-dragon'
@@ -17,7 +17,7 @@ sha256sums=('@SHA256@')
 options=('!buildflags' '!lto' '!debug')
 
 # All local sibling dependencies and lockfiles are in the verified archive.
-_build_repos=(bd-compositor bd-desktop weft synweft spool bd-player bd-mp3diags)
+_build_repos=(bd-compositor bd-desktop weft synweft spool bd-player bd-mp3diags bd-files bd-monitor bd-fetch)
 _gui_depends=('glibc' 'gcc-libs' 'libxcb' 'libxkbcommon' 'libxkbcommon-x11' 'wayland'
               'fontconfig' 'freetype2' 'vulkan-icd-loader' 'vulkan-driver' 'ttf-font' 'hicolor-icon-theme')
 prepare() {
@@ -50,7 +50,7 @@ build() {
 }
 check() {
     local command file
-    for command in "${_build_repos[@]}" bd-mp3diags-cli; do
+    for command in bd-compositor bd-desktop weft synweft spool bd-player bd-mp3diags bd-mp3diags-cli bd-files bd-monitor bdfetch; do
         file="$srcdir/target/release/$command"
         [[ -x "$file" ]]
         readelf -h "$file" >/dev/null
@@ -64,10 +64,10 @@ check() {
         fi
     done
     # Explicit help paths are headless and never open the actual display/seat.
-    for command in bd-compositor bd-desktop weft spool bd-mp3diags-cli; do
+    for command in bd-compositor bd-desktop weft spool bd-mp3diags-cli bdfetch; do
         "$srcdir/target/release/$command" --help >/dev/null
     done
-    for file in "$srcdir/source/"{bd-desktop,weft,synweft,bd-player,bd-mp3diags}/assets/*.desktop; do
+    for file in "$srcdir/source/"{bd-desktop,weft,synweft,bd-player,bd-mp3diags,bd-files,bd-monitor}/assets/*.desktop; do
         desktop-file-validate "$file"
     done
 }
@@ -144,4 +144,22 @@ package_bd-mp3diags() {
     depends=("${_gui_depends[@]}")
     _stage_app bd-mp3diags org.babydragon.mp3diags bd-mp3diags
     _stage_bin bd-mp3diags-cli
+}
+
+package_bd-files() {
+    pkgdesc='Native folder-first file manager with reviewed file operations'
+    depends=("${_gui_depends[@]}")
+    _stage_app bd-files org.babydragon.files bd-files
+}
+package_bd-monitor() {
+    pkgdesc='Native system and process monitor with reviewed termination'
+    depends=("${_gui_depends[@]}")
+    _stage_app bd-monitor org.babydragon.monitor bd-monitor
+}
+package_bd-fetch() {
+    pkgdesc='Fast local terminal system summary'
+    depends=('glibc' 'gcc-libs')
+    _stage_bin bdfetch
+    _stage_license bd-fetch
+    install -Dm644 "$srcdir/source/bd-fetch/assets/logos/LICENSE-fastfetch.txt" "$pkgdir/usr/share/licenses/$pkgname/LICENSE-fastfetch.txt"
 }

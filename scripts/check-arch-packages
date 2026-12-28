@@ -13,11 +13,15 @@ EXPECTED = {
     "spool": ("spool",),
     "bd-player": ("bd-player",),
     "bd-mp3diags": ("bd-mp3diags", "bd-mp3diags-cli"),
+    "bd-files": ("bd-files",),
+    "bd-monitor": ("bd-monitor",),
+    "bd-fetch": ("bdfetch",),
 }
 DESKTOPS = {
     "bd-desktop": "org.babydragon.launcher.window", "weft": "org.babydragon.weft",
     "synweft": "org.babydragon.synweft", "bd-player": "org.babydragon.player",
     "bd-mp3diags": "org.babydragon.mp3diags",
+    "bd-files": "org.babydragon.files", "bd-monitor": "org.babydragon.monitor",
 }
 METADATA = {".PKGINFO", ".BUILDINFO", ".MTREE"}
 
@@ -69,6 +73,8 @@ def check(directory):
         if name != "baby-dragon-session":
             if f"usr/share/licenses/{name}/CARGO-NOTICES.txt" not in files:
                 raise ValueError(f"Missing Cargo notices: {name}")
+        if name == "bd-fetch" and "usr/share/licenses/bd-fetch/LICENSE-fastfetch.txt" not in files:
+            raise ValueError("Missing Fastfetch logo attribution")
         if name in DESKTOPS:
             app = DESKTOPS[name]
             if f"usr/share/applications/{app}.desktop" not in files or not any(

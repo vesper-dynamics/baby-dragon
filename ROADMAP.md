@@ -15,7 +15,7 @@ The [framework](docs/decisions/0002-terminal-framework.md) supports a shared doc
 
 ## Wider direction
 
-An Arch-based Linux image with a tested rescue path, package tools, typed operations, local knowledge and encrypted storage are design directions. They have no implementations in this checkpoint. Add a shared crate only when it has a clear owner and a tested consumer.
+An Arch-based Linux image now has a development [live-image profile](docs/live-image.md) with a separate local recovery console and versioned package staging. ISO build and VM boot still need verification. Typed operations, local knowledge and encrypted storage remain wider design directions. Add a shared crate only when it has a clear owner and a tested consumer.
 
 ## Deferred exploration
 

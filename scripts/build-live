@@ -1,0 +1,22 @@
+#!/bin/sh
+# Run Archiso unprivileged. No sudo, host package installation or block devices.
+set -eu
+[ "$#" -eq 1 ] || { echo "Usage: build-live STAGED_DIRECTORY" >&2; exit 2; }
+[ "$(id -u)" -ne 0 ] || { echo "Run as a regular user, not root." >&2; exit 2; }
+stage=$(realpath -e "$1")
+[ -f "$stage/profile/profiledef.sh" ] && [ -f "$stage/repo/SHA256SUMS" ] &&
+    [ -f "$stage/REVISIONS" ] || { echo "Use scripts/prepare-live first." >&2; exit 2; }
+[ ! -e "$stage/work" ] && [ ! -e "$stage/out" ] || {
+    echo "Choose a fresh staging directory; previous builds are preserved." >&2; exit 2;
+}
+(cd "$stage/repo" && sha256sum --strict -c SHA256SUMS)
+command -v mkarchiso >/dev/null || { echo "Archiso is required." >&2; exit 2; }
+unshare --map-auto --map-root-user -- true || {
+    echo "Unprivileged subordinate UID/GID namespaces unavailable. Build in a dedicated Arch VM." >&2
+    exit 2
+}
+# Populate an independent build keyring from the installed Arch trust anchors,
+# rather than copying or modifying the host's pacman keyring.
+unshare --map-auto --map-root-user -- pacman-key --gpgdir "$stage/keyring" --init
+unshare --map-auto --map-root-user -- pacman-key --gpgdir "$stage/keyring" --populate archlinux
+exec mkarchiso -v -w "$stage/work" -o "$stage/out" "$stage/profile"

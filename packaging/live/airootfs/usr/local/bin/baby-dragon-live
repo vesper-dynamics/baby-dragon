@@ -1,0 +1,11 @@
+#!/bin/sh
+# A failed or exited desktop returns to the logged-in shell, without a retry loop.
+set -eu
+[ -f /etc/baby-dragon-live ] && [ -d /run/archiso/bootmnt ] &&
+    [ "$(id -u)" = 1000 ] && [ "$(id -un)" = dragon ] &&
+    [ "$(tty)" = /dev/tty1 ] && [ -z "${DISPLAY:-}${WAYLAND_DISPLAY:-}${WAYLAND_SOCKET:-}" ] || {
+    echo "Baby Dragon live launcher is only for the live image's first text console." >&2
+    exit 2
+}
+# Start only native desktop; XWayland and screencopy remain opt-in.
+exec baby-dragon-session "$@"
