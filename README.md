@@ -1,6 +1,12 @@
 # Baby Dragon
 
-Baby Dragon is a family of Rust projects for a Linux computer that people and AI can work on together. Today you can run a shell, inspect processes and reuse the libraries below. Ordinary commands, collaborative editing, search and manual plans work with inference disabled.
+<img align="right" src="assets/repo-mark.svg" width="96" height="96" alt="Baby Dragon flame repository mark">
+
+**A native Rust userland and desktop for a Linux computer that people and AI can work on together.**
+
+Small independent components. Shared visual foundations. Ordinary commands, collaborative editing, search and manual plans work with inference disabled.
+
+[Try the desktop](#desktop-foundations) · [Applications](#find-one-place-to-start) · [Contributor guide](CONTRIBUTING.md) · [Current checkpoint](HANDOFF.md) · [Roadmap](ROADMAP.md)
 
 This repository is the map. Its parent holds separate Git checkouts. The shell and utilities build without the map. No background service or account is required.
 
@@ -14,7 +20,21 @@ Each repository gives contributors a narrow starting point in `AGENTS.md`, expli
 
 ## Desktop foundations
 
-[bd-desktop](../bd-desktop/README.md) provides the shell and a synthetic attention prototype. [bd-compositor](../bd-compositor/README.md) supplies both isolated nested Wayland rendering and an experimental opt-in native DRM/KMS/session backend; no native greeter session is installed. Both develop independently.
+[bd-desktop](https://github.com/vesper-dynamics/bd-desktop) provides the shell and a synthetic attention prototype. [bd-compositor](https://github.com/vesper-dynamics/bd-compositor) supplies both isolated nested Wayland rendering and an experimental opt-in native DRM/KMS/session backend; no native greeter session is installed. Both develop independently.
+
+| Try | Current status |
+| --- | --- |
+| `./scripts/nested-desktop shared bottom` | Real desktop shell, tested in an isolated virtual Wayland host. |
+| `./scripts/native-desktop --build` then `--run` from a spare text VT | Direct hardware backend compiled; real rendering, input and VT recovery still need physical verification. |
+| [Weft](https://github.com/vesper-dynamics/weft) · [Synweft](https://github.com/vesper-dynamics/synweft) | Standalone shell and collaborative editor. |
+| [Baby Dragon Player](https://github.com/vesper-dynamics/bd-player) · [MP3 Diags](https://github.com/vesper-dynamics/bd-mp3diags) | Standalone native music tools, with MPRIS in the player. |
+
+## A shared visual identity
+
+<img src="assets/suite-marks.svg" width="700" alt="Twenty distinct Baby Dragon repository marks, shown together in the shared dark and lavender family style">
+
+The vector marks are new navigational symbols for the component repositories.
+Existing player and MP3 Diags mascot artwork stays unchanged. See [visual identity](docs/visual-identity.md) for the mark palette, staging rules, and how to update the atlas.
 
 ## Interface frameworks
 
@@ -27,7 +47,7 @@ Both frameworks use the visual roles in [`bd-theme`](https://github.com/vesper-d
 
 ## Try Synweft
 
-Run `(cd ../synweft && cargo run --locked)` on a Linux desktop to try [First light](../synweft/README.md). A local space holds project folders and tabs. Each draft keeps its own conversation. Ctrl+2 expands the sidebar discussion and F11 focuses the editor. Select a passage, press Ctrl+L and post a local note. After editing above it, click its reference. Add `-- --project . --file README.md --repo .` to open a local draft and read Git status once. Ctrl+S saves a new copy. The [interaction guide](../synweft/docs/interface.md) shows the running application.
+Run `(cd ../synweft && cargo run --locked)` on a Linux desktop to try [First light](https://github.com/vesper-dynamics/synweft). A local space holds project folders and tabs. Each draft keeps its own conversation. Ctrl+2 expands the sidebar discussion and F11 focuses the editor. Select a passage, press Ctrl+L and post a local note. After editing above it, click its reference. Add `-- --project . --file README.md --repo .` to open a local draft and read Git status once. Ctrl+S saves a new copy. The [interaction guide](https://github.com/vesper-dynamics/synweft/blob/main/docs/interface.md) shows the running application.
 
 Use `./scripts/guide --deps synweft` for the checkout list. Read [the workspace decision](docs/decisions/0003-synweft.md) for ownership and [the task route](topics/synweft.md) to trace a review through the libraries.
 
@@ -50,24 +70,24 @@ For a change spanning applications, read one workflow. [Shell submission](topics
 
 | Repository | Responsibility | Start here |
 | --- | --- | --- |
-| [Synweft](../synweft/README.md) | Edit a local draft, discuss a passage and review an example change. | [src/workspace.rs](../synweft/src/workspace.rs) |
-| [Spool](../spool/README.md) | Navigate Git files, branches, commits and in-place inline diffs in the terminal. | [src/app.rs](../spool/src/app.rs) |
-| [bd-collaboration](../bd-collaboration/README.md) | Keep attributed messages, review decisions and transferable revolving context. | [src/lib.rs](../bd-collaboration/src/lib.rs) |
-| [bd-git](../bd-git/README.md) | Inspect an explicit Git worktree through gix. | [src/lib.rs](../bd-git/src/lib.rs) |
-| [bd-gui](../bd-gui/README.md) | Share GPUI window defaults, controls and semantic colors. | [src/lib.rs](../bd-gui/src/lib.rs) |
-| [bd-search](../bd-search/README.md) | Rank borrowed text with bounded queries and stable results. | [src/query.rs](../bd-search/src/query.rs) |
-| [bd-editor](../bd-editor/README.md) | Edit replicated commands and shared documents with human and assistant contributions. | [src/buffer/proposal.rs](../bd-editor/src/buffer/proposal.rs) |
-| [bd-praxis](../bd-praxis/README.md) | Track revisions, attempts and evidence for a goal. | [src/verification.rs](../bd-praxis/src/verification.rs) |
-| [bd-context](../bd-context/README.md) | Select evidence and assemble requests within explicit budgets. | [src/context/chat.rs](../bd-context/src/context/chat.rs) |
-| [bd-provider](../bd-provider/README.md) | Validate model profiles and transport local or explicit external requests. | [src/settings.rs](../bd-provider/src/settings.rs) |
-| [bd-agent](../bd-agent/README.md) | Coordinate local tool rounds, worker selection and reviewed proposals. | [src/host.rs](../bd-agent/src/host.rs) |
-| [bd-terminal](../bd-terminal/README.md) | Own a prompt or alternate screen, decode keys and restore terminal state. | [src/lib.rs](../bd-terminal/src/lib.rs) |
-| [bd-theme](../bd-theme/README.md) | Provide stable visual roles independently of the renderer. | [src/lib.rs](../bd-theme/src/lib.rs) |
-| [bd-ui](../bd-ui/README.md) | Compose applications with reusable surfaces, typed input, text views, charts and data grids. | [src/lib.rs](../bd-ui/src/lib.rs) |
-| [bd-cli](../bd-cli/README.md) | Parse verbs, validate options and supply completion, help and JSON discovery. | [src/lib.rs](../bd-cli/src/lib.rs) |
-| [bd-showcase](../bd-showcase/README.md) | Run a shared editor, live synthetic monitor and widget gallery. | [src/view.rs](../bd-showcase/src/view.rs) |
-| [bd-process](../bd-process/README.md) | Inspect Linux processes in a live terminal or as plain text and JSON. | [src/lib.rs](../bd-process/src/lib.rs) |
-| [weft](../weft/README.md) | Run a persistent Brush shell with a collaborative prompt and optional assistance. | [shell/src/editor/submission.rs](../weft/shell/src/editor/submission.rs) |
+| [Synweft](https://github.com/vesper-dynamics/synweft) | Edit a local draft, discuss a passage and review an example change. | [src/workspace.rs](https://github.com/vesper-dynamics/synweft/blob/main/src/workspace.rs) |
+| [Spool](https://github.com/vesper-dynamics/spool) | Navigate Git files, branches, commits and in-place inline diffs in the terminal. | [src/app.rs](https://github.com/vesper-dynamics/spool/blob/main/src/app.rs) |
+| [bd-collaboration](https://github.com/vesper-dynamics/bd-collaboration) | Keep attributed messages, review decisions and transferable revolving context. | [src/lib.rs](https://github.com/vesper-dynamics/bd-collaboration/blob/main/src/lib.rs) |
+| [bd-git](https://github.com/vesper-dynamics/bd-git) | Inspect an explicit Git worktree through gix. | [src/lib.rs](https://github.com/vesper-dynamics/bd-git/blob/main/src/lib.rs) |
+| [bd-gui](https://github.com/vesper-dynamics/bd-gui) | Share GPUI window defaults, controls and semantic colors. | [src/lib.rs](https://github.com/vesper-dynamics/bd-gui/blob/main/src/lib.rs) |
+| [bd-search](https://github.com/vesper-dynamics/bd-search) | Rank borrowed text with bounded queries and stable results. | [src/query.rs](https://github.com/vesper-dynamics/bd-search/blob/main/src/query.rs) |
+| [bd-editor](https://github.com/vesper-dynamics/bd-editor) | Edit replicated commands and shared documents with human and assistant contributions. | [src/buffer/proposal.rs](https://github.com/vesper-dynamics/bd-editor/blob/main/src/buffer/proposal.rs) |
+| [bd-praxis](https://github.com/vesper-dynamics/bd-praxis) | Track revisions, attempts and evidence for a goal. | [src/verification.rs](https://github.com/vesper-dynamics/bd-praxis/blob/main/src/verification.rs) |
+| [bd-context](https://github.com/vesper-dynamics/bd-context) | Select evidence and assemble requests within explicit budgets. | [src/context/chat.rs](https://github.com/vesper-dynamics/bd-context/blob/main/src/context/chat.rs) |
+| [bd-provider](https://github.com/vesper-dynamics/bd-provider) | Validate model profiles and transport local or explicit external requests. | [src/settings.rs](https://github.com/vesper-dynamics/bd-provider/blob/main/src/settings.rs) |
+| [bd-agent](https://github.com/vesper-dynamics/bd-agent) | Coordinate local tool rounds, worker selection and reviewed proposals. | [src/host.rs](https://github.com/vesper-dynamics/bd-agent/blob/main/src/host.rs) |
+| [bd-terminal](https://github.com/vesper-dynamics/bd-terminal) | Own a prompt or alternate screen, decode keys and restore terminal state. | [src/lib.rs](https://github.com/vesper-dynamics/bd-terminal/blob/main/src/lib.rs) |
+| [bd-theme](https://github.com/vesper-dynamics/bd-theme) | Provide stable visual roles independently of the renderer. | [src/lib.rs](https://github.com/vesper-dynamics/bd-theme/blob/main/src/lib.rs) |
+| [bd-ui](https://github.com/vesper-dynamics/bd-ui) | Compose applications with reusable surfaces, typed input, text views, charts and data grids. | [src/lib.rs](https://github.com/vesper-dynamics/bd-ui/blob/main/src/lib.rs) |
+| [bd-cli](https://github.com/vesper-dynamics/bd-cli) | Parse verbs, validate options and supply completion, help and JSON discovery. | [src/lib.rs](https://github.com/vesper-dynamics/bd-cli/blob/main/src/lib.rs) |
+| [bd-showcase](https://github.com/vesper-dynamics/bd-showcase) | Run a shared editor, live synthetic monitor and widget gallery. | [src/view.rs](https://github.com/vesper-dynamics/bd-showcase/blob/main/src/view.rs) |
+| [bd-process](https://github.com/vesper-dynamics/bd-process) | Inspect Linux processes in a live terminal or as plain text and JSON. | [src/lib.rs](https://github.com/vesper-dynamics/bd-process/blob/main/src/lib.rs) |
+| [weft](https://github.com/vesper-dynamics/weft) | Run a persistent Brush shell with a collaborative prompt and optional assistance. | [shell/src/editor/submission.rs](https://github.com/vesper-dynamics/weft/blob/main/shell/src/editor/submission.rs) |
 
 ## Build your own application
 

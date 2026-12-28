@@ -1,0 +1,76 @@
+#!/usr/bin/env python3
+"""Build/verify a static SVG atlas of the pinned sibling repository marks."""
+import argparse
+from copy import deepcopy
+from pathlib import Path
+import subprocess
+import xml.etree.ElementTree as ET
+
+HOME = Path(__file__).resolve().parents[1]
+ROOT = HOME.parent
+NS = "http://www.w3.org/2000/svg"
+ET.register_namespace("", NS)
+T = lambda name: f"{{{NS}}}{name}"
+ALLOWED_TAGS = {T(name) for name in ("g", "rect", "path", "circle")}
+ALLOWED_ATTRS = {
+    "x", "y", "width", "height", "rx", "d", "cx", "cy", "r", "fill",
+    "stroke", "stroke-width", "stroke-linecap", "stroke-linejoin",
+}
+
+
+def make_atlas():
+    names = subprocess.check_output([HOME / "scripts" / "guide", "--projects"], text=True).splitlines()
+    cols, unit, row = 5, 140, 124
+    height = ((len(names) + cols - 1) // cols) * row + 8
+    svg = ET.Element(T("svg"), {"width": str(cols * unit), "height": str(height),
+        "viewBox": f"0 0 {cols * unit} {height}", "role": "img", "aria-label": "Baby Dragon shared repository marks"})
+    ET.SubElement(svg, T("title")).text = "Baby Dragon shared repository marks"
+    ET.SubElement(svg, T("rect"), {"width": "100%", "height": "100%", "rx": "16", "fill": "#f8f6fb"})
+    seen = set()
+    for i, name in enumerate(names):
+        path = ROOT / name / "assets" / "repo-mark.svg"
+        if path.is_symlink() or path.resolve() != path or path.stat().st_size > 16 * 1024:
+            raise ValueError(f"Unexpected mark: {name}")
+        source = ET.parse(path).getroot()
+        if source.tag != T("svg") or source.get("viewBox") != "0 0 96 96":
+            raise ValueError(f"Invalid mark viewBox: {name}")
+        mark = b"".join(ET.tostring(shape) for shape in source if shape.tag != T("title"))
+        if mark in seen:
+            raise ValueError(f"Identical repository mark: {name}")
+        seen.add(mark)
+        if "assets/repo-mark.svg" not in (ROOT / name / "README.md").read_text():
+            raise ValueError(f"README missing repository mark: {name}")
+        x, y = (i % cols) * unit + 22, (i // cols) * row + 8
+        group = ET.SubElement(svg, T("g"), {"transform": f"translate({x} {y})"})
+        for shape in source:
+            if shape.tag == T("title"):
+                continue
+            for item in shape.iter():
+                if item.tag not in ALLOWED_TAGS or not set(item.attrib) <= ALLOWED_ATTRS:
+                    raise ValueError(f"Unsupported shape or attribute in {name}")
+                if any("url(" in value.lower() or "http" in value.lower() for value in item.attrib.values()):
+                    raise ValueError(f"External reference in {name}")
+            group.append(deepcopy(shape))
+        ET.SubElement(svg, T("text"), {"x": str(x + 48), "y": str(y + 114), "text-anchor": "middle",
+            "font-family": "sans-serif", "font-size": "12", "fill": "#171321"}).text = name
+    ET.indent(svg)
+    return ET.tostring(svg, encoding="unicode") + "\n"
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--check", action="store_true", help="verify existing atlas without writing")
+    args = parser.parse_args()
+    path = HOME / "assets" / "suite-marks.svg"
+    result = make_atlas()
+    if args.check:
+        if path.read_text() != result:
+            raise SystemExit("Repository mark atlas differs; run ./scripts/marks")
+        print("Repository marks and atlas verified")
+    else:
+        path.write_text(result)
+        print("Updated repository mark atlas")
+
+
+if __name__ == "__main__":
+    main()
