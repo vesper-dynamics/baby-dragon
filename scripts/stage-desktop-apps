@@ -1,0 +1,84 @@
+#!/usr/bin/env python3
+"""Stage built sibling apps and XDG assets without installing anything."""
+import argparse
+import configparser
+from pathlib import Path
+import shutil
+import sys
+
+ROOT = Path(__file__).resolve().parents[2]
+APPS = {
+    "bd-desktop": "org.babydragon.launcher.window",
+    "weft": "org.babydragon.weft",
+    "synweft": "org.babydragon.synweft",
+    "bd-player": "org.babydragon.player",
+    "bd-mp3diags": "org.babydragon.mp3diags",
+    "bd-files": "org.babydragon.files",
+    "bd-monitor": "org.babydragon.monitor",
+    "bd-viewer": "org.babydragon.viewer",
+    "bd-settings": "org.babydragon.settings",
+    "bd-notes": "org.babydragon.notes",
+}
+
+
+def built(repo, command):
+    for profile in ("debug", "release"):
+        path = repo / "target" / profile / command
+        if path.is_file() and not path.is_symlink() and path.stat().st_mode & 0o111:
+            return path
+    raise ValueError(f"Build {repo.name} first (missing {command})")
+
+
+def prepare(destination):
+    # Validate all entries and binaries before creating output.
+    assets = []
+    commands = {}
+    for name, app_id in APPS.items():
+        repo = ROOT / name
+        commands[name] = built(repo, name)
+        entry = repo / "assets" / f"{app_id}.desktop"
+        config = configparser.ConfigParser(interpolation=None)
+        config.read(entry)
+        section = config["Desktop Entry"]
+        if section.get("TryExec", name) != name or section.get("Exec", "").split()[0] != name:
+            raise ValueError(f"Unexpected desktop command in {name}")
+        if section.get("Icon") != app_id:
+            raise ValueError(f"Unexpected icon name in {name}")
+        assets.append((entry, Path("share/applications") / entry.name))
+        icons = []
+        for icon in (repo / "assets/icons/hicolor").glob(f"*/apps/{app_id}.*"):
+            if icon.is_file() and not icon.is_symlink() and icon.suffix in {".svg", ".png"}:
+                icons.append((icon, Path("share/icons/hicolor") / icon.relative_to(repo / "assets/icons/hicolor")))
+        if not icons:
+            raise ValueError(f"No desktop icon for {name}")
+        assets.extend(icons)
+    for repo, command in (("spool", "spool"), ("bd-mp3diags", "bd-mp3diags-cli"), ("bd-fetch", "bdfetch")):
+        commands[command] = built(ROOT / repo, command)
+    if destination.is_symlink():
+        raise ValueError("Choose a new stage, not a symlink")
+    stage = destination.resolve()
+    stage.mkdir(parents=True, exist_ok=False)
+    (stage / "bin").mkdir()
+    for command, source in commands.items():
+        (stage / "bin" / command).symlink_to(source)
+    for source, relative in assets:
+        target = stage / relative
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(source, target)
+    print(f"Staged {len(APPS)} launcher entries and {len(commands)} built commands: {stage}")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("destination", type=Path)
+    args = parser.parse_args()
+    try:
+        prepare(args.destination)
+    except (OSError, KeyError, IndexError, ValueError, configparser.Error) as error:
+        print(f"Cannot stage development apps: {error}", file=sys.stderr)
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

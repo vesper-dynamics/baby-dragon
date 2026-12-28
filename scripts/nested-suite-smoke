@@ -1,0 +1,116 @@
+#!/usr/bin/env bash
+# Joined actual-app launch, foreign task identity and panel controls, strictly
+# inside a disposable virtual Wayland, mount/network/PID namespace.
+set -euo pipefail
+root=$(cd "$(dirname "$0")/../.." && pwd)
+if [[ "${1:-}" != --isolated ]]; then
+    [[ $# == 0 ]] || { echo "Usage: nested-suite-smoke" >&2; exit 2; }
+    for tool in kwin_wayland unshare timeout python3; do
+        command -v "$tool" >/dev/null || { echo "Missing smoke dependency: $tool" >&2; exit 2; }
+    done
+    (cd "$root/bd-desktop" && CARGO_TARGET_DIR="$root/bd-desktop/target" cargo build --locked --example suite_check)
+    for executable in "$root/bd-compositor/target/debug/bd-compositor" "$root/bd-desktop/target/debug/bd-desktop"; do
+        test -x "$executable" || { echo "Build $executable first" >&2; exit 2; }
+    done
+    mkdir -p "$root/baby-dragon/target"
+    logs=$(mktemp -d "$root/baby-dragon/target/nested-suite-smoke.XXXXXX")
+    echo "Private suite smoke logs: $logs"
+    exec unshare --user --map-root-user --mount --net --pid --fork --kill-child --mount-proc --propagation private bash -c '
+        set -e
+        mount -t tmpfs -o mode=1777,size=256M tmpfs /tmp
+        mkdir -m1777 /tmp/.X11-unix
+        exec "$1/scripts/nested-suite-smoke" --isolated "$2"
+    ' bash "$root/baby-dragon" "$logs"
+fi
+# Never enter the actual smoke outside the isolated init process with fresh tmpfs.
+test "$$" = 1 && test "$(id -u)" = 0 && test "$(stat -f -c %T /tmp)" = tmpfs
+test ! -e /tmp/.X0-lock
+logs=$2
+tmp=$(mktemp -d /tmp/bd-nested-suite.XXXXXX)
+mkdir -p "$tmp"/{home,run,config,cache,data}
+chmod 700 "$tmp/run"
+printf 'fixture\n' >"$tmp/home/example.txt"
+mkdir "$tmp/home/Documents"
+"$root/baby-dragon/scripts/stage-desktop-apps" "$tmp/stage"
+cat >"$tmp/run.sh" <<'INNER'
+set -euo pipefail
+kwin_wayland --virtual --no-lockscreen --no-global-shortcuts --no-kactivities --socket bd-host --width 1280 --height 800 >"$LOGS/host.log" 2>&1 &
+host=$!
+for _ in $(seq 1 100); do
+    [[ -S "$XDG_RUNTIME_DIR/bd-host" ]] && break
+    kill -0 "$host"; sleep .1
+done
+test -S "$XDG_RUNTIME_DIR/bd-host"
+WAYLAND_DISPLAY=bd-host "$COMP" --nested --shell-program "$DESKTOP" --shell-arg --panel --shell-arg --live-tasks --shell-arg --reserve >"$LOGS/comp.log" 2>&1 &
+comp=$!
+for _ in $(seq 1 100); do
+    [[ -S "$XDG_RUNTIME_DIR/bd-dragon-1" ]] && break
+    kill -0 "$comp"; sleep .1
+done
+test -S "$XDG_RUNTIME_DIR/bd-dragon-1"
+WAYLAND_DISPLAY=bd-dragon-1 "$CHECK" "$STAGE" --launch-files >"$LOGS/suite.log" 2>&1 &
+checker=$!
+for _ in $(seq 1 150); do
+    grep -q '^SUITE_MAPPED ' "$LOGS/suite.log" && break
+    kill -0 "$checker" || { cat "$LOGS/suite.log"; exit 1; }
+    sleep .1
+done
+ident=$(sed -n 's/^SUITE_MAPPED //p' "$LOGS/suite.log")
+test -n "$ident"
+python3 - "$comp" "$ident" <<'PY'
+import json,socket,sys,time
+parent,identity=sys.argv[1:]
+for _ in range(100):
+    for pid in open(f'/proc/{parent}/task/{parent}/children').read().split():
+        try:
+            env=dict(item.split(b'=',1) for item in open(f'/proc/{pid}/environ','rb').read().split(b'\0') if b'=' in item)
+            path,token=env.get(b'BD_CONTROL_SOCKET'),env.get(b'BD_CONTROL_TOKEN')
+            if not path or not token:
+                continue
+            def request(action):
+                with socket.socket(socket.AF_UNIX) as stream:
+                    stream.settimeout(1); stream.connect(path)
+                    stream.sendall(json.dumps({'version':1,'token':token.decode(),'action':action}).encode()+b'\n')
+                    return json.loads(stream.makefile('rb').readline())
+            state=request({'kind':'snapshot'})
+            if not state['ok'] or state['mapped_layers']==0: continue
+            assert state['output_height']-state['work_height']==44
+            assert len(state['windows'])==1 and state['windows'][0]['id']==identity
+            assert request({'kind':'activate','id':identity})['ok']
+            minimized=request({'kind':'minimize','id':identity})
+            assert minimized['ok'] and minimized['windows'][0]['minimized']
+            restored=request({'kind':'activate','id':identity})
+            assert restored['ok'] and restored['windows'][0]['active'] and not restored['windows'][0]['minimized']
+            print('PASS actual Files task ID, panel reservation, minimize and restore')
+            sys.exit(0)
+        except (OSError,ValueError,KeyError): pass
+    time.sleep(.1)
+raise SystemExit('Private panel did not report the identified Files window')
+PY
+# Only the unique synthetic application child of the check example can be
+# closed. Its PID is local to this private namespace; host PIDs are unreachable.
+read -r -a children <<<"$(cat "/proc/$checker/task/$checker/children")"
+test "${#children[@]}" = 1
+fixture_pid=${children[0]}
+test "$(readlink "/proc/$fixture_pid/exe" | sed 's|.*/||')" = bd-files
+kill -TERM "$fixture_pid"
+for _ in $(seq 1 50); do
+    [[ ! -e "/proc/$fixture_pid" ]] && break
+    sleep .1
+done
+if [[ -e "/proc/$fixture_pid" ]]; then
+    # This PID can only refer to the checked synthetic process in this namespace.
+    test "$(readlink "/proc/$fixture_pid/exe" | sed 's|.*/||')" = bd-files
+    kill -KILL "$fixture_pid"
+fi
+wait "$checker" || { cat "$LOGS/suite.log"; exit 1; }
+cat "$LOGS/suite.log"
+kill -0 "$comp"
+INNER
+env -i PATH="$tmp/stage/bin:/usr/bin:/bin" USER=fixture HOME="$tmp/home" XDG_RUNTIME_DIR="$tmp/run" \
+    XDG_CONFIG_HOME="$tmp/config" XDG_CACHE_HOME="$tmp/cache" XDG_DATA_HOME="$tmp/data" XDG_DATA_DIRS="$tmp/stage/share:/usr/share" \
+    LIBGL_ALWAYS_SOFTWARE=1 QT_QPA_PLATFORM=offscreen BD_SUITE_SMOKE=private LOGS="$logs" STAGE="$tmp/stage" \
+    COMP="$root/bd-compositor/target/debug/bd-compositor" DESKTOP="$root/bd-desktop/target/debug/bd-desktop" \
+    CHECK="$root/bd-desktop/target/debug/examples/suite_check" \
+    timeout -k 2s 40s "$root/baby-dragon/scripts/private-bus" bash "$tmp/run.sh"
+# Leaving the PID namespace ends all remaining virtual compositor children.

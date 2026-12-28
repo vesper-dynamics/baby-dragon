@@ -1,0 +1,160 @@
+#!/usr/bin/env python3
+"""Generate deterministic, release-ready Linux archives from checked Arch packages.
+
+No build, installation, tagging or publication occurs here.
+"""
+import argparse
+import gzip
+import hashlib
+import importlib.machinery
+import importlib.util
+import io
+from pathlib import Path, PurePosixPath
+import re
+import subprocess
+import tarfile
+
+HERE = Path(__file__).resolve().parent
+APPS = ("bd-player", "bd-mp3diags", "bd-files", "bd-monitor", "bd-fetch")
+
+
+def checker():
+    loader = importlib.machinery.SourceFileLoader("check_arch_packages", str(HERE / "check-arch-packages"))
+    spec = importlib.util.spec_from_loader(loader.name, loader)
+    module = importlib.util.module_from_spec(spec)
+    loader.exec_module(module)
+    return module
+
+
+def package_info(module, path):
+    data = {}
+    for line in module.read(path, ".PKGINFO").decode().splitlines():
+        if " = " in line:
+            key, val = line.split(" = ", 1)
+            data.setdefault(key, []).append(val)
+    return data
+
+
+def package_files(path):
+    """Read regular members only, without extracting anything to the filesystem."""
+    files = {}
+    with subprocess.Popen(["zstd", "-dc", "--", str(path)], stdout=subprocess.PIPE) as process:
+        with tarfile.open(fileobj=process.stdout, mode="r|") as source:
+            for member in source:
+                name = PurePosixPath(member.name)
+                if member.isdir() or str(name) in {".PKGINFO", ".BUILDINFO", ".MTREE"}:
+                    continue
+                if (not member.isfile() or name.is_absolute() or ".." in name.parts
+                        or len(name.parts) < 3 or name.parts[:2] not in
+                        (("usr", "bin"), ("usr", "share"))):
+                    raise ValueError(f"Unsupported member in {path.name}: {name}")
+                relative = str(PurePosixPath(*name.parts[1:]))
+                if relative in files:
+                    raise ValueError(f"Duplicate member: {relative}")
+                body = source.extractfile(member)
+                if body is None:
+                    raise ValueError(f"Cannot read {name}")
+                mode = 0o755 if name.parts[:2] == ("usr", "bin") else 0o644
+                files[relative] = (mode, body.read())
+        if process.wait() != 0:
+            raise ValueError(f"Could not decompress {path.name}")
+    return files
+
+
+def archive(destination, folder, files):
+    with destination.open("xb") as output, gzip.GzipFile(filename="", fileobj=output, mode="wb", mtime=0) as gz:
+        with tarfile.open(fileobj=gz, mode="w|", format=tarfile.USTAR_FORMAT) as tar:
+            for name, (mode, body) in sorted(files.items()):
+                info = tarfile.TarInfo(f"{folder}/{name}")
+                info.size = len(body)
+                info.mode = mode
+                info.mtime = 0
+                tar.addfile(info, io.BytesIO(body))
+
+
+def digest(path):
+    with path.open("rb") as file:
+        return hashlib.file_digest(file, "sha256").hexdigest()
+
+
+def prepare(package_dir, destination, requested=None):
+    module = checker()
+    entries = {}
+    for path in sorted(package_dir.glob("*.pkg.tar.zst")):
+        metadata = package_info(module, path)
+        name = metadata["pkgname"][0]
+        if name in entries:
+            raise ValueError(f"Duplicate {name}")
+        entries[name] = (path, metadata)
+    if "baby-dragon-session" in entries:
+        expected = set(entries)
+        if expected not in (set(module.EXPECTED), module.LEGACY_GROUP):
+            raise ValueError("Incomplete desktop package snapshot")
+    else:
+        expected = set(entries)
+    if not expected or not expected <= set(module.EXPECTED):
+        raise ValueError("Unexpected or empty package set")
+    if "baby-dragon-session" not in entries and not expected <= set(APPS):
+        raise ValueError("Standalone package sets may contain only release apps")
+    module.check(package_dir, expected)
+    chosen = (requested,) if requested else APPS
+    if not set(chosen) <= entries.keys():
+        raise ValueError("Requested release apps are not all present")
+    version = next(iter(entries.values()))[1]["pkgver"][0]
+    if not re.fullmatch(r"[A-Za-z0-9._+-]+", version):
+        raise ValueError("Invalid archive version")
+    full_revisions = (module.read(entries["baby-dragon-session"][0],
+                                  "usr/share/doc/baby-dragon-session/REVISIONS")
+                      if "baby-dragon-session" in entries else None)
+    destination.mkdir(parents=True, exist_ok=False)
+    results = []
+    for app in chosen:
+        path, metadata = entries[app]
+        files = package_files(path)
+        embedded = files.get(f"share/doc/{app}/REVISIONS")
+        revisions = embedded[1] if embedded else full_revisions
+        if revisions is None or (full_revisions is not None and revisions != full_revisions):
+            raise ValueError(f"No matching source revisions for {app}")
+        revisions_text = revisions.decode()
+        recorded = dict(line.split() for line in revisions_text.splitlines())
+        if app not in recorded or not all(re.fullmatch(r"[0-9a-f]{40}", pin) for pin in recorded.values()):
+            raise ValueError(f"Invalid source revision manifest for {app}")
+        files["REVISIONS"] = (0o644, revisions)
+        commands = ", ".join(f"./bin/{command}" for command in module.EXPECTED[app])
+        dependencies = ", ".join(metadata.get("depend", []))
+        files["README.txt"] = (0o644, (
+            f"Baby Dragon — {app}\nDevelopment snapshot {version}, Linux x86-64\n"
+            f"Source: https://github.com/vesper-dynamics/{app}\n"
+            f"Revision: {recorded[app]}\n\n"
+            f"Extract this archive and run {commands}.\n"
+            "The executables are dynamically linked, built against the Arch runtime; "
+            "other distributions and Windows are not verified.\n"
+            f"Runtime packages (Arch names): {dependencies}\n"
+            "Desktop entries and icons under share/ are optional assets, not installed automatically.\n"
+            "No installer, privileges or configuration changes are required to unpack.\n"
+            "See share/licenses/ for project and dependency notices.\n"
+        ).encode())
+        folder = f"{app}-{version}-linux-x86_64"
+        result = destination / f"{folder}.tar.gz"
+        archive(result, folder, files)
+        results.append(result)
+        print(f"{result.name}: {recorded[app][:12]}")
+    (destination / "SHA256SUMS.txt").write_text(
+        "".join(f"{digest(path)}  {path.name}\n" for path in sorted(results)))
+    print(f"Staged {len(results)} archives in {destination}; not published.")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("packages", type=Path)
+    parser.add_argument("destination", type=Path)
+    parser.add_argument("--app", choices=APPS)
+    args = parser.parse_args()
+    try:
+        prepare(args.packages.resolve(), args.destination.resolve(), args.app)
+    except (OSError, ValueError, KeyError, subprocess.CalledProcessError, tarfile.TarError) as error:
+        parser.exit(1, f"Release staging failed: {error}\n")
+
+
+if __name__ == "__main__":
+    main()

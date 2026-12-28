@@ -14,4 +14,5 @@ file_permissions=(
     ["/etc/shadow"]="0:0:400"
     ["/etc/gshadow"]="0:0:400"
     ["/usr/local/bin/baby-dragon-live"]="0:0:755"
+    ["/usr/local/bin/baby-dragon-smoke-ready"]="0:0:755"
 )

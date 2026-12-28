@@ -1,0 +1,14 @@
+[Unit]
+Description=Baby Dragon disposable QEMU boot-test marker
+ConditionVirtualization=vm
+ConditionPathExists=/etc/baby-dragon-live
+Wants=getty@tty1.service
+After=systemd-user-sessions.service getty@tty1.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/baby-dragon-smoke-ready
+TimeoutStartSec=8s
+
+[Install]
+WantedBy=multi-user.target

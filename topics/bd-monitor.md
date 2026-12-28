@@ -4,7 +4,7 @@ Live CPU and GPU histories, RAM/swap, disk/network rates and process tree.
 
 **Preserve this.** Intervals and counter resets must be explicit; a missing
 sample is not zero. Readonly sampling, no command lines, IPs or environments.
-Never signal PID-only targets, strangers or protected processes. A reviewed,
+Never signal PID-only targets, strangers or protected processes. An immutable reviewed,
 same-user pidfd-bound TERM request is the only explicit effect.
 
 Read `bd-monitor/src/lib.rs`, `bd-monitor/src/counters.rs`,

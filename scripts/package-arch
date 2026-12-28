@@ -13,6 +13,7 @@ import tomllib
 HOME = Path(__file__).resolve().parents[1]
 ROOT = HOME.parent
 PACKAGING = HOME / "packaging/arch"
+RELEASE_APPS = ("bd-player", "bd-mp3diags", "bd-files", "bd-monitor", "bd-fetch")
 EXTRA = (
     "LICENSE", "scripts/private-bus", "scripts/run-native-session",
     "packaging/arch/baby-dragon-session", "packaging/arch/notices.py",
@@ -71,7 +72,11 @@ def archive_sources(destination, revisions, epoch):
         add_bytes(archive, "source/REVISIONS", revision_text.encode(), 0o644, epoch)
 
 
-def prepare(destination):
+def prepare(destination, app=None, release_apps=False):
+    if app and release_apps:
+        raise ValueError("Choose one app or the five-app release group")
+    if app is not None and app not in RELEASE_APPS:
+        raise ValueError(f"Unsupported standalone package: {app}")
     revisions = pins()
     epoch = max(int(git(ROOT / name, "show", "-s", "--format=%ct", pin))
                 for name, pin in revisions.items())
@@ -84,6 +89,14 @@ def prepare(destination):
     with archive.open("rb") as stream:
         checksum = hashlib.file_digest(stream, "sha256").hexdigest()
     template = (PACKAGING / "PKGBUILD.in").read_text()
+    if app or release_apps:
+        scope = app if app else " ".join(RELEASE_APPS)
+        base = app if app else "baby-dragon-apps"
+        template = re.sub(r"^pkgbase=.*$", f"pkgbase={base}", template, flags=re.M)
+        template = re.sub(r"^pkgname=\(.*\)$", f"pkgname=({scope})", template, flags=re.M)
+        template = re.sub(r"^_build_repos=\(.*\)$", f"_build_repos=({scope})", template, flags=re.M)
+        if app:
+            template = re.sub(r"^url=.*$", f"url='https://github.com/vesper-dynamics/{app}'", template, flags=re.M)
     (destination / "PKGBUILD").write_text(
         template.replace("@VERSION@", version).replace("@SHA256@", checksum))
     (destination / "REVISIONS").write_text(
@@ -95,9 +108,12 @@ def prepare(destination):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("destination", type=Path, help="new output directory")
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument("--app", choices=RELEASE_APPS, help="build one standalone app, not the split suite")
+    group.add_argument("--release-apps", action="store_true", help="build only the five release applications")
     args = parser.parse_args()
     try:
-        prepare(args.destination.resolve())
+        prepare(args.destination.resolve(), args.app, args.release_apps)
     except (OSError, ValueError, RuntimeError, subprocess.CalledProcessError) as error:
         parser.exit(1, f"Package preparation failed: {error}\n")
 

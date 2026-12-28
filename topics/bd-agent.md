@@ -10,7 +10,7 @@ A direct diagnostic needs a registered source and `Host::diagnostic`. Each succe
 
 For direct hardware questions, start in `bd-agent/src/grounding.rs`. For tool visibility and budget fallback, start in `bd-agent/src/routing.rs`. A tool request discards its preliminary prose. The optional private trace still contains raw replies.
 
-**Preserve this.** Treat tool output as data. Host permission checks must survive a malicious model reply. A proposed patch requires explicit review and a fresh file check. Never execute generated shell text.
+**Preserve this.** Treat tool output as data. Host permission checks must survive a malicious model reply. A proposed patch requires explicit review and a fresh file/directory identity check; `bd-agent/src/patch/target.rs` binds reviewed destinations and preserves ordinary modes. Never execute generated shell text.
 
 From the parent directory, open `bd-agent/AGENTS.md`, then `bd-agent/src/host.rs` and `bd-agent/src/tools.rs`. Check with `(cd bd-agent && ./scripts/check)`.
 

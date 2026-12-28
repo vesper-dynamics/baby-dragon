@@ -1,0 +1,13 @@
+#!/bin/sh
+# Emit a unique boot marker only in a requested virtual live-image smoke.
+set -eu
+[ -f /etc/baby-dragon-live ] && [ -d /run/archiso/bootmnt ] || exit 0
+case "$(systemd-detect-virt)" in qemu|kvm) ;; *) exit 0;; esac
+key=/sys/firmware/qemu_fw_cfg/by_name/opt/org.babydragon/smoke/raw
+[ -e "$key" ] || modprobe qemu_fw_cfg 2>/dev/null || exit 0
+[ -r "$key" ] && [ -c /dev/ttyS0 ] || exit 0
+nonce=$(tr -d '\000' <"$key")
+case "$nonce" in *[!0-9a-f]*) exit 0;; esac
+[ "${#nonce}" -eq 32 ] && systemctl is-active --quiet getty@tty1.service || exit 0
+# This indicates live userspace and login readiness, NOT a mapped desktop.
+printf '\nBABY_DRAGON_LIVE_READY:%s\n' "$nonce" >/dev/ttyS0

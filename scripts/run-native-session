@@ -7,7 +7,7 @@ shift 3
 if [ "${1:-}" = --help ] || [ "${1:-}" = -h ]; then
     printf '%s\n' 'Native Baby Dragon session (experimental, single output).' \
         'Options: --device /dev/dri/cardN --connector DP-3 --mode 3440x1440@144' \
-        '         --vrr on --xwayland on --screencopy on' \
+        '         --vrr on --xwayland on --screencopy on --shortcuts /absolute/file.json' \
         'Run only from a separately logged-in active text VT.' \
         'Ctrl+Alt+Esc exits; Ctrl+Alt+Fn switches VTs.'
     exit 0
@@ -19,10 +19,15 @@ fi
 case "$(tty)" in /dev/tty[1-9]|/dev/tty[1-5][0-9]|/dev/tty6[0-3]) ;; *) echo "A real Linux text VT is required." >&2; exit 2;; esac
 # Only native selectors/explicit opt-ins; never arbitrary launch programs.
 remaining=$#
+shortcut_override=
 [ $((remaining % 2)) -eq 0 ] || { echo "Missing native option value" >&2; exit 2; }
 while [ "$remaining" -gt 0 ]; do
     case "$1" in
         --device|--connector|--mode) ;;
+        --shortcuts)
+            [ -z "$shortcut_override" ] || { echo "Duplicate shortcuts option" >&2; exit 2; }
+            case "$2" in /*) ;; *) echo "Shortcut path must be absolute" >&2; exit 2;; esac
+            shortcut_override=1;;
         --screencopy|--vrr|--xwayland)
             [ "$2" = on ] || { echo "Use $1 on to explicitly enable it." >&2; exit 2; };;
         *) echo "Unknown native option: $1" >&2; exit 2;;
@@ -32,6 +37,17 @@ while [ "$remaining" -gt 0 ]; do
     shift 2
     remaining=$((remaining-2))
 done
+if [ -z "$shortcut_override" ]; then
+    config=${XDG_CONFIG_HOME:-}
+    case "$config" in
+        /*) ;;
+        *) case "${HOME:-}" in /*) config=$HOME/.config ;; *) config= ;; esac ;;
+    esac
+    case "$config" in
+        /*) keymap=$config/baby-dragon/shortcuts.json
+            if [ -e "$keymap" ] || [ -L "$keymap" ]; then set -- "$@" --shortcuts "$keymap"; fi ;;
+    esac
+fi
 [ -x "$desktop" ] && [ -x "$compositor" ] && [ -x "$bus" ] || {
     echo "Build or install the Baby Dragon session first." >&2; exit 2;
 }

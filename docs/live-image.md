@@ -2,7 +2,7 @@
 
 A native Arch-based desktop, not a new kernel or installer. The profile
 combines the upstream Arch x86-64 kernel, firmware, Mesa, networking, audio,
-fonts and the eleven independent Baby Dragon packages. The boot environment is
+fonts and the desktop and independent Baby Dragon applications. The boot environment is
 disposable, and includes both BIOS and UEFI boot profiles. Secure Boot signing
 is not implemented: use a disposable VM without Secure Boot for the first boot,
 not a change to an existing machine's firmware configuration.
@@ -58,6 +58,26 @@ qemu-system-x86_64 -machine q35,accel=tcg -cpu max -m 8192 -smp 4 \
 Actual virtual DRM rendering may require a different virtual graphics
 configuration; the command has not yet been exercised. Repeat in a UEFI VM.
 The live image does not automatically mount installed disks or install an OS.
+
+For an automated **userspace-only** smoke, use the new QEMU runner with the
+actual ISO generated from this profile. It uses software emulation only,
+no display connection, network, guest hard disk, passthrough, or writable
+host firmware. The guest emits a unique serial marker only when requested
+via QEMU fw_cfg and the local login service is running.
+
+```sh
+./scripts/smoke-live-vm /absolute/path/to/baby-dragon.iso
+./scripts/smoke-live-vm /absolute/path/to/baby-dragon.iso \
+    --ovmf-code /path/to/OVMF_CODE.fd --ovmf-vars /path/to/matching/OVMF_VARS.fd
+```
+
+OVMF code is opened read-only; variables are copied into a temporary
+guest-local file. Select the matching firmware/template pair from the
+installed OVMF package. The timeout defaults to five minutes; the test
+always terminates its own disposable guest. A marker verifies local live
+userspace and getty readiness, not GUI rendering, authentication or input.
+The mock runner tests BIOS/UEFI argument construction, marker detection,
+cleanup and failure handling; no real ISO or QEMU boot yet exists.
 
 ## Session and recovery contract
 

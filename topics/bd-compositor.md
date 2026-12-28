@@ -9,3 +9,11 @@ Optional cooperating shell control is separate from the normal Wayland socket. I
 Use `./scripts/native-desktop --build` to compile and preserve a native-feature binary without activating hardware. From a separately logged-in spare text VT, `./scripts/native-desktop --run` starts the experimental DRM/KMS desktop and private session bus. Optional `--device /dev/dri/cardN --connector DP-3` selectors. Do not run on the active Plasma VT; no greeter entry or system installation.
 
 Private protocol tests now prove exact clipboard, primary selection and drag payload transfers across independent clients, and safe cancellation. Explicit `--screencopy on` advertises one-shot screenshots to that session only; off by default. Run `./scripts/screencopy-smoke` in the map to test exact full/cropped and cursor pixels in isolated virtual KWin.
+
+Headless `--describe-shortcuts` / `--validate-shortcuts FILE` define and
+validate the nine editable user-facing global bindings. Explicit
+`--shortcuts FILE` loads them at startup without weakening fixed workspace,
+media or VT recovery paths. The Control Center saves a reviewed complete map;
+a new session applies it. The private ext-session-lock fixture verifies
+simulated presentation/abandonment, but runtime advertisement is disabled
+until real host blank-frame presentation and authentication are proven.

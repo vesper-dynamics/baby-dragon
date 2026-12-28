@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+# Internal entry point for virtual compositor tests. No host X11 socket,
+# abstract listener, process ID namespace or display is available.
+set -euo pipefail
+root=$(cd "$(dirname "$0")/.." && pwd)
+[[ $# -ge 2 ]] || exit 2
+script=$1; logs=$2; shift 2
+case "$script" in
+    "$root/scripts/nested-smoke"|"$root/scripts/screencopy-smoke"|"$root/scripts/theme-sync-smoke"|"$root/scripts/notification-smoke") ;;
+    *) echo "Unknown private smoke entry point" >&2; exit 2;;
+esac
+[[ -d "$logs" ]] || exit 2
+exec unshare --user --map-root-user --mount --net --pid --fork --kill-child --mount-proc --propagation private bash -c '
+    set -e
+    mount -t tmpfs -o mode=1777,size=256M tmpfs /tmp
+    mkdir -m1777 /tmp/.X11-unix
+    exec "$1" --isolated "$2" "${@:3}"
+' bash "$script" "$logs" "$@"

@@ -25,15 +25,18 @@ Each repository gives contributors a narrow starting point in `AGENTS.md`, expli
 | Try | Current status |
 | --- | --- |
 | `./scripts/nested-desktop shared bottom` | Real desktop shell, tested in an isolated virtual Wayland host. |
+| `./scripts/nested-suite shared bottom` | Make all previously built sibling apps available to the nested launcher without installing them. |
+| `./scripts/nested-suite-smoke` | Private graphical suite integration fixture (requires built apps and virtual KWin). |
 | `./scripts/native-desktop --build` then `--run` from a spare text VT | Direct hardware backend compiled; real rendering, input and VT recovery still need physical verification. |
 | [Live image profile](docs/live-image.md) | Experimental Archiso staging and VM-first boot plan; image build/boot not yet verified. |
-| [Arch split packages](docs/arch-packages.md) | Build versioned packages for the native desktop and eight standalone apps from pinned commits; no installation required. |
+| [Release-ready archives](docs/release-packages.md) | Independent five-app PKGBUILDs, checksummed development tarballs; no automatic release. |
+| [Arch split packages](docs/arch-packages.md) | Build versioned packages for the native desktop and eleven standalone apps from pinned commits; no installation required. |
 | [Weft](https://github.com/vesper-dynamics/weft) · [Synweft](https://github.com/vesper-dynamics/synweft) | Standalone shell and collaborative editor. |
 | [Baby Dragon Player](https://github.com/vesper-dynamics/bd-player) · [MP3 Diags](https://github.com/vesper-dynamics/bd-mp3diags) | Standalone native music tools, with MPRIS in the player. |
 
 ## A shared visual identity
 
-<img src="assets/suite-marks.svg" width="840" alt="Twenty-three distinct Baby Dragon repository marks, shown together in the shared dark and lavender family style">
+<img src="assets/suite-marks.svg" width="840" alt="Distinct Baby Dragon repository marks, shown together in the shared dark and lavender family style">
 
 The vector marks are new navigational symbols for the component repositories.
 Existing player and MP3 Diags mascot artwork stays unchanged. See [visual identity](docs/visual-identity.md) for the mark palette, staging rules, and how to update the atlas.
@@ -90,6 +93,11 @@ For a change spanning applications, read one workflow. [Shell submission](topics
 | [bd-showcase](https://github.com/vesper-dynamics/bd-showcase) | Run a shared editor, live synthetic monitor and widget gallery. | [src/view.rs](https://github.com/vesper-dynamics/bd-showcase/blob/main/src/view.rs) |
 | [bd-monitor](https://github.com/vesper-dynamics/bd-monitor) | Live CPU/core graphs, RAM, GPU, disk/network rates and process tree. | [src/lib.rs](https://github.com/vesper-dynamics/bd-monitor/blob/main/src/lib.rs) |
 | [bd-files](https://github.com/vesper-dynamics/bd-files) | Native split-pane folder browser with tabs, filter, previews and explicit reviewed file operations. | [src/lib.rs](https://github.com/vesper-dynamics/bd-files/blob/main/src/lib.rs) |
+| [bd-viewer](https://github.com/vesper-dynamics/bd-viewer) | Local images, PDF pages, fit/zoom/pan, EXIF and explicitly captured screenshots. | [src/lib.rs](https://github.com/vesper-dynamics/bd-viewer/blob/main/src/lib.rs) |
+| [bd-settings](https://github.com/vesper-dynamics/bd-settings) | Control Center with shared appearance and reviewed service controls. | [src/lib.rs](https://github.com/vesper-dynamics/bd-settings/blob/main/src/lib.rs) |
+| [bd-notes](https://github.com/vesper-dynamics/bd-notes) | Plain-folder Markdown notes, shared editor, search, tags and backlinks. | [src/lib.rs](https://github.com/vesper-dynamics/bd-notes/blob/main/src/lib.rs) |
+| [bd-lock](https://github.com/vesper-dynamics/bd-lock) | Development-only session-lock protocol probe; no real authentication or live lock. | [src/main.rs](https://github.com/vesper-dynamics/bd-lock/blob/main/src/main.rs) |
+| [bd-greeter](https://github.com/vesper-dynamics/bd-greeter) | Native login design and isolated greetd protocol development fixture (not real authentication). | [src/lib.rs](https://github.com/vesper-dynamics/bd-greeter/blob/main/src/lib.rs) |
 | [bd-fetch](https://github.com/vesper-dynamics/bd-fetch) | Fast theme-aware system and hardware snapshots, including AMD GPU telemetry and structured JSON. | [src/lib.rs](https://github.com/vesper-dynamics/bd-fetch/blob/main/src/lib.rs) |
 | [bd-process](https://github.com/vesper-dynamics/bd-process) | Inspect Linux processes in a live terminal or as plain text and JSON. | [src/lib.rs](https://github.com/vesper-dynamics/bd-process/blob/main/src/lib.rs) |
 | [weft](https://github.com/vesper-dynamics/weft) | Run a persistent Brush shell with a collaborative prompt and optional assistance. | [shell/src/editor/submission.rs](https://github.com/vesper-dynamics/weft/blob/main/shell/src/editor/submission.rs) |

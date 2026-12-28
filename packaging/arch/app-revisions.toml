@@ -1,4 +1,4 @@
 # Standalone applications outside the core integration map.
 [revisions]
-bd-player = "51d8238a5bc25cee6c795e83dfa651cfdf8f48c5"
-bd-mp3diags = "10bba502904f84504e143653fdb9b5337778f869"
+bd-player = "79a25ef364107e4b063e33faea648f509ced7998"
+bd-mp3diags = "f852a367e18f83d14f5024faa662100f7108d4df"

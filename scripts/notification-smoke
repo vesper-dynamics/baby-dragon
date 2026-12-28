@@ -3,16 +3,28 @@
 # HOME, existing D-Bus session, login manager, DRM backend or system settings.
 set -euo pipefail
 root=$(cd "$(dirname "$0")/../.." && pwd)
-edge=${1:-top}
-case "$edge" in top|bottom) ;; *) echo "Usage: notification-smoke [top|bottom]" >&2; exit 2;; esac
-for tool in kwin_wayland dbus-run-session dbus-daemon gdbus python3 timeout; do
-  command -v "$tool" >/dev/null || { echo "Missing optional smoke dependency: $tool" >&2; exit 2; }
-done
-(cd "$root/bd-compositor" && cargo build --locked)
-(cd "$root/bd-desktop" && cargo build --locked)
+if [[ "${1:-}" != --isolated ]]; then
+    edge=${1:-top}
+    [[ $# -le 1 ]] || exit 2
+    case "$edge" in top|bottom) ;; *) echo "Usage: notification-smoke [top|bottom]" >&2; exit 2;; esac
+    for tool in kwin_wayland dbus-run-session dbus-daemon gdbus python3 timeout; do
+      command -v "$tool" >/dev/null || { echo "Missing optional smoke dependency: $tool" >&2; exit 2; }
+    done
+    (cd "$root/bd-compositor" && CARGO_TARGET_DIR="$root/bd-compositor/target" cargo build --locked)
+    (cd "$root/bd-desktop" && CARGO_TARGET_DIR="$root/bd-desktop/target" cargo build --locked)
+    mkdir -p "$root/baby-dragon/target"
+    logs=$(mktemp -d "$root/baby-dragon/target/notification-smoke.XXXXXX")
+    echo "Private smoke logs: $logs"
+    exec "$root/baby-dragon/scripts/private-smoke-runner" "$root/baby-dragon/scripts/notification-smoke" "$logs" "$edge"
+fi
+test "$$" = 1 && test "$(id -u)" = 0 && test "$(stat -f -c %T /tmp)" = tmpfs
+test ! -e /tmp/.X0-lock
+logs=$2
+edge=$3
 tmp=$(mktemp -d /tmp/bd-virtual-smoke.XXXXXX)
 mkdir -p "$tmp"/{home,run,config,cache,data}; chmod 700 "$tmp/run"
-echo "Private smoke logs: $tmp"
+# Log contents are from the disposable test only.
+trap 'for log in "$tmp"/*.log; do [[ ! -f "$log" ]] || cp -- "$log" "$logs/"; done' EXIT
 # Keep logs for diagnosis. The inner script only terminates its own children.
 cat > "$tmp/smoke.sh" <<'INNER'
 #!/bin/bash

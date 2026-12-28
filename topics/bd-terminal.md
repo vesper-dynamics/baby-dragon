@@ -20,5 +20,6 @@ For an already leased shell use bd-terminal/src/overlay.rs. One revocable handle
 
 The decoded key's `shortcut_parts` supplies a canonical key name and modifiers
 for the shared command registry. Paste, focus, rejected sequences and pointer
-events never produce shortcut intents. Legacy terminals cannot distinguish all
-modifier combinations.
+events never produce shortcut intents. Legacy terminals cannot distinguish all modifier combinations.
+Unsolicited OSC/DCS/SOS/PM/APC payloads drain in constant space until their
+terminator and never become commands.

@@ -16,6 +16,6 @@ bounded native session. Run the private gallery via
 `cargo run --locked --features document --example gallery -- --headless`.
 Real screen reader, pointer and IME behavior are not yet certified.
 
-Shared theme sync watches the settings file off the render thread and requests
+Shared palette and font-scale sync watches the settings file off the render thread and requests
 native repaint for every open window. The two-process private Wayland smoke
-test verifies automatic repaint after an explicit selection.
+test verifies automatic repaint after an explicit selection. Shared text and document geometry scale; application-specific fixed pixel labels and terminal fonts are not automatically scaled.

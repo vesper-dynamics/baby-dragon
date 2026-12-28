@@ -1,0 +1,9 @@
+#!/bin/sh
+# Use built sibling apps in the nested desktop without installing desktop entries.
+set -eu
+root=$(cd "$(dirname "$0")/.." && pwd)
+tmp=$(mktemp -d "${TMPDIR:-/tmp}/baby-dragon-suite.XXXXXX")
+trap 'rm -rf -- "$tmp"' EXIT
+"$root/scripts/stage-desktop-apps" "$tmp/stage"
+PATH="$tmp/stage/bin:$PATH" XDG_DATA_DIRS="$tmp/stage/share:${XDG_DATA_DIRS:-/usr/local/share:/usr/share}" \
+    "$root/scripts/nested-desktop" "$@"

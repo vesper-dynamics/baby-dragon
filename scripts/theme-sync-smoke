@@ -3,12 +3,23 @@
 # user's settings.json or interact with the live Plasma session.
 set -euo pipefail
 root=$(cd "$(dirname "$0")/../.." && pwd)
-for tool in kwin_wayland dbus-run-session timeout; do command -v "$tool" >/dev/null || exit 2; done
-(cd "$root/bd-compositor" && cargo build --locked)
-(cd "$root/bd-gui" && cargo build --locked --example theme_sync_check)
+if [[ "${1:-}" != --isolated ]]; then
+    [[ $# == 0 ]] || { echo "Unexpected smoke arguments" >&2; exit 2; }
+    for tool in kwin_wayland dbus-run-session timeout; do command -v "$tool" >/dev/null || exit 2; done
+    (cd "$root/bd-compositor" && CARGO_TARGET_DIR="$root/bd-compositor/target" cargo build --locked)
+    (cd "$root/bd-gui" && CARGO_TARGET_DIR="$root/bd-gui/target" cargo build --locked --example theme_sync_check)
+    mkdir -p "$root/baby-dragon/target"
+    logs=$(mktemp -d "$root/baby-dragon/target/theme-sync-smoke.XXXXXX")
+    echo "Private smoke logs: $logs"
+    exec "$root/baby-dragon/scripts/private-smoke-runner" "$root/baby-dragon/scripts/theme-sync-smoke" "$logs"
+fi
+test "$$" = 1 && test "$(id -u)" = 0 && test "$(stat -f -c %T /tmp)" = tmpfs
+test ! -e /tmp/.X0-lock
+logs=$2
 tmp=$(mktemp -d /tmp/bd-theme-smoke.XXXXXX)
 mkdir -p "$tmp"/{home,run,config,cache,data}; chmod 700 "$tmp/run"
-echo "Private theme-sync logs: $tmp"
+# Log contents are from the disposable test only.
+trap 'for log in "$tmp"/*.log; do [[ ! -f "$log" ]] || cp -- "$log" "$logs/"; done' EXIT
 cat >"$tmp/smoke.sh" <<'INNER'
 #!/bin/bash
 set -euo pipefail

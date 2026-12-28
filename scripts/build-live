@@ -9,6 +9,14 @@ stage=$(realpath -e "$1")
 [ ! -e "$stage/work" ] && [ ! -e "$stage/out" ] || {
     echo "Choose a fresh staging directory; previous builds are preserved." >&2; exit 2;
 }
+# The pacman aliases must address the exact checked archives, not arbitrary files.
+for suffix in db files; do
+    [ "$(readlink "$stage/repo/baby-dragon.$suffix")" = "baby-dragon.$suffix.tar.zst" ] &&
+        [ -f "$stage/repo/baby-dragon.$suffix.tar.zst" ] &&
+        [ ! -L "$stage/repo/baby-dragon.$suffix.tar.zst" ] || {
+        echo "Unexpected staged repository alias: $suffix" >&2; exit 2;
+    }
+done
 (cd "$stage/repo" && sha256sum --strict -c SHA256SUMS)
 command -v mkarchiso >/dev/null || { echo "Archiso is required." >&2; exit 2; }
 unshare --map-auto --map-root-user -- true || {

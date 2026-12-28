@@ -1,8 +1,8 @@
 # Generated with scripts/package-arch. Build only; makepkg does not install.
 pkgbase=baby-dragon
-pkgname=(baby-dragon-session bd-compositor bd-desktop weft synweft spool bd-player bd-mp3diags bd-files bd-monitor bd-fetch)
+pkgname=(baby-dragon-session bd-compositor bd-desktop weft synweft spool bd-player bd-mp3diags bd-files bd-monitor bd-fetch bd-viewer bd-settings bd-notes)
 pkgver=@VERSION@
-pkgrel=3
+pkgrel=4
 pkgdesc='Baby Dragon native Linux desktop and independent Rust applications'
 arch=('x86_64')
 url='https://github.com/vesper-dynamics/baby-dragon'
@@ -17,7 +17,7 @@ sha256sums=('@SHA256@')
 options=('!buildflags' '!lto' '!debug')
 
 # All local sibling dependencies and lockfiles are in the verified archive.
-_build_repos=(bd-compositor bd-desktop weft synweft spool bd-player bd-mp3diags bd-files bd-monitor bd-fetch)
+_build_repos=(bd-compositor bd-desktop weft synweft spool bd-player bd-mp3diags bd-files bd-monitor bd-fetch bd-viewer bd-settings bd-notes)
 _gui_depends=('glibc' 'gcc-libs' 'libxcb' 'libxkbcommon' 'libxkbcommon-x11' 'wayland'
               'fontconfig' 'freetype2' 'vulkan-icd-loader' 'vulkan-driver' 'ttf-font' 'hicolor-icon-theme')
 prepare() {
@@ -49,8 +49,22 @@ build() {
     done
 }
 check() {
-    local command file
-    for command in bd-compositor bd-desktop weft synweft spool bd-player bd-mp3diags bd-mp3diags-cli bd-files bd-monitor bdfetch; do
+    local repo command file
+    local commands=()
+    for repo in "${_build_repos[@]}"; do
+        case "$repo" in
+            bd-fetch) commands+=(bdfetch);;
+            bd-mp3diags) commands+=(bd-mp3diags bd-mp3diags-cli);;
+            *) commands+=("$repo");;
+        esac
+        case "$repo" in
+            bd-desktop|weft|synweft|bd-player|bd-mp3diags|bd-files|bd-monitor|bd-viewer|bd-settings|bd-notes)
+                for file in "$srcdir/source/$repo/assets/"*.desktop; do
+                    desktop-file-validate "$file"
+                done;;
+        esac
+    done
+    for command in "${commands[@]}"; do
         file="$srcdir/target/release/$command"
         [[ -x "$file" ]]
         readelf -h "$file" >/dev/null
@@ -62,13 +76,11 @@ check() {
             echo "Unresolved library: $command" >&2
             return 1
         fi
-    done
-    # Explicit help paths are headless and never open the actual display/seat.
-    for command in bd-compositor bd-desktop weft spool bd-mp3diags-cli bdfetch; do
-        "$srcdir/target/release/$command" --help >/dev/null
-    done
-    for file in "$srcdir/source/"{bd-desktop,weft,synweft,bd-player,bd-mp3diags,bd-files,bd-monitor}/assets/*.desktop; do
-        desktop-file-validate "$file"
+        # Explicit headless help paths never open the actual display/seat.
+        case "$command" in
+            bd-compositor|bd-desktop|weft|spool|bd-mp3diags-cli|bdfetch)
+                "$file" --help >/dev/null;;
+        esac
     done
 }
 _stage_bin() {
@@ -78,6 +90,7 @@ _stage_license() {
     install -Dm644 "$srcdir/source/$1/LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
     if [[ $1 != baby-dragon ]]; then
         install -Dm644 "$srcdir/notices/$1.txt" "$pkgdir/usr/share/licenses/$pkgname/CARGO-NOTICES.txt"
+        install -Dm644 "$srcdir/source/REVISIONS" "$pkgdir/usr/share/doc/$pkgname/REVISIONS"
     fi
 }
 _stage_app() {
@@ -149,6 +162,7 @@ package_bd-mp3diags() {
 package_bd-files() {
     pkgdesc='Native folder-first file manager with reviewed file operations'
     depends=("${_gui_depends[@]}")
+    optdepends=('bd-viewer: deliberate image/PDF opening')
     _stage_app bd-files org.babydragon.files bd-files
 }
 package_bd-monitor() {
@@ -162,4 +176,22 @@ package_bd-fetch() {
     _stage_bin bdfetch
     _stage_license bd-fetch
     install -Dm644 "$srcdir/source/bd-fetch/assets/logos/LICENSE-fastfetch.txt" "$pkgdir/usr/share/licenses/$pkgname/LICENSE-fastfetch.txt"
+}
+
+package_bd-viewer() {
+    pkgdesc='Native folder-browsing image and PDF viewer'
+    depends=("${_gui_depends[@]}")
+    optdepends=('poppler: PDF page rendering')
+    _stage_app bd-viewer org.babydragon.viewer bd-viewer
+}
+package_bd-settings() {
+    pkgdesc='Native Baby Dragon Control Center'
+    depends=("${_gui_depends[@]}" 'systemd')
+    optdepends=('wireplumber: PipeWire audio controls' 'networkmanager: network controls' 'bluez: Bluetooth controls')
+    _stage_app bd-settings org.babydragon.settings bd-settings
+}
+package_bd-notes() {
+    pkgdesc='Native plain-folder Markdown notebook'
+    depends=("${_gui_depends[@]}")
+    _stage_app bd-notes org.babydragon.notes bd-notes
 }

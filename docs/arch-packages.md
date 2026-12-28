@@ -51,6 +51,9 @@ does not register a session or install anything on the host. Do not add
 | bd-files | Native file manager |
 | bd-monitor | Native system monitor |
 | bd-fetch | Terminal hardware and system summary (bdfetch) |
+| bd-viewer | Image and PDF viewer (optional Poppler) |
+| bd-settings | Control Center and reviewed service controls |
+| bd-notes | Plain Markdown notebook using the shared editor |
 
 Each binary and desktop asset is owned by its respective package. Cargo dependency license declarations and available bundled notice texts are included with each app; review upstream notices before public binary redistribution. No install
 hooks enable a service, edit the login manager, set a default application,
@@ -75,6 +78,11 @@ with `repo-add baby-dragon.db.tar.zst ./*.pkg.tar.zst`; this creates files only,
 not a pacman configuration. Package version reflects the newest source commit
 timestamp, with a packaging revision for recipe-only updates. Rebuild from a
 new snapshot for upgrades; never mix compositor and shell package versions.
+
+For the five independent app PKGBUILDs and GitHub Release-ready tarballs, see
+[release packages](release-packages.md). The lock client and greeter remain
+separate development fixtures, not installed or advertised as real login
+components by the desktop package set.
 
 For a disposable live image instead of an installed session, see the
 [Archiso profile](live-image.md).
@@ -101,11 +109,11 @@ does not promise Steam, Proton, or every X11 protocol is ready.
 
 ## Removal
 
-If you have installed all eleven packages and want to remove them, exit the
+If you have installed all fourteen packages and want to remove them, exit the
 native session before running:
 
 ```sh
-sudo pacman -R baby-dragon-session bd-compositor bd-desktop weft synweft spool bd-player bd-mp3diags bd-files bd-monitor bd-fetch
+sudo pacman -R baby-dragon-session bd-compositor bd-desktop weft synweft spool bd-player bd-mp3diags bd-files bd-monitor bd-fetch bd-viewer bd-settings bd-notes
 ```
 
 Omit any package you did not install or want to keep. This removes only

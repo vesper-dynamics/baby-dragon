@@ -33,6 +33,16 @@ set --
 [ -z "$audio" ] || set -- "$@" --shell-arg --audio-controls
 [ -z "$capture" ] || set -- "$@" --screencopy on
 [ -z "$xwayland" ] || set -- "$@" --xwayland on
+# Apply only the shared shortcuts explicitly saved by the user, on session start.
+config=${XDG_CONFIG_HOME:-}
+case "$config" in
+        /*) ;;
+        *) case "${HOME:-}" in /*) config=$HOME/.config ;; *) config= ;; esac ;;
+    esac
+case "$config" in
+    /*) keymap=$config/baby-dragon/shortcuts.json
+        if [ -e "$keymap" ] || [ -L "$keymap" ]; then set -- "$@" --shortcuts "$keymap"; fi ;;
+esac
 exec "$root/baby-dragon/scripts/private-bus" "$root/bd-compositor/target/debug/bd-compositor" --nested \
     --media-keys on --shell-program "$desktop" --shell-arg --panel --shell-arg --reserve --shell-arg --live-tasks \
     --shell-arg --background --shell-arg --notifications --shell-arg --tray \

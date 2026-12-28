@@ -34,18 +34,21 @@ testable app before integrating into the desktop.
 - **bd-monitor (initial available):** per-core history graphs, memory, disk/network
   rates, process tree and AMD GPU telemetry; verified pidfd termination review.
   Next expanded sensors and long-running workload measurements.
-- **bd-viewer:** folder navigation, image/PDF previews, zoom/pan and metadata;
-  explicit crop/rotate/export. Measure actual high-refresh performance.
-- **bd-notes:** ordinary Markdown folders, shared **bd-editor** document storage,
+- **bd-viewer (initial available):** folder navigation, image/PDF viewing, zoom/pan, EXIF,
+  display-only rotation and explicit no-overwrite screenshot capture. Next: reviewed
+  disk export, native chooser/input and high-refresh performance.
+- **bd-notes (initial available):** ordinary Markdown folders, shared **bd-editor** document storage,
   edit/selection/undo and proposals; the app owns tags, backlinks, fuzzy jump and
   split Markdown preview. No separate editor engine or mandatory database.
-- **bd-settings:** shared theme/font/keybinding preferences, explicit audio and
-  display controls. Apps read confirmed settings; the hub validates drafts and
+- **bd-settings (initial available):** shared appearance, reviewed audio/connectivity
+  controls and validated native display startup choices. Apps read confirmed settings; the hub validates drafts and
   writes only on explicit apply. Never change host Plasma settings implicitly.
 - **bd-notifications:** private-session D-Bus notification service and themed
   desktop presentation, with actions, dismissal and history.
-- **bd-greeter:** separate greetd login interface, tested in a disposable session
-  before any optional installation. Do not alter the host login manager.
+- **bd-greeter / bd-lock (fixtures available):** isolated greetd framing and private
+  session-lock protocol tests. Real authentication and verified presentation/seat
+  handoff remain blocked; neither is a production login component. Do not alter
+  the host login manager.
 - **bd-player MPRIS2:** expose live playback state and deliberate media controls
   over the session bus. No unsolicited playback or changes to the music library.
 

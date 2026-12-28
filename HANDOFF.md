@@ -2,6 +2,77 @@
 
 **Development only.** [revisions.toml](revisions.toml) pins the sibling repositories.
 
+## 2026-12-28 · Applications, shared preferences and integration audit
+
+Five repositories are now in the pinned suite: Viewer, Settings, Notes,
+and deliberately isolated lock/greeter development fixtures. Viewer opens
+images/PDFs from Files and captures an explicit new PNG from only an opt-in
+Baby Dragon Wayland display; real private PNG/PDF/capture tests passed,
+including no-overwrite verification. Display rotation is non-destructive;
+lossless disk export, physical chooser/input and high-refresh performance
+remain open. Notes uses the shared bd-editor and search, inert Markdown
+preview, tags/backlinks and reviewed saves with stale-target refusal.
+
+Control Center now applies persisted shared palettes and an 80–150% font
+scale. Two independent real private GUI processes repainted with the
+shared setting and document geometry scaled. Fixed app-specific labels
+and terminal fonts are not universally scaled. Audio and connectivity
+actions have reviewed identity checks; live service writes were not tested.
+Display controls validate startup mode/rate/VRR choices, not live scanout.
+The shortcut editor queries the owning compositor's headless schema and
+validator, atomically saves a reviewed full config and applies it on
+explicit session restart; fixed native recovery, workspace and media
+bindings remain unchanged. Private CLI save/reload/stale refusal and
+nested custom-keymap startup passed; physical key behavior remains open.
+
+The lock protocol foundation proves authorized synthetic surfaces, simulated
+presentation, explicit unlock and fail-closed abandonment. A real virtual
+host blank-frame presentation could not be verified, so **neither nested
+nor native runtime advertises a lock**. The greeter uses real bounded greetd
+framing over a private mock socket only, never real accounts or credentials.
+Production PAM/seat, lock-surface UI and physical presentation remain open.
+
+The [release package guide](docs/release-packages.md) supports independent
+app recipes, a complete five-app group and deterministic release-ready
+tarballs with revision manifests, license notices and checksums. Five
+archives from the previous eleven-package development snapshot and a
+standalone Fetch build passed; no release tag or binary upload was made.
+The expanded fourteen-package recipe includes Viewer, Settings and Notes,
+with lock/greeter intentionally excluded. The [VM smoke runner](docs/live-image.md)
+checks a unique guest readiness marker, with BIOS/UEFI, no disks/network,
+read-only OVMF code and disposable variables; mock invocation tests pass.
+No real ISO or boot was attempted.
+
+The suite audit found focused issues rather than API rewrites: reviewed
+patch directory identity and modes in bd-agent; unavailable comparisons and
+literal selected paths in bd-git; unsolicited terminal control-string
+payloads in bd-terminal/Weft; stale or opaque Spool discard review; racing
+Player session saves; MP3 repair hardlinks and stale identity; Files and
+Monitor reviewed target immutability and long Trash names; and Viewer
+directory links. All core/app/frontend targeted checks passed with current
+shared framework; the six-archive downstream consumer passed independently.
+No host settings, running application processes or personal data were changed.
+
+The joined `./scripts/nested-suite-smoke` test staged ten actual launcher
+entries and thirteen built commands and proved discovery, preview/cancel,
+explicit Files invocation, matching live foreign-toplevel application
+identity, panel reservation, minimize/restore, and task disappearance when
+the synthetic child exited. The first run found stale foreign handles on
+app exit; explicit handle closure fixed it. This is a real private
+Wayland/protocol smoke of the joined workflow, not a physical click test.
+The map's virtual graphical smoke wrappers now isolate mount, network and
+PID namespaces with fresh tmpfs /tmp, and retain only their own diagnostic
+logs under target. Re-ran all four original nested, screencopy, live theme
+sync and notifications/tray smokes successfully. The independent observer
+XDG destruction and disconnection regressions passed, and a real X11
+application exit under isolated XWayland closed its task exactly once.
+All 28 map revisions match; 33 topics and 19 integration tests pass.
+The core audit reported 225 test executions, the app audit 73 Rust tests
+and one CTest, and the seven frontend/tool checks passed including their
+real synthetic PTY and Bash/headless gates. The compositor final default
+and DRM checks passed 26 and 31 tests with an optional lock probe ignored
+in each normal run (the external probe was exercised separately).
+
 ## 2026-12-28 · Live distribution staging
 
 The [live image profile](docs/live-image.md) extends the Arch package group
