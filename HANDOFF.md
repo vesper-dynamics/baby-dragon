@@ -2,6 +2,34 @@
 
 **Development only.** [revisions.toml](revisions.toml) pins the sibling repositories.
 
+## 2026-12-27 · Full suite audit (n-massive)
+
+The complete `./scripts/check --all` passed across all 20 registered
+projects, including the independent consumer built from six Cargo archives.
+The run reported 513 passing test executions and three existing ignored
+executions (not 513 distinct tests). Added canonical repository metadata to
+the six packaged manifests and reran the archive consumer without warnings.
+All registered checkout pins and actual GitHub heads were reconciled; the
+player, Rust MP3 Diags and legacy Qt 6 fork also passed their own checks
+(the legacy core synthetic CTest, not a Windows binary test).
+
+Repository identity: 20 distinct static marks, deterministic SVG atlas,
+README local links and GitHub sibling link paths, and all seven staged XDG
+desktop-entry metadata files verified. Approved app artwork and the
+running user applications are unchanged. No host installation.
+
+Isolated graphical regression: separate virtual KWin panel/window and
+workspace control, notifications/tray at both edges (44 px reserved),
+two actual private clients following shared theme changes, and pixel-accurate
+full/cropped screencopy with optional cursor passed. The native DRM feature
+check passed (13 tests) and the retained native-feature binary was rebuilt
+without opening real graphics or input devices. MPRIS and authenticated
+media-key handoff are tested on private sockets/buses; physical media keys
+and the native seat's actual scanout/input/switch-away/switch-back and clean
+exit still require deliberate testing on a spare VT. XWayland, multi-output,
+HiDPI, locking and installation as an actual login-manager session remain
+future work. No claim of a daily-driver or binary release.
+
 ## 2026-12-26 · GUI foundation checkpoint
 
 [bd-gui](../bd-gui/docs/foundation.md) owns validated windows, desktop layer
@@ -182,7 +210,7 @@ In two live runs on the preceding build, all 58 rows matched. Three of six prima
 
 The guided session tests a separate worker probe and two opt-in file transitions. It rejects mismatched bytes, stale traces, interrupted calls and wrong model identities. A successful no-model fallback and a repeated measurement call both fail their respective inference checks.
 
-## Release blockers
+## Historical release blockers (initial extraction)
 
 The map checks, twelve independent bd projects and archive consumer passed. The aggregate check reported a failure in Weft alone. The Weft release driver exited nonzero. TERM at the prompt or during incomplete paste and HUP in a panel timed out in debug and release. Release suspend and the stopped-job guard also timed out. An independent minimal Tokio SIGTERM receiver previously timed out here. A direct send on a Unix socket pair returned EPERM in this environment. The separate bdprocess signalfd path passed. Local listener creation was denied, blocking the actual TLS and recording fixtures. This does not establish the cause of every failure.
 

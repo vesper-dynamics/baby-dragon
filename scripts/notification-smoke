@@ -31,7 +31,7 @@ kwin_wayland --virtual --no-lockscreen --no-global-shortcuts --no-kactivities --
 host=$!
 for i in $(seq 1 100); do [[ -S "$XDG_RUNTIME_DIR/bd-host" ]] && break; kill -0 "$host" 2>/dev/null || { cat "$TMPROOT/host.log"; exit 1; }; sleep .1; done
 test -S "$XDG_RUNTIME_DIR/bd-host"
-WAYLAND_DISPLAY=bd-host "$COMP" --nested --shell-program "$DESKTOP" --shell-arg --panel --shell-arg --live-tasks --shell-arg --reserve --shell-arg --notifications --shell-arg --tray --shell-arg --panel-edge --shell-arg "$PANEL_EDGE" > "$TMPROOT/comp.log" 2>&1 &
+WAYLAND_DISPLAY=bd-host "$COMP" --nested --media-keys on --shell-program "$DESKTOP" --shell-arg --panel --shell-arg --live-tasks --shell-arg --reserve --shell-arg --notifications --shell-arg --tray --shell-arg --media-controls --shell-arg --panel-edge --shell-arg "$PANEL_EDGE" > "$TMPROOT/comp.log" 2>&1 &
 comp=$!
 for i in $(seq 1 100); do [[ -S "$XDG_RUNTIME_DIR/bd-dragon-1" ]] && break; kill -0 "$comp" 2>/dev/null || { cat "$TMPROOT/comp.log"; exit 1; }; sleep .1; done
 test -S "$XDG_RUNTIME_DIR/bd-dragon-1"

@@ -117,7 +117,7 @@ Use the pinned Rust compiler, a Linux linker and the locked Cargo dependencies. 
 (cd ../weft && cargo run --locked -p weft-shell --no-default-features -- --clean)
 ```
 
-Read [the checkpoint](HANDOFF.md) for verification gaps, [the roadmap](ROADMAP.md) for future work or [the contributor guide](CONTRIBUTING.md) to change a project. This is a development checkpoint. A bootable distribution, desktop and continuous activity service remain future ideas.
+Read [the checkpoint](HANDOFF.md) for verification gaps, [the roadmap](ROADMAP.md) for future work or [the contributor guide](CONTRIBUTING.md) to change a project. This is a development checkpoint. A bootable distribution, greeter integration, verified daily-driver desktop and continuous activity service remain future work; the experimental desktop is runnable.
 
 For a real nested desktop smoke test without touching the host session, run `./scripts/nested-smoke` with virtual KWin, dbus-run-session and a populated Cargo cache. It creates an isolated runtime, temporary HOME and private bus, software renders real GPUI clients, and tests panel reservation and authenticated window/workspace actions.
 
