@@ -61,9 +61,7 @@ inventing unrelated branding. Do not replace existing icons or the mascot.
    explicit theme changes persist atomically, open apps reload the palette
    without rewriting it. Invalid or contended files preserve the last palette.
    Two real nested Wayland clients passed live repaint after fixing frame pacing.
-2. Explicit native DRM/KMS and libinput backend, multiple displays and high
-   refresh output configuration, optional greeter session file alongside
-   Plasma. Keep nested mode and a recovery path; no automatic installation.
+2. **First native milestone implemented:** Explicit single-output DRM/KMS, GBM/EGL, udev/libseat and libinput backend. Native build/guard/selection checks pass; validate physical mode, events, VT recovery and exit before extending to multiple outputs, HiDPI and an optional greeter entry alongside Plasma. Keep nested mode and no automatic installation.
 3. Validate real clipboard and drag/drop (data-device is already advertised
    in the nested compositor); add isolated XWayland and authorized screencopy.
 4. MPRIS2 player service and live Now Playing panel controls.

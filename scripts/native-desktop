@@ -1,0 +1,50 @@
+#!/bin/sh
+# Build from any terminal. Run only deliberately from a spare foreground VT.
+# Never installs a greeter entry, changes login settings or switches VTs.
+set -eu
+root=$(cd "$(dirname "$0")/../.." && pwd)
+case "${1:-}" in
+    --build)
+        [ "$#" -eq 1 ] || { echo "Usage: native-desktop --build" >&2; exit 2; }
+        (cd "$root/bd-compositor" && cargo build --locked --features drm)
+        # Keep a native-feature binary separate from later nested-only builds.
+        source="$root/bd-compositor/target/debug/bd-compositor"
+        staged=$(mktemp "$source.drm.XXXXXX")
+        trap 'rm -f -- "$staged"' EXIT
+        cp -p -- "$source" "$staged"
+        mv -f -- "$staged" "$source-drm"
+        trap - EXIT
+        (cd "$root/bd-desktop" && cargo build --locked)
+        exit 0 ;;
+    --run) shift ;;
+    ""|--help|-h)
+        printf '%s\n' 'Usage: native-desktop --build' '       native-desktop --run [--device /dev/dri/cardN] [--connector DP-3]' 'Build in Plasma; run only in a separately logged-in active text VT.' 'Ctrl+Alt+Esc exits; Ctrl+Alt+Fn switches VTs.'
+        exit 0 ;;
+    *) echo "Unknown option; see --help" >&2; exit 2 ;;
+esac
+# Fail early here; bd-compositor independently validates controlling tty/seat.
+[ -t 0 ] && [ -z "${DISPLAY:-}${WAYLAND_DISPLAY:-}${WAYLAND_SOCKET:-}" ] || {
+    echo "Run only in a spare foreground text VT, not Plasma or SSH." >&2; exit 2;
+}
+case "$(tty)" in /dev/tty[1-9]|/dev/tty[1-6][0-9]) ;; *) echo "A real Linux text VT is required." >&2; exit 2;; esac
+# Accept only the native hardware selectors, not arbitrary launch arguments.
+remaining=$#
+[ $((remaining % 2)) -eq 0 ] || { echo "Missing native option value" >&2; exit 2; }
+while [ "$remaining" -gt 0 ]; do
+    case "$1" in --device|--connector) ;; *) echo "Unknown native option: $1" >&2; exit 2;; esac
+    [ -n "$2" ] || { echo "Missing native option value" >&2; exit 2; }
+    set -- "$@" "$1" "$2"
+    shift 2
+    remaining=$((remaining-2))
+done
+desktop="$root/bd-desktop/target/debug/bd-desktop"
+compositor="$root/bd-compositor/target/debug/bd-compositor-drm"
+[ -x "$desktop" ] && [ -x "$compositor" ] || { echo "Run native-desktop --build first." >&2; exit 2; }
+command -v foot >/dev/null || { echo "foot is required for this session launcher." >&2; exit 2; }
+exec "$root/baby-dragon/scripts/private-bus" "$compositor" --drm "$@" \
+    --shell-program "$desktop" --shell-arg --panel --shell-arg --reserve --shell-arg --live-tasks \
+    --shell-arg --background --shell-arg --notifications --shell-arg --tray \
+    --shell-arg --panel-edge --shell-arg bottom --shell-arg --system-status \
+    --shell-arg --terminal-program --shell-arg foot \
+    --launcher-program "$desktop" --launcher-arg --launcher \
+    --launcher-arg --terminal-program --launcher-arg foot --terminal-program foot

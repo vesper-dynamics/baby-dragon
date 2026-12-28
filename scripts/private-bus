@@ -41,7 +41,10 @@ while [ ! -S "$directory/bus" ]; do
     i=$((i+1)); [ "$i" -lt 100 ] || { echo "Private D-Bus timed out" >&2; exit 1; }
     sleep .05
 done
-DBUS_SESSION_BUS_ADDRESS="unix:path=$directory/bus" BD_PRIVATE_BUS="$directory/bus" "$@" &
+# Retain the foreground text VT for the explicitly requested native backend.
+exec 3<&0
+DBUS_SESSION_BUS_ADDRESS="unix:path=$directory/bus" BD_PRIVATE_BUS="$directory/bus" "$@" <&3 3<&- &
+exec 3<&-
 child=$!
 rc=0
 wait "$child" || rc=$?

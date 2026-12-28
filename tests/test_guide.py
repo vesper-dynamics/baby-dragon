@@ -10,7 +10,7 @@ class Guide(unittest.TestCase):
     def test_synweft_checkout_and_headless_boundaries(self):
         deps = subprocess.check_output([GUIDE, "--deps", "synweft"], text=True).splitlines()
         self.assertEqual(set(deps), {
-            "synweft", "bd-editor", "bd-search", "bd-collaboration", "bd-gui", "bd-theme", "bd-git",
+            "synweft", "bd-editor", "bd-search", "bd-collaboration", "bd-gui", "bd-theme", "bd-git", "bd-ui",
         })
         for owner in ("bd-git", "bd-collaboration"):
             self.assertEqual(subprocess.check_output([GUIDE, "--deps", owner], text=True).splitlines(), [owner])
@@ -18,7 +18,7 @@ class Guide(unittest.TestCase):
     def test_desktop_and_compositor_are_independent(self):
         deps = subprocess.check_output([GUIDE, "--deps", "bd-desktop"], text=True).splitlines()
         self.assertEqual(set(deps), {
-            "bd-desktop", "bd-gui", "bd-theme", "bd-search", "bd-context", "bd-collaboration", "bd-praxis",
+            "bd-desktop", "bd-gui", "bd-theme", "bd-search", "bd-context", "bd-collaboration", "bd-praxis", "bd-ui", "bd-editor",
         })
         self.assertEqual(subprocess.check_output([GUIDE, "--deps", "bd-compositor"], text=True).splitlines(), ["bd-compositor"])
 
