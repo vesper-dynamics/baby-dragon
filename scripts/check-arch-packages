@@ -2,6 +2,7 @@
 """Check a complete Baby Dragon Arch package set without installing it."""
 import argparse
 from pathlib import Path, PurePosixPath
+import re
 import subprocess
 import tarfile
 
@@ -72,6 +73,7 @@ def check(directory, expected=None):
     found = {}
     owned = set()
     versions = set()
+    manifests = set()
     for package in sorted(directory.glob("*.pkg.tar.zst")):
         files = files_in(package)
         info = {}
@@ -111,10 +113,26 @@ def check(directory, expected=None):
                 item.rsplit("/", 1)[-1] in {f"{app}.svg", f"{app}.png"} for item in files
             ):
                 raise ValueError(f"Missing app entry/icon: {name}")
+        if expected != LEGACY_GROUP:
+            manifest_path = f"usr/share/doc/{name}/REVISIONS"
+            if manifest_path not in files:
+                raise ValueError(f"Missing pinned source revision manifest: {name}")
+            manifest = read(package, manifest_path)
+            if len(manifest) > 65536:
+                raise ValueError(f"Overlarge revision manifest: {name}")
+            rows = manifest.decode().splitlines()
+            if not rows or not all(re.fullmatch(r"[a-z0-9-]+ [0-9a-f]{40}", row) for row in rows):
+                raise ValueError(f"Invalid source revision manifest: {name}")
+            names = [row.split()[0] for row in rows]
+            if len(names) != len(set(names)) or (name != "baby-dragon-session" and name not in names):
+                raise ValueError(f"Missing or duplicate pinned source: {name}")
+            manifests.add(manifest)
         if any(item.startswith("usr/share/wayland-sessions/") for item in files):
             raise ValueError(f"Unexpected greeter entry: {name}")
     if set(found) != expected or len(versions) != 1:
         raise ValueError("Incomplete or mixed-version package group")
+    if expected != LEGACY_GROUP and len(manifests) != 1:
+        raise ValueError("Package set mixes different source revision manifests")
     version = versions.pop()
     for dep in ("bd-compositor", "bd-desktop") if "baby-dragon-session" in found else ():
         if f"{dep}={version}" not in found["baby-dragon-session"].get("depend", []):

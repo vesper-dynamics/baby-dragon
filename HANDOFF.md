@@ -36,7 +36,14 @@ The [release package guide](docs/release-packages.md) supports independent
 app recipes, a complete five-app group and deterministic release-ready
 tarballs with revision manifests, license notices and checksums. Five
 archives from the previous eleven-package development snapshot and a
-standalone Fetch build passed; no release tag or binary upload was made.
+standalone Fetch build passed. After the audit, rebuilt all five current
+apps from the exact 30 sibling/application revision manifest
+(`0.5.0.dev.1798502001-4`); all five package archives (39 distinct owned
+files) passed, with matching embedded source manifests. Staged their
+deterministic Linux x86-64 tarballs and `SHA256SUMS.txt` at
+`target/release-current`, all hashes passed, and extracted Fetch and
+MP3 Diags CLI help entry points ran successfully. No release tag or binary
+upload was made.
 The expanded fourteen-package recipe includes Viewer, Settings and Notes,
 with lock/greeter intentionally excluded. The [VM smoke runner](docs/live-image.md)
 checks a unique guest readiness marker, with BIOS/UEFI, no disks/network,
@@ -66,7 +73,7 @@ logs under target. Re-ran all four original nested, screencopy, live theme
 sync and notifications/tray smokes successfully. The independent observer
 XDG destruction and disconnection regressions passed, and a real X11
 application exit under isolated XWayland closed its task exactly once.
-All 28 map revisions match; 33 topics and 19 integration tests pass.
+All 28 map revisions match; 33 topics and 19 integration tests pass. All 32 repository worktrees were clean and their exact GitHub branch heads verified.
 The core audit reported 225 test executions, the app audit 73 Rust tests
 and one CTest, and the seven frontend/tool checks passed including their
 real synthetic PTY and Bash/headless gates. The compositor final default
