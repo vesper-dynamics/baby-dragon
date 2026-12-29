@@ -186,15 +186,15 @@
     {
       "repo": "spool",
       "source": "assets/screenshots/main.png",
-      "commit": "2b57ed47ab99cea8136d3da0bba02a5a32796e1d",
+      "commit": "04ed14a138d5da8a2bb15598b8e4bdb958bf83cf",
       "title": "Spool",
       "caption": "Terminal Git with inline diffs.",
       "output": "spool.png",
-      "source_sha256": "67e173dc0b47208af39da9eaa6924c614f2948b6ae6e6d18d4cf0bcd77c9fb6e",
-      "gallery_sha256": "fa84a3a5cae1aecc962d740f1baa72944c2400951eaaaacaf7816cf8f1f046fa",
+      "source_sha256": "f4abb675c954250dc5ce0ed2bbed474e36cc505e31820d6d6ed60157bc8d2f13",
+      "gallery_sha256": "bb32a73c8d5b014ca4475b9ce328df5bb9bbfb8aa78753c2340eb5c7dfdbde61",
       "dimensions": [
         720,
-        419
+        450
       ]
     },
     {

@@ -2,6 +2,21 @@
 
 **Development only.** [revisions.toml](revisions.toml) pins the sibling repositories.
 
+## 2026-12-29 · Everyday Spool Git workflows
+
+Spool and bd-git now support reviewed fetch/pull/push, cached upstream and
+local branch merge/rebase, remote tracking, amend, cherry-pick/revert,
+stash inspect/save/apply/pop/drop, local tags, hunk unstage and explicit
+conflict recovery. Normal push and fast-forward pull refuse divergence;
+the distinct reviewed rewrite uses the exact remote lease. Git and the
+configured editor get normal terminal ownership only after user action.
+Thirteen Git tests, six Spool tests, actual disposable PTY menu/stash/editor/
+push integration and real isolated terminal screenshot passed. Synweft's
+21 standard tests and Edit's downstream check passed. Live SSH/HTTPS login,
+interactive rebase ordering and remote configuration management remain
+outside verified support. No actual personal Git repositories or remotes
+were used in tests.
+
 ## 2026-12-29 · Everyday application presentation
 
 Edit and Files established the shared compact-header convention. The

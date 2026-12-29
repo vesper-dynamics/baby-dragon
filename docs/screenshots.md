@@ -23,7 +23,7 @@ credentials, or physical desktop content is intentionally captured.
 | Control Center | [PNG](https://github.com/vesper-dynamics/bd-settings/blob/c8940ea4cf7316ff7f3e9c8cadb2731d7f5c5dd9/assets/screenshots/main.png) | [PNG](../assets/screenshots/bd-settings.png) |
 | MP3 Diags | [PNG](https://github.com/vesper-dynamics/bd-mp3diags/blob/3b5f75ee78f1cb67b74e6c3bcb7f562ebe595b43/assets/screenshots/main.png) | [PNG](../assets/screenshots/bd-mp3diags.png) |
 | Weft | [PNG](https://github.com/vesper-dynamics/weft/blob/bf2bc6f194ee313c9eba10b09e35498512a49035/assets/screenshots/main.png) | [PNG](../assets/screenshots/weft.png) |
-| Spool | [PNG](https://github.com/vesper-dynamics/spool/blob/2b57ed47ab99cea8136d3da0bba02a5a32796e1d/assets/screenshots/main.png) | [PNG](../assets/screenshots/spool.png) |
+| Spool | [PNG](https://github.com/vesper-dynamics/spool/blob/04ed14a138d5da8a2bb15598b8e4bdb958bf83cf/assets/screenshots/main.png) | [PNG](../assets/screenshots/spool.png) |
 | bd-fetch | [PNG](https://github.com/vesper-dynamics/bd-fetch/blob/1511fd7ef1b34c18ddac44f04e58abeaaa34dad4/assets/screenshots/main.png) | [PNG](../assets/screenshots/bd-fetch.png) |
 | bd-process | [PNG](https://github.com/vesper-dynamics/bd-process/blob/e8e924d42e4e0d3687a0941027359a17e1a8f427/assets/screenshots/main.png) | [PNG](../assets/screenshots/bd-process.png) |
 | Showcase | [PNG](https://github.com/vesper-dynamics/bd-showcase/blob/4ea1a47c3a50b48bc1c3a35e843ce242bc6de6e5/assets/screenshots/main.png) | [PNG](../assets/screenshots/bd-showcase.png) |
