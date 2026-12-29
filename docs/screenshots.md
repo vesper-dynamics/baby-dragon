@@ -1,11 +1,17 @@
 # Screenshot gallery
 
 These are genuine application captures from isolated nested or terminal
-fixtures with example data. They are not design mockups or demonstrations
+fixtures with example data, plus one explicitly selected movie still. They are
+not design mockups or demonstrations
 of verified native hardware operation. Gallery copies are resized only
 to keep page loading quick; the original images and README context remain
 in each owning repository. No user documents, music, shell history,
 credentials, or physical desktop content is intentionally captured.
+
+Baby Dragon Video displays one paused frame from *Good Will Hunting* (1997)
+to demonstrate the interface. Film content belongs to its respective rights
+holders and is not covered by the project license; no movie or soundtrack
+is distributed here.
 
 | Application | Original capture (exact revision) | Gallery copy |
 | --- | --- | --- |
@@ -13,7 +19,7 @@ credentials, or physical desktop content is intentionally captured.
 | Baby Dragon Files | [PNG](https://github.com/vesper-dynamics/bd-files/blob/7a30252eebaae5ba90ee5bd0a1bbfe39d10b82fa/assets/screenshots/main.png) | [PNG](../assets/screenshots/bd-files.png) |
 | Vesper Edit | [PNG](https://github.com/vesper-dynamics/bd-edit/blob/087eb06bcc6db134c3bfe96068703668cb0989fe/assets/screenshots/main.png) | [PNG](../assets/screenshots/bd-edit.png) |
 | Baby Dragon Player | [PNG](https://github.com/vesper-dynamics/bd-player/blob/4d1f6e4067e90ae4807e94af60d0beec29a3c69d/assets/screenshots/main.png) | [PNG](../assets/screenshots/bd-player.png) |
-| Baby Dragon Video | [PNG](https://github.com/vesper-dynamics/bd-video/blob/942759f820824a0bf5ce968b61756b7a89d68a2f/assets/screenshots/main.png) | [PNG](../assets/screenshots/bd-video.png) |
+| Baby Dragon Video | [PNG](https://github.com/vesper-dynamics/bd-video/blob/9d9a31d359bb24b7d19505862d1081a8ce80fd14/assets/screenshots/main.png) | [PNG](../assets/screenshots/bd-video.png) |
 | Synweft | [PNG](https://github.com/vesper-dynamics/synweft/blob/068d34ce44c5cd9a11b1e9f753bf5a1fb08f33b6/assets/screenshots/main.png) | [PNG](../assets/screenshots/synweft.png) |
 | Baby Dragon Monitor | [PNG](https://github.com/vesper-dynamics/bd-monitor/blob/d4ea16469095e7e74bb4117bcd3ed7da13b1f21f/assets/screenshots/main.png) | [PNG](../assets/screenshots/bd-monitor.png) |
 | Image & PDF Viewer | [PNG](https://github.com/vesper-dynamics/bd-viewer/blob/b219dd7ab8cbbc6a22e0b2aee39fc0097ce9b5b8/assets/screenshots/main.png) | [PNG](../assets/screenshots/bd-viewer.png) |

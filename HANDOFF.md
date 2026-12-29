@@ -2,6 +2,16 @@
 
 **Development only.** [revisions.toml](revisions.toml) pins the sibling repositories.
 
+## 2026-12-29 · Movie player gallery
+
+The Video gallery card now uses an explicit user-selected movie still from
+*Good Will Hunting* (1997), rendered by the real player in a private nested
+Wayland environment. A read-only bind mount gave the movie a neutral display
+name, with audio directed to null. The original media remains unchanged.
+Only one PNG screenshot is published, with attribution and a license caveat;
+no movie, soundtrack, source location or other frames are distributed.
+The reproducible synthetic smoke test remains unchanged.
+
 ## 2026-12-29 · Immersive fullscreen movie playback
 
 Responding to real user testing, bd-video now fills the output without

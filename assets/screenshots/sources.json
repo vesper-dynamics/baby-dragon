@@ -60,12 +60,12 @@
     {
       "repo": "bd-video",
       "source": "assets/screenshots/main.png",
-      "commit": "942759f820824a0bf5ce968b61756b7a89d68a2f",
+      "commit": "9d9a31d359bb24b7d19505862d1081a8ce80fd14",
       "title": "Baby Dragon Video",
-      "caption": "Watch local movies, with subtitles and playback controls.",
+      "caption": "Watch local movies, with subtitles and playback controls. Screenshot: Good Will Hunting (1997).",
       "output": "bd-video.png",
-      "source_sha256": "068edda97c18b09637c594039bf7c0bb60f69a5640cee5ea16944468da12b9db",
-      "gallery_sha256": "a1a82b9f94d8fa7c4c62338196052c4b359101c453fe4f576ae992f6d4129090",
+      "source_sha256": "81133994d0a040db1185759936802f813ab637a6c285042ea60dcf95ac2c8618",
+      "gallery_sha256": "376c421c0286e69f2c8100454a91d6861f2f4aa1ea5699cbfabac47c5d49f062",
       "dimensions": [
         720,
         450

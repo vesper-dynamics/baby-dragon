@@ -50,7 +50,7 @@ Your music, folders and queues.
 <td width="50%" valign="top">
 <a href="https://github.com/vesper-dynamics/bd-video"><img src="assets/screenshots/bd-video.png" width="420" alt="Baby Dragon Video running with example data"></a><br>
 <strong><a href="https://github.com/vesper-dynamics/bd-video">Baby Dragon Video</a></strong><br>
-Watch local movies, with subtitles and playback controls.
+Watch local movies, with subtitles and playback controls. Screenshot: Good Will Hunting (1997).
 </td>
 </tr>
 <tr>
