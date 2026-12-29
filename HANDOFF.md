@@ -2,6 +2,16 @@
 
 **Development only.** [revisions.toml](revisions.toml) pins the sibling repositories.
 
+## 2026-12-29 · Launcher alignment polish
+
+The application launcher rows now fill their actual virtual-list viewport.
+The icon and action width stay fixed; long titles/descriptions truncate
+instead of displacing the Preview button. The private panel smoke checked
+two differently sized titles against the same right-edge border and the
+refreshed real seven-entry desktop capture verified all seven button edges.
+The source screenshot and generated visual gallery hero were refreshed.
+Strict desktop and panel lifecycle checks passed; no host session changed.
+
 ## 2026-12-29 · Public visual introduction
 
 The Baby Dragon integration README now opens with the actual nested Vesper

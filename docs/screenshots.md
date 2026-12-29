@@ -9,7 +9,7 @@ credentials, or physical desktop content is intentionally captured.
 
 | Application | Original capture (exact revision) | Gallery copy |
 | --- | --- | --- |
-| Vesper Linux desktop | [PNG](https://github.com/vesper-dynamics/bd-desktop/blob/a600b3d96894828b60032de048cd560cafc06f61/assets/screenshots/desktop.png) | [PNG](../assets/screenshots/desktop.png) |
+| Vesper Linux desktop | [PNG](https://github.com/vesper-dynamics/bd-desktop/blob/87e268ae2a10d6b7b9565fda02b1af465f881463/assets/screenshots/desktop.png) | [PNG](../assets/screenshots/desktop.png) |
 | Baby Dragon Files | [PNG](https://github.com/vesper-dynamics/bd-files/blob/7a30252eebaae5ba90ee5bd0a1bbfe39d10b82fa/assets/screenshots/main.png) | [PNG](../assets/screenshots/bd-files.png) |
 | Vesper Edit | [PNG](https://github.com/vesper-dynamics/bd-edit/blob/087eb06bcc6db134c3bfe96068703668cb0989fe/assets/screenshots/main.png) | [PNG](../assets/screenshots/bd-edit.png) |
 | Baby Dragon Player | [PNG](https://github.com/vesper-dynamics/bd-player/blob/4d1f6e4067e90ae4807e94af60d0beec29a3c69d/assets/screenshots/main.png) | [PNG](../assets/screenshots/bd-player.png) |
