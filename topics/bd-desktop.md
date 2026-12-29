@@ -32,3 +32,13 @@ capture; selecting a card/window or a move destination is a deliberate
 action validated against the current projection. Open the overview from the
 panel or Super+Shift+W; Escape closes it. Super+Shift+T toggles the current
 workspace's layout. Floating remains the default.
+
+
+The shell's versioned `panel.json` in the Baby Dragon configuration
+directory owns presentation (panel or dock), edge, reservation, named
+applet order and pinned catalog IDs. Open Layout to draft, reorder, pin,
+reset or save explicitly. Fallback launch flags preserve settings;
+`--panel-edge` is a temporary override. Use the compositor's actual mapped
+layer and logical work-area projection; the shell never owns client
+placement. The shared icon theme selects installed XDG icons, with the
+existing hicolor fallback.

@@ -3,14 +3,14 @@
 set -eu
 root=$(cd "$(dirname "$0")/../.." && pwd)
 if [ "${1:-}" = "--help" ]; then
-    echo "Usage: nested-desktop [THEME] [top|bottom] [--audio-controls] [--screencopy] [--xwayland] [--portal] [--scale FACTOR] [--input-profile /absolute/file.json]"
+    echo "Usage: nested-desktop [THEME] [saved|top|bottom] [--audio-controls] [--screencopy] [--xwayland] [--portal] [--scale FACTOR] [--input-profile /absolute/file.json]"
     exit 0
 fi
 theme=${1:-shared}
-edge=${2:-top}
+edge=${2:-saved}
 [ "$#" -eq 0 ] || shift
 [ "$#" -eq 0 ] || shift
-case "$edge" in top|bottom) ;; *) echo "Panel edge must be top or bottom" >&2; exit 2;; esac
+case "$edge" in saved|top|bottom) ;; *) echo "Panel edge must be saved, top or bottom" >&2; exit 2;; esac
 audio= capture= xwayland= portal= scale= input_profile=
 while [ "$#" -gt 0 ]; do
     option=$1
@@ -49,6 +49,7 @@ if [ -n "$portal" ]; then
     set -- --shell-arg "$desktop" --shell-arg "$backend" --shell-arg "$root/bd-portal/assets"
 fi
 [ "$theme" = shared ] || set -- "$@" --shell-arg --theme --shell-arg "$theme"
+[ "$edge" = saved ] || set -- "$@" --shell-arg --panel-edge --shell-arg "$edge"
 [ -z "$audio" ] || set -- "$@" --shell-arg --audio-controls
 [ -z "$capture" ] || set -- "$@" --screencopy on
 [ -z "$xwayland" ] || set -- "$@" --xwayland on
@@ -65,9 +66,9 @@ case "$config" in
         if [ -e "$keymap" ] || [ -L "$keymap" ]; then set -- "$@" --shortcuts "$keymap"; fi ;;
 esac
 exec "$root/baby-dragon/scripts/private-bus" "$root/bd-compositor/target/debug/bd-compositor" --nested \
-    --media-keys on --shell-program "$shell" "$@" --shell-arg --panel --shell-arg --reserve --shell-arg --live-tasks \
+    --media-keys on --shell-program "$shell" "$@" --shell-arg --panel --shell-arg --panel-default-reserve --shell-arg --live-tasks \
     --shell-arg --background --shell-arg --notifications --shell-arg --tray \
-    --shell-arg --panel-edge --shell-arg "$edge" --shell-arg --system-status --shell-arg --media-controls \
+    --shell-arg --panel-default-edge --shell-arg top --shell-arg --system-status --shell-arg --media-controls \
     --shell-arg --terminal-program --shell-arg foot \
     --launcher-program "$desktop" --launcher-arg --launcher \
     --launcher-arg --terminal-program --launcher-arg foot --terminal-program foot

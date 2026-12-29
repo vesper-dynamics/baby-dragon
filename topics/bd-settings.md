@@ -23,3 +23,11 @@ mouse acceleration. Use `--input-profile /absolute/file.json` at deliberate
 session startup; no current seat change or overwrite.
 
 **Open work.** Real supported display apply, multi-output and physical input testing.
+
+
+The Bundles page previews strict version-1 local appearance manifests,
+including one bounded sibling wallpaper or the default background. Apply
+commits the reviewed palette, scale, wallpaper and installed XDG icon theme
+atomically; stale review or changed files refuse. Export creates a new
+directory and portable wallpaper copy. The shipped Vesper Dusk sample
+contains approved art; preview before applying. No theme/font installation.

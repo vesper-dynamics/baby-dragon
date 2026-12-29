@@ -2,6 +2,60 @@
 
 **Development only.** [revisions.toml](revisions.toml) pins the sibling repositories.
 
+## 2026-12-29 · Configurable shell and Vesper appearance
+
+The shell's versioned `panel.json` defines named applets, ordering, pinned
+catalog IDs, edge, reservation and panel/dock presentation independent of
+compositor mechanics. The layout editor stages changes; saving is explicit
+and checks the last reviewed file. A missing/malformed layout uses the
+fallback without rewriting it. A pinned application is reviewed against
+the existing catalog launch plan, never stored as a shell command.
+One panel/dock presentation is active at a time. Service permissions remain
+separate startup choices; moving applets does not enable privileged effects.
+The isolated real panel editor verified moving and restoring applets, adding
+two pinned catalog entries, changing their order, no draft writes, explicit
+Save and a live bottom non-reserving dock. Clicking a pin opened an exact
+argv review without a mapped application; only explicit Launch mapped the
+synthetic application. A private red-to-blue icon theme switch repainted
+both the actual dock pin and the already-open launcher.
+
+The compositor's authenticated projection now carries the actual logical
+work-area rectangle, mapped shell panel count and bounded panel geometries.
+The supervisor no longer declares readiness based on a fixed 44px
+reservation. Development and installed-native launchers supply fallback
+edges/reservation rather than overriding a saved layout. The private
+supervised session tested an actual centered non-reserving saved dock at the
+top, a temporary bottom edge override, unchanged layout bytes, managed
+application mapping and exact cleanup. Malformed layout fell back to the
+reserved bottom panel, and the malformed bytes remained untouched. Existing
+session recovery, GIO
+default text application, tiling, launcher catalog and task lifecycle
+regressions passed. The actual shell wallpaper replacement/revocation and
+workspace OSD/expiry fixture also passed. The real portal frontend Settings
+and reviewed FileChooser/Close regression passed at 1.25× scale.
+
+Control Center Bundles imports a versioned local manifest and optional
+verified sibling wallpaper, previews the palette, font scale and named
+XDG icon theme, then commits those fields in one reviewed atomic save.
+Export uses a new directory only and produces a portable image copy.
+The shipped Vesper Dusk example retains the approved 16:9 artwork
+byte-for-byte; use Preview Vesper Dusk in Control Center, then Apply.
+The sample resolves to the stable checkout or installed asset, not a
+disposable application staging directory. An imported external wallpaper
+must remain available at its reviewed identity; no font/icon installation
+or arbitrary code. The fixed system font family and working live scale
+are distinct from future selectable families. Named installed icon
+themes use the existing fallback when absent. Existing application icons
+are preserved.
+
+Independent actual native GPUI windows repainted after both ordinary
+palette/scale changes and a single atomic bundle commit. All bd-gui,
+bd-theme and bd-settings strict checks passed, including actual private
+Control Center preview/apply/export and stale refusal. Eleven app/framework
+Cargo consumer checks and split-package staging tests passed. No package,
+ISO, host settings or host display was altered. See
+[the shell composition decision](docs/decisions/0005-shell-composition.md).
+
 ## 2026-12-29 · Changeable workspace layout and overview
 
 Optional per-workspace automatic grid tiling, floating by default. The pure

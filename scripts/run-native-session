@@ -70,9 +70,9 @@ set -- "$@" --media-keys on --shell-program "$desktop"
 [ -z "$audio_controls" ] || set -- "$@" --shell-arg --audio-controls
 XDG_CURRENT_DESKTOP=BabyDragon XDG_SESSION_DESKTOP=baby-dragon \
 exec "$bus" "$compositor" --drm "$@" \
-    --shell-arg --panel --shell-arg --reserve --shell-arg --live-tasks \
+    --shell-arg --panel --shell-arg --panel-default-reserve --shell-arg --live-tasks \
     --shell-arg --background --shell-arg --notifications --shell-arg --tray \
-    --shell-arg --panel-edge --shell-arg bottom --shell-arg --system-status --shell-arg --media-controls \
+    --shell-arg --panel-default-edge --shell-arg bottom --shell-arg --system-status --shell-arg --media-controls \
     --shell-arg --terminal-program --shell-arg foot \
     --launcher-program "$desktop" --launcher-arg --launcher \
     --launcher-arg --terminal-program --launcher-arg foot --terminal-program foot

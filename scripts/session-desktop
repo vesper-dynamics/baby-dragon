@@ -18,7 +18,7 @@ def main():
     parser.add_argument("--restore", action="append", choices=sorted(APPS), default=[],
                         help="explicitly restore one recorded application; repeat for multiple")
     parser.add_argument("--theme", default="shared", choices="shared vesper obsidian dawn aurora ember matrix ocean forest rose solar arctic midnight".split())
-    parser.add_argument("--edge", choices=("top", "bottom"), default="bottom")
+    parser.add_argument("--edge", choices=("top", "bottom"), help="override the saved edge for this launch")
     parser.add_argument("--scale", help="explicit compositor nested output scale")
     parser.add_argument("--input-profile", type=Path, help="explicit absolute session-local compositor input profile")
     parser.add_argument("--portal", action="store_true", help="explicit private portal frontend/backend")

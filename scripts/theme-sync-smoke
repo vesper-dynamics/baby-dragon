@@ -35,19 +35,24 @@ comp=$!
 for i in $(seq 1 100); do [[ -S "$XDG_RUNTIME_DIR/bd-dragon-1" ]] && break; kill -0 "$comp" 2>/dev/null; sleep .1; done
 test -S "$XDG_RUNTIME_DIR/bd-dragon-1"
 # Both get an explicitly disposable settings path; no user preference is touched.
-settings="$TMPROOT/config/settings.json"
-WAYLAND_DISPLAY=bd-dragon-1 "$PROBE" wayland-observe "$settings" >"$TMPROOT/observer.log" 2>&1 &
-observer=$!
-for i in $(seq 1 100); do grep -q '^READY$' "$TMPROOT/observer.log" && break; kill -0 "$observer" 2>/dev/null || { cat "$TMPROOT/observer.log";exit 1;};sleep .05;done
-grep -q '^READY$' "$TMPROOT/observer.log"
-WAYLAND_DISPLAY=bd-dragon-1 "$PROBE" wayland-publish "$settings" >"$TMPROOT/publisher.log" 2>&1 &
-publisher=$!
-wait "$publisher" || { cat "$TMPROOT/publisher.log";exit 1; }
-publisher=
-wait "$observer" || { cat "$TMPROOT/observer.log";exit 1; }
-observer=
-grep -q '^PASS$' "$TMPROOT/observer.log"
-grep -q '^PASS$' "$TMPROOT/publisher.log"
-echo "PASS two actual private nested Wayland clients automatically repainted after one explicit shared theme selection."
+exercise() {
+    mode=$1
+    settings="$TMPROOT/config/$mode.json"
+    WAYLAND_DISPLAY=bd-dragon-1 "$PROBE" wayland-observe "$settings" >"$TMPROOT/$mode-observer.log" 2>&1 &
+    observer=$!
+    for i in $(seq 1 100); do grep -q '^READY$' "$TMPROOT/$mode-observer.log" && break; kill -0 "$observer" 2>/dev/null || { cat "$TMPROOT/$mode-observer.log";exit 1;};sleep .05;done
+    grep -q '^READY$' "$TMPROOT/$mode-observer.log"
+    WAYLAND_DISPLAY=bd-dragon-1 "$PROBE" "$mode" "$settings" >"$TMPROOT/$mode-publisher.log" 2>&1 &
+    publisher=$!
+    wait "$publisher" || { cat "$TMPROOT/$mode-publisher.log";exit 1; }
+    publisher=
+    wait "$observer" || { cat "$TMPROOT/$mode-observer.log";exit 1; }
+    observer=
+    grep -q '^PASS$' "$TMPROOT/$mode-observer.log"
+    grep -q '^PASS$' "$TMPROOT/$mode-publisher.log"
+    echo "PASS two actual private nested Wayland clients automatically repainted: $mode"
+}
+exercise wayland-publish
+exercise wayland-bundle-publish
 INNER
-env -i PATH=/usr/bin:/bin USER="$USER" HOME="$tmp/home" XDG_RUNTIME_DIR="$tmp/run" XDG_CONFIG_HOME="$tmp/config" XDG_CACHE_HOME="$tmp/cache" XDG_DATA_HOME="$tmp/data" LIBGL_ALWAYS_SOFTWARE=1 QT_QPA_PLATFORM=offscreen TMPROOT="$tmp" COMP="$root/bd-compositor/target/debug/bd-compositor" PROBE="$root/bd-gui/target/debug/examples/theme_sync_check" timeout -k 2s 25s dbus-run-session -- bash "$tmp/smoke.sh" 2>"$tmp/session.log"
+env -i PATH=/usr/bin:/bin USER="$USER" HOME="$tmp/home" XDG_RUNTIME_DIR="$tmp/run" XDG_CONFIG_HOME="$tmp/config" XDG_CACHE_HOME="$tmp/cache" XDG_DATA_HOME="$tmp/data" LIBGL_ALWAYS_SOFTWARE=1 QT_QPA_PLATFORM=offscreen TMPROOT="$tmp" COMP="$root/bd-compositor/target/debug/bd-compositor" PROBE="$root/bd-gui/target/debug/examples/theme_sync_check" timeout -k 2s 40s dbus-run-session -- bash "$tmp/smoke.sh" 2>"$tmp/session.log"

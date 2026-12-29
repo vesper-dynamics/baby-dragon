@@ -224,9 +224,11 @@ class Supervisor:
         return env
 
     def launch_panel(self):
-        cmd = [str(self.desktop), "--panel", "--reserve", "--live-tasks", "--background",
-               "--notifications", "--tray", "--panel-edge", self.args.edge,
+        cmd = [str(self.desktop), "--panel", "--panel-default-reserve", "--live-tasks", "--background",
+               "--notifications", "--tray", "--panel-default-edge", "bottom",
                "--system-status", "--media-controls", "--terminal-program", "foot"]
+        if self.args.edge is not None:
+            cmd.extend(("--panel-edge", self.args.edge))
         if self.args.theme != "shared":
             cmd.extend(("--theme", self.args.theme))
         if self.args.portal:
@@ -250,7 +252,9 @@ class Supervisor:
                 conn.connect(path)
                 send(conn, {"version": 1, "token": token, "action": {"kind": "snapshot"}})
                 state = read_message(conn)
-            if state.get("ok") and state.get("mapped_layers", 0) > 0 and state.get("output_height", 0) - state.get("work_height", 0) == 44:
+            # A non-reserving dock is also a real panel. Wallpaper/toasts alone
+            # do not signal readiness; the compositor reports mapped panels.
+            if state.get("ok") and state.get("mapped_panels", 0) > 0:
                 self.ready = True
                 print("Baby Dragon supervised session ready.", flush=True)
                 if not self.restored:

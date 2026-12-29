@@ -92,9 +92,10 @@ def exercise_workspaces(credentials, until):
             return None
         for g in [ga, gb]:
             assert g["width"] > 0 and g["height"] > 0
-            assert g["x"] >= 0 and g["y"] >= 0
-            assert g["x"] + g["width"] <= s["output_width"]
-            assert g["y"] + g["height"] <= s["work_height"], (g, s["work_height"])
+            area = s["work_area"]
+            assert g["x"] >= area["x"] and g["y"] >= area["y"]
+            assert g["x"] + g["width"] <= area["x"] + area["width"]
+            assert g["y"] + g["height"] <= area["y"] + area["height"], (g, area)
         def disjoint(x, y):
             return (x["x"] + x["width"] <= y["x"]
                     or y["x"] + y["width"] <= x["x"]

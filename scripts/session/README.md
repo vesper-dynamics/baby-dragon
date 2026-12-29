@@ -8,7 +8,7 @@ applications already built:
 This opens a private nested Baby Dragon computer. It does not install a
 login manager, touch physical VT/DRM, replace the host session, or track
 applications opened on the host. The compositor and shell have independent
-startup; the supervisor waits for its actual reserved panel to map. A
+startup; the supervisor waits for its actual panel or dock to map (reservation is optional). A
 nonzero panel exit triggers at most one restart without relaunching apps
 when the optional portal wrapper is not enabled. A failed portal wrapper
 ends the private session rather than restarting duplicate D-Bus service owners.
@@ -60,7 +60,13 @@ or window layout restoration remain out of scope. --portal explicitly
 uses the existing private portal shell helper; no host portal registration.
 An explicit --scale FACTOR or --input-profile /absolute/profile.json is
 passed unchanged to the nested compositor for its own validation. No default
-profile or host input/scaling settings are changed.
+profile or host input/scaling settings are changed. The default shell
+fallback is a reserved bottom panel. A valid explicitly saved
+`baby-dragon/panel.json` takes precedence over the fallback; use
+`--edge top` or `--edge bottom` to temporarily override placement without
+writing the layout. Dock mode can remain non-reserving. Readiness uses the
+compositor's mapped panel projection rather than assuming precisely 44
+reserved logical pixels.
 
 ## Checks
 

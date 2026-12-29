@@ -192,6 +192,11 @@ package_bd-settings() {
     depends=("${_gui_depends[@]}" 'systemd')
     optdepends=('wireplumber: PipeWire audio controls' 'networkmanager: network controls' 'bluez: Bluetooth controls')
     _stage_app bd-settings org.babydragon.settings bd-settings
+    local bundle
+    for bundle in appearance.json wallpaper.png README.md; do
+        install -Dm644 "$srcdir/source/bd-settings/assets/bundles/vesper-dusk/$bundle" \
+            "$pkgdir/usr/share/baby-dragon/bundles/vesper-dusk/$bundle"
+    done
 }
 package_bd-notes() {
     pkgdesc='Native plain-folder Markdown notebook'

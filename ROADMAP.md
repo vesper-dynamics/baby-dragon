@@ -127,3 +127,36 @@ from window lifetime/floating state, and authoritative snapshots separate from
 shell presentation. Extend with additional strategies only against a tested
 contract and real consumer. Tabbed stacks, dynamic workspaces, native
 multi-monitor and animated workspace previews remain separate followups.
+
+
+## Changeable shell and appearance
+
+See [shell composition architecture](docs/decisions/0005-shell-composition.md).
+Keep applet ordering and panel/dock geometry separate from compositor
+mechanics and service permissions. Portable reviewed appearance is separate
+from the layout. New applets and presentations should reuse the existing
+registry and projection; arbitrary executable extensions, installation of
+icon/font assets and independent multi-output bars are separate work.
+
+## Daily-driver acceptance gates
+
+Do not equate successful private nested tests or package staging with a
+production desktop. Before recommending Vesper Linux as a normal login
+session, require reproducible verification of:
+
+1. Trusted native login, secure session-lock presentation, correct PAM
+   account and Polkit handling, suspend/resume and keyring lifecycle.
+2. Native multi-monitor scanout and hotplug, per-output modes and scaling,
+   input delivery and recovery across seat/VT transitions.
+3. A consenting portal-driven screen share with restricted per-client
+   PipeWire access, revocation on lock/close, and ordinary file dialogs.
+4. Accelerated XWayland and real application/game input, clipboard,
+   drag-and-drop, idle inhibition and controller behavior.
+5. Crash-safe session startup/logout, exact process cleanup, unsaved
+   document handling, and a clear recovery path that leaves the previous
+   desktop intact.
+
+Start with disposable test sessions and synthetic credentials/devices.
+Advance native hardware and login-manager tests only in an explicitly
+selected test environment. An ISO or installation is not a prerequisite
+for developing these components.

@@ -21,3 +21,10 @@ The optional settings feature owns the shared palette and optional bounded UI fo
 atomic writes preserve other JSON fields; invalid settings never reset the app. Legacy palette-only documents remain valid. Reviewed wallpaper stores an absolute
 local file identity and dimensions, or explicit Default; a stale/replaced file
 is rejected and the renderer falls back rather than trusting the path.
+
+
+Appearance bundles apply palette, font scale, reviewed wallpaper and named
+installed XDG icon theme in one checked atomic replacement. Import and
+export are owned by bd-settings; existing apps watching the shared
+appearance repaint without reloading their documents. Named font-family
+switching and installing icon themes remain separate work.

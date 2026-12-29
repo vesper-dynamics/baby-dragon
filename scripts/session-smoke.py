@@ -11,6 +11,7 @@ import time
 import sys
 
 from session.protocol import send, read_message
+from session.panel_smoke import write_fixture, verify_dock, verify_default_panel
 from session.workspace_smoke import control_credentials, exercise_workspaces
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -260,6 +261,39 @@ with tempfile.TemporaryDirectory(prefix="bd-session-smoke.") as directory:
         session=None
         assert all(not Path(f"/proc/{x['pid']}").exists() for x in status["app_processes"])
         assert unrelated.poll() is None
+
+        # An explicit, already-saved non-reserving dock must not be defeated by
+        # development-session fallback flags. Test the exact real layer geometry,
+        # not merely the saved JSON or a successful process spawn.
+        panel_path=write_fixture(tmp/"config")
+        original=panel_path.read_bytes()
+        for label, override in (("saved-dock", []), ("temporary-edge", ["--edge", "bottom"])):
+            session=start(label,*override)
+            address,cookie,comp,status=ready(session)
+            joined=until(lambda:control_credentials(session,descendants,environment))
+            verify_dock(joined,until,bottom=bool(override))
+            assert status["apps"]==[]
+            assert query(address,cookie,"launch",app="bd-files",args=[])["ok"]
+            until(lambda:windows(session,1))
+            status=query(address,cookie,"status")
+            assert query(address,cookie,"logout")["ok"]
+            assert session.wait(timeout=15)==0
+            session=None
+            assert panel_path.read_bytes()==original
+            assert all(not Path(f"/proc/{x['pid']}").exists() for x in status["app_processes"])
+        assert unrelated.poll() is None
+        print("PASS real saved center dock, no work-area reservation, temporary edge override and unchanged layout",flush=True)
+        malformed=b'{not a valid panel layout'
+        panel_path.write_bytes(malformed)
+        session=start("invalid-panel")
+        address,cookie,comp,status=ready(session)
+        joined=until(lambda:control_credentials(session,descendants,environment))
+        verify_default_panel(joined,until)
+        assert query(address,cookie,"logout")["ok"]
+        assert session.wait(timeout=15)==0
+        session=None
+        assert panel_path.read_bytes()==malformed
+        print("PASS malformed layout falls back to reserved bottom panel without rewriting preferences",flush=True)
     except BaseException:
         for log in logs:
             log.seek(0)
