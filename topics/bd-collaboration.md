@@ -11,3 +11,14 @@ bounded projection is not the durable state.
 Distinguish foreign scope, missing coverage and an unknown reference. The
 host supplies authorization and trusted snapshot storage; the editor owns
 anchors. Check the [Synweft consumer](synweft.md) after contract changes.
+
+The separate [activity book](../../bd-collaboration/src/book.rs) stores typed,
+compact local observations, not authored messages/decisions. Default 30-day
+and 2048-row retention tracks omissions; deliberate pause/clear affects only
+the book. The cooperating desktop feed and reader UI are in
+[bd-desktop](../../bd-desktop/src/activity_book.rs); only catalog app labels,
+workspace state and selected systemd service failure/recovery are projected.
+No raw log, title, command, clipboard or URL. The explicit activity-context
+command uses bd-context's bounded view; no model required. Test
+`(cd bd-collaboration && ./scripts/check)` and the desktop's
+`./scripts/activity-book-smoke`.

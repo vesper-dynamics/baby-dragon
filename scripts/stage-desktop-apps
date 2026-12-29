@@ -56,6 +56,19 @@ def prepare(destination):
         if not icons:
             raise ValueError(f"No desktop icon for {name}")
         assets.extend(icons)
+    if "bd-desktop" in APPS:
+        activity = "org.babydragon.activity"
+        repo = ROOT / "bd-desktop"
+        entry = repo / "assets" / f"{activity}.desktop"
+        icon = repo / "assets/icons/hicolor/scalable/apps" / f"{activity}.svg"
+        config = configparser.ConfigParser(interpolation=None)
+        config.read(entry)
+        section = config["Desktop Entry"]
+        if section.get("Exec") != "bd-desktop --activity-book" or section.get("Icon") != activity:
+            raise ValueError("Invalid activity launcher")
+        if not icon.is_file() or icon.is_symlink():
+            raise ValueError("Missing activity icon")
+        assets.extend([(entry, Path("share/applications") / entry.name), (icon, Path("share/icons/hicolor/scalable/apps") / icon.name)])
     if "bd-edit" in APPS:
         defaults = ROOT / "bd-edit/assets/babydragon-mimeapps.list"
         if not defaults.is_file() or defaults.is_symlink():
@@ -76,7 +89,7 @@ def prepare(destination):
         shutil.copyfile(source, target)
     if "bd-edit" in APPS and shutil.which("update-desktop-database"):
         subprocess.run(["update-desktop-database", str(stage / "share/applications")], check=True)
-    print(f"Staged {len(APPS)} launcher entries and {len(commands)} built commands: {stage}")
+    print(f"Staged {sum(relative.suffix == '.desktop' for _, relative in assets)} launcher entries and {len(commands)} built commands: {stage}")
 
 
 def main():

@@ -129,6 +129,7 @@ package_bd-desktop() {
     pkgdesc='Baby Dragon desktop shell and launcher'
     depends=("${_gui_depends[@]}" 'dbus')
     _stage_app bd-desktop org.babydragon.launcher.window bd-desktop
+    _stage_app bd-desktop org.babydragon.activity bd-desktop
 }
 package_weft() {
     pkgdesc='Interactive Bash-style Rust shell with optional AI collaboration'

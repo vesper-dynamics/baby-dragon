@@ -82,6 +82,9 @@ class ArchPackage(unittest.TestCase):
                 self.assertTrue(paths.isdisjoint(files), package)
                 self.assertTrue(all(str(p).startswith("usr/") for p in files))
                 self.assertIn(Path(f"usr/share/licenses/{package}/LICENSE"), files)
+                if package == "bd-desktop":
+                    self.assertIn(Path("usr/share/applications/org.babydragon.activity.desktop"), files)
+                    self.assertIn(Path("usr/share/icons/hicolor/scalable/apps/org.babydragon.activity.svg"), files)
                 if package == "bd-settings":
                     bundle = Path("usr/share/baby-dragon/bundles/vesper-dusk")
                     for name in ("appearance.json", "wallpaper.png", "README.md"):
