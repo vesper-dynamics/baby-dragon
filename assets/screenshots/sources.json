@@ -18,12 +18,12 @@
     {
       "repo": "bd-files",
       "source": "assets/screenshots/main.png",
-      "commit": "6f447b4bd965d409cb96659aaeaca6787740d731",
+      "commit": "e4e0000a5a0e306a46933f40602f4a068a46a970",
       "title": "Baby Dragon Files",
       "caption": "Folder-first file management.",
       "output": "bd-files.png",
-      "source_sha256": "33e6db98384ccbba11aed98ea8bd47d74d0a112ca5a59586cbb311d3b1482e13",
-      "gallery_sha256": "4e1fc5227f8e93d8e346d44bbfd55e4a6714c0c6da364985c0ab7ebc7a0dd873",
+      "source_sha256": "ce68547e7400cb8033fec0cd083e5693b36607ec37ccf24deeae04278e55585a",
+      "gallery_sha256": "6555db6949ea052789ad63ee38205e1847872b23572af3f28b002c462bc47110",
       "dimensions": [
         720,
         450
@@ -32,12 +32,12 @@
     {
       "repo": "bd-edit",
       "source": "assets/screenshots/main.png",
-      "commit": "52ebd3ab013dc2462e6403bb84f216e6ec40b97c",
+      "commit": "b7359ddc786a266a2665b89be1ff290b21f77f84",
       "title": "Vesper Edit",
       "caption": "Native text and source editing.",
       "output": "bd-edit.png",
-      "source_sha256": "6688a68533a3fc5d61b950407f7332115bd0687821263a4cc9ca6826b61ee55f",
-      "gallery_sha256": "c5e4a6c58331400a50ba72c8db3dffe91e66e5b79ecc7334a0fd4c14915921ce",
+      "source_sha256": "adb02f20b9afe4385712810c506fdd1c07408be9aa75f82bec832f476049ae9e",
+      "gallery_sha256": "40f394ae71acaa0bb65ce3c32f80c2a323d87ac7ce979316f6f69038fd8eaba1",
       "dimensions": [
         720,
         450

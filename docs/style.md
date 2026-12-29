@@ -27,5 +27,7 @@ content view, not only a showcase.
 
 Where window width permits, merge app actions and tabs into a single shared
 42px titlebar. Preserve window dragging, native controls and an accessible
-menu for secondary commands. Do not introduce a permanent bar just because
+menu for secondary commands. Use the familiar three-line Menu icon for
+secondary actions, with a tooltip and accessible name, rather than a
+permanent More label. Do not introduce a permanent bar just because
 a capability exists.
