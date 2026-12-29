@@ -2,6 +2,17 @@
 
 **Development only.** [revisions.toml](revisions.toml) pins the sibling repositories.
 
+## 2026-12-29 · Immersive fullscreen movie playback
+
+Responding to real user testing, bd-video now fills the output without
+reserving toolbar or transport space. Pointer motion reveals both controls
+as fading overlays, focus returns to the player when they disappear, and
+Escape restores the ordinary window. Actual synthetic nested Wayland test
+checked fullscreen geometry, exact image pixels across reveal/hide, volume
+button response, Escape after clicking a vanished control, and playback.
+The local binary was rebuilt and atomically replaced without interrupting
+the user's already-running process. No host changes or media edits.
+
 ## 2026-12-29 · Native movie player
 
 [Baby Dragon Video](https://github.com/vesper-dynamics/bd-video) adds a

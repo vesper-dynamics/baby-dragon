@@ -4,7 +4,7 @@
     {
       "repo": "bd-desktop",
       "source": "assets/screenshots/desktop.png",
-      "commit": "1fac46515378c1fa5cd7feee140f54bab496798a",
+      "commit": "d99b041c450def0dc07911691d10931c5f8d1292",
       "title": "Vesper Linux desktop",
       "caption": "Actual nested Baby Dragon desktop with Vesper Dusk wallpaper.",
       "output": "desktop.png",
@@ -60,7 +60,7 @@
     {
       "repo": "bd-video",
       "source": "assets/screenshots/main.png",
-      "commit": "d3b82bd0b2b57d2cc56cd8b341de52500b2967d9",
+      "commit": "942759f820824a0bf5ce968b61756b7a89d68a2f",
       "title": "Baby Dragon Video",
       "caption": "Watch local movies, with subtitles and playback controls.",
       "output": "bd-video.png",
