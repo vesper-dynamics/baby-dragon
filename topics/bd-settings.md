@@ -8,7 +8,7 @@ checked startup choices, never changes to the current Plasma or KMS session.
 
 Start in `bd-settings/src/lib.rs`, `bd-settings/src/model.rs`,
 `bd-settings/src/backend.rs` and `bd-settings/src/display.rs`. Run
-`(cd bd-settings && ./scripts/check)`. All seven headless fixture pages pass. Private Wayland Input page mapped,
+`(cd bd-settings && ./scripts/check)`. All nine headless fixture pages pass. Private Wayland Input page mapped,
 with actual headless compositor validation and new-file-only export.
 
 Appearance applies the bounded shared font scale and palettes. Wallpaper
@@ -31,3 +31,6 @@ commits the reviewed palette, scale, wallpaper and installed XDG icon theme
 atomically; stale review or changed files refuse. Export creates a new
 directory and portable wallpaper copy. The shipped Vesper Dusk sample
 contains approved art; preview before applying. No theme/font installation.
+
+Taskbar settings embed the bd-desktop layout editor. Save taskbar is explicit;
+its saved versioned layout is observed live by the desktop.
