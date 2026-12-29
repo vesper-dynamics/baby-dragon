@@ -1,0 +1,215 @@
+{
+  "version": 1,
+  "captures": [
+    {
+      "repo": "bd-desktop",
+      "source": "assets/screenshots/desktop.png",
+      "commit": "a600b3d96894828b60032de048cd560cafc06f61",
+      "title": "Vesper Linux desktop",
+      "caption": "Actual nested Baby Dragon desktop with Vesper Dusk wallpaper.",
+      "output": "desktop.png",
+      "source_sha256": "f1ee41ba41ff40662f32fc75bbacc9c3c261e4fb5fb68999aa9a8f77d088f4ed",
+      "gallery_sha256": "f1ee41ba41ff40662f32fc75bbacc9c3c261e4fb5fb68999aa9a8f77d088f4ed",
+      "dimensions": [
+        1280,
+        800
+      ]
+    },
+    {
+      "repo": "bd-files",
+      "source": "assets/screenshots/main.png",
+      "commit": "7a30252eebaae5ba90ee5bd0a1bbfe39d10b82fa",
+      "title": "Baby Dragon Files",
+      "caption": "Folder-first file management.",
+      "output": "bd-files.png",
+      "source_sha256": "b0f1598bb824eec00d1e8595ecc3a20934bd4dff98cfb6f5668a606df8ec3464",
+      "gallery_sha256": "083e575c8fef248383e3bff7cc3ff30227ec04b1b521d3566857c81667209076",
+      "dimensions": [
+        720,
+        450
+      ]
+    },
+    {
+      "repo": "bd-edit",
+      "source": "assets/screenshots/main.png",
+      "commit": "087eb06bcc6db134c3bfe96068703668cb0989fe",
+      "title": "Vesper Edit",
+      "caption": "Native text and source editing.",
+      "output": "bd-edit.png",
+      "source_sha256": "368df0016527abc05a2a97d2c3520d296bbd04ee9e914e2a9c1436985e014318",
+      "gallery_sha256": "12c110e2c0561f30f045a7edf494ab815427dc8395fd7eebdac0a44ac6c6f0f6",
+      "dimensions": [
+        720,
+        450
+      ]
+    },
+    {
+      "repo": "bd-player",
+      "source": "assets/screenshots/main.png",
+      "commit": "4d1f6e4067e90ae4807e94af60d0beec29a3c69d",
+      "title": "Baby Dragon Player",
+      "caption": "Your music, folders and queues.",
+      "output": "bd-player.png",
+      "source_sha256": "8015c5ccc9f1f4dd0f67b19b878f32c83775a4478893e13a94abc712f01c1713",
+      "gallery_sha256": "4f5975aa814782179a60a97b9e578c3c55b660daa9b003c55524a34379039f89",
+      "dimensions": [
+        720,
+        441
+      ]
+    },
+    {
+      "repo": "synweft",
+      "source": "assets/screenshots/main.png",
+      "commit": "068d34ce44c5cd9a11b1e9f753bf5a1fb08f33b6",
+      "title": "Synweft",
+      "caption": "A native workspace for human\u2013AI collaboration.",
+      "output": "synweft.png",
+      "source_sha256": "84f75c25e5899e50b06f839aab5b682ed06f457a1035deb5e79bee94022a4715",
+      "gallery_sha256": "154196f6a3311105e9484f6f7eeafc26d9a2c3a0747352d59d39bad67b1322f4",
+      "dimensions": [
+        720,
+        450
+      ]
+    },
+    {
+      "repo": "bd-monitor",
+      "source": "assets/screenshots/main.png",
+      "commit": "d4ea16469095e7e74bb4117bcd3ed7da13b1f21f",
+      "title": "Baby Dragon Monitor",
+      "caption": "CPU, memory, GPU and process inspection.",
+      "output": "bd-monitor.png",
+      "source_sha256": "b4c89b92694ce33c799f741c539bf5fd41608a4eff7a93d938753d3494ee6d8d",
+      "gallery_sha256": "d5747892befd9174f62a7a116b44b17b666dcf3b4163d439fb016432b247fb8b",
+      "dimensions": [
+        720,
+        450
+      ]
+    },
+    {
+      "repo": "bd-viewer",
+      "source": "assets/screenshots/main.png",
+      "commit": "b219dd7ab8cbbc6a22e0b2aee39fc0097ce9b5b8",
+      "title": "Image & PDF Viewer",
+      "caption": "Browse local images and PDF documents.",
+      "output": "bd-viewer.png",
+      "source_sha256": "4138c3ec4fe0840c21267262b2e61dfbf73f64b205f3f021e0e1df8608769718",
+      "gallery_sha256": "7a965d632b2255f07fca228cec4794bf2fb00a2076eff106153f34dc8b16130e",
+      "dimensions": [
+        720,
+        450
+      ]
+    },
+    {
+      "repo": "bd-notes",
+      "source": "assets/screenshots/main.png",
+      "commit": "b2af5ada009df6d9574d612f873a1ff9fff34bac",
+      "title": "Baby Dragon Notes",
+      "caption": "Plain Markdown, searchable folders and backlinks.",
+      "output": "bd-notes.png",
+      "source_sha256": "f07b28e0bca021fe1be239f99c870e18e7390975ce4a711f9e3b921d7505f2e7",
+      "gallery_sha256": "d7a1646b0eeb93a4d08b239e4df1276a1e9b317c0c257853c62b2e54055ca988",
+      "dimensions": [
+        720,
+        450
+      ]
+    },
+    {
+      "repo": "bd-settings",
+      "source": "assets/screenshots/main.png",
+      "commit": "3afb5e7b8c940998b56c72ea12d5ebce77659528",
+      "title": "Control Center",
+      "caption": "Shared appearance and deliberate system controls.",
+      "output": "bd-settings.png",
+      "source_sha256": "cf6b971f52b4e357b21c72d4e8c7b86daa4bf5a4c76cbd277a127daa15ab8bec",
+      "gallery_sha256": "ab31cb0b7367c4c34d5569dace3a4fe043b656ecfc4db00d4f8e2bc288afe588",
+      "dimensions": [
+        720,
+        450
+      ]
+    },
+    {
+      "repo": "bd-mp3diags",
+      "source": "assets/screenshots/main.png",
+      "commit": "8f7855d0bd2b6d3ddd6f83200816203f1a2c2c61",
+      "title": "MP3 Diags",
+      "caption": "Diagnose MP3 files before explicitly repairing them.",
+      "output": "bd-mp3diags.png",
+      "source_sha256": "648bec0b3158dd6d08ab3808e42e536dfaf4b3b44ff7b23c64a30a399c7ee891",
+      "gallery_sha256": "a92f243dabf8676d211b5e43946345ac2d102e5aea632f36c2771eb6d9e69d93",
+      "dimensions": [
+        720,
+        441
+      ]
+    },
+    {
+      "repo": "weft",
+      "source": "assets/screenshots/main.png",
+      "commit": "bf2bc6f194ee313c9eba10b09e35498512a49035",
+      "title": "Weft",
+      "caption": "A persistent shell with optional collaboration.",
+      "output": "weft.png",
+      "source_sha256": "0b8280fcb0c4a6d00864d954443da05e09bd803fbc4d3dc03cb5e19fefcd087a",
+      "gallery_sha256": "b91959dfe86d4c7454472bd1cd1ac9b10c88c038fedd3f97bfb96b502e71ec7a",
+      "dimensions": [
+        720,
+        419
+      ]
+    },
+    {
+      "repo": "spool",
+      "source": "assets/screenshots/main.png",
+      "commit": "2b57ed47ab99cea8136d3da0bba02a5a32796e1d",
+      "title": "Spool",
+      "caption": "Terminal Git with inline diffs.",
+      "output": "spool.png",
+      "source_sha256": "67e173dc0b47208af39da9eaa6924c614f2948b6ae6e6d18d4cf0bcd77c9fb6e",
+      "gallery_sha256": "fa84a3a5cae1aecc962d740f1baa72944c2400951eaaaacaf7816cf8f1f046fa",
+      "dimensions": [
+        720,
+        419
+      ]
+    },
+    {
+      "repo": "bd-fetch",
+      "source": "assets/screenshots/main.png",
+      "commit": "1511fd7ef1b34c18ddac44f04e58abeaaa34dad4",
+      "title": "bd-fetch",
+      "caption": "Fast Linux hardware and system summaries.",
+      "output": "bd-fetch.png",
+      "source_sha256": "a0dd74458d7bce384551435f3fac27df7b19de2b18c6630c8a6a1049a369b282",
+      "gallery_sha256": "a8afe31e13cd00e890e1f904194a8fc47a1981e0d76ff9656157bba7134b0ebe",
+      "dimensions": [
+        720,
+        517
+      ]
+    },
+    {
+      "repo": "bd-process",
+      "source": "assets/screenshots/main.png",
+      "commit": "e8e924d42e4e0d3687a0941027359a17e1a8f427",
+      "title": "bd-process",
+      "caption": "Live process inspection and structured output.",
+      "output": "bd-process.png",
+      "source_sha256": "36d08972a6b0f954747d7af76df4ceb2ffdd475e004230f6738d1ae290964064",
+      "gallery_sha256": "aeb63013be7cfa1262fd00e1b112e235fabee907d3b31339d65be24ff13f7c1d",
+      "dimensions": [
+        720,
+        419
+      ]
+    },
+    {
+      "repo": "bd-showcase",
+      "source": "assets/screenshots/main.png",
+      "commit": "4ea1a47c3a50b48bc1c3a35e843ce242bc6de6e5",
+      "title": "Showcase",
+      "caption": "Explore reusable native desktop and terminal controls.",
+      "output": "bd-showcase.png",
+      "source_sha256": "adde034016095c8ec707730dd55d800794098327e6ca377856a8c11c362824bd",
+      "gallery_sha256": "fb7d96d3270c9792d25d743b36a2da7fc870c24f0477a498d86810cb731f12da",
+      "dimensions": [
+        720,
+        435
+      ]
+    }
+  ]
+}

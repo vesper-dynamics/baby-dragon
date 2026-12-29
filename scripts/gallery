@@ -1,0 +1,226 @@
+#!/usr/bin/env python3
+"""Maintain the README gallery from reviewed screenshots in sibling commits.
+
+Refresh is an explicit developer action (Pillow required). The ordinary check
+uses only the standard library and never opens a display or downloads images.
+"""
+import argparse
+import hashlib
+from io import BytesIO
+import json
+from pathlib import Path
+import re
+import struct
+import subprocess
+
+HOME = Path(__file__).resolve().parents[1]
+ROOT = HOME.parent
+OUT = HOME / "assets/screenshots"
+MANIFEST = OUT / "sources.json"
+MAX_SOURCE = 8 * 1024 * 1024
+MAX_THUMB = 2 * 1024 * 1024
+HERO = ("bd-desktop", "assets/screenshots/desktop.png", "Vesper Linux desktop",
+        "Actual nested Baby Dragon desktop with Vesper Dusk wallpaper.")
+APPS = (
+    ("bd-files", "Baby Dragon Files", "Folder-first file management."),
+    ("bd-edit", "Vesper Edit", "Native text and source editing."),
+    ("bd-player", "Baby Dragon Player", "Your music, folders and queues."),
+    ("synweft", "Synweft", "A native workspace for human–AI collaboration."),
+    ("bd-monitor", "Baby Dragon Monitor", "CPU, memory, GPU and process inspection."),
+    ("bd-viewer", "Image & PDF Viewer", "Browse local images and PDF documents."),
+    ("bd-notes", "Baby Dragon Notes", "Plain Markdown, searchable folders and backlinks."),
+    ("bd-settings", "Control Center", "Shared appearance and deliberate system controls."),
+    ("bd-mp3diags", "MP3 Diags", "Diagnose MP3 files before explicitly repairing them."),
+    ("weft", "Weft", "A persistent shell with optional collaboration."),
+    ("spool", "Spool", "Terminal Git with inline diffs."),
+    ("bd-fetch", "bd-fetch", "Fast Linux hardware and system summaries."),
+    ("bd-process", "bd-process", "Live process inspection and structured output."),
+    ("bd-showcase", "Showcase", "Explore reusable native desktop and terminal controls."),
+)
+
+
+def entries():
+    yield (*HERO, "desktop.png", True)
+    for repo, title, caption in APPS:
+        yield repo, "assets/screenshots/main.png", title, caption, f"{repo}.png", False
+
+
+def digest(raw):
+    return hashlib.sha256(raw).hexdigest()
+
+
+def png_size(raw):
+    if len(raw) < 33 or raw[:8] != b"\x89PNG\r\n\x1a\n" or raw[12:16] != b"IHDR":
+        raise ValueError("Expected PNG screenshot")
+    w, h = struct.unpack(">II", raw[16:24])
+    if not (1 <= w <= 4096 and 1 <= h <= 4096):
+        raise ValueError("Unexpected screenshot dimensions")
+    return w, h
+
+
+def source(repo, commit, path):
+    if not re.fullmatch(r"[a-f0-9]{40}", commit):
+        raise ValueError("Invalid commit")
+    raw = subprocess.check_output(
+        ["git", "-C", str(ROOT / repo), "show", f"{commit}:{path}"]
+    )
+    if len(raw) > MAX_SOURCE:
+        raise ValueError(f"Screenshot too large: {repo}/{path}")
+    png_size(raw)
+    return raw
+
+
+def app_cards(items):
+    lines = [
+        "Real screenshots of the running applications, using disposable example data.",
+        "<table>",
+    ]
+    for index in range(0, len(items), 2):
+        lines.append("<tr>")
+        for item in items[index:index + 2]:
+            repo, title, desc, output = (item[k] for k in ("repo", "title", "caption", "output"))
+            # Titles/captions are fixed authored text, not external HTML.
+            title = title.replace("&", "&amp;")
+            link = f"https://github.com/vesper-dynamics/{repo}"
+            lines.extend([
+                '<td width="50%" valign="top">',
+                f'<a href="{link}"><img src="assets/screenshots/{output}" width="420" alt="{title} running with example data"></a><br>',
+                f'<strong><a href="{link}">{title}</a></strong><br>',
+                desc,
+                '</td>',
+            ])
+        if index + 1 == len(items):
+            lines.append('<td width="50%" valign="top"><strong>Build your own</strong><br>'
+                         '<a href="#interface-frameworks">Explore the shared frameworks</a> '
+                         'and create another native Baby Dragon application.</td>')
+        lines.append("</tr>")
+    lines.extend(["</table>", "", "[Screenshot sources and capture notes](docs/screenshots.md)."])
+    return "\n".join(lines)
+
+
+def hero_markdown(item):
+    return (
+        f'<a href="https://github.com/vesper-dynamics/{item["repo"]}">'
+        f'<img src="assets/screenshots/{item["output"]}" width="960" alt="{item["caption"]}"></a>\n\n'
+        '<sub>Real nested desktop capture · Vesper Dusk · development preview</sub>'
+    )
+
+
+def replace_section(body, marker, value):
+    start, end = f"<!-- {marker}:start -->", f"<!-- {marker}:end -->"
+    if body.count(start) != 1 or body.count(end) != 1:
+        raise ValueError(f"Expected one {marker} section")
+    left, rest = body.split(start)
+    _, right = rest.split(end)
+    return left + start + "\n" + value + "\n" + end + right
+
+
+def render_readme(body, records):
+    return replace_section(
+        replace_section(body, "desktop-hero", hero_markdown(records[0])),
+        "application-gallery", app_cards(records[1:])
+    )
+
+
+def render_credits(records):
+    lines = [
+        "# Screenshot gallery", "",
+        "These are genuine application captures from isolated nested or terminal",
+        "fixtures with example data. They are not design mockups or demonstrations",
+        "of verified native hardware operation. Gallery copies are resized only",
+        "to keep page loading quick; the original images and README context remain",
+        "in each owning repository. No user documents, music, shell history,",
+        "credentials, or physical desktop content is intentionally captured.", "",
+        "| Application | Original capture (exact revision) | Gallery copy |",
+        "| --- | --- | --- |",
+    ]
+    for row in records:
+        link = f"https://github.com/vesper-dynamics/{row['repo']}/blob/{row['commit']}/{row['source']}"
+        lines.append(f"| {row['title']} | [PNG]({link}) | [PNG](../assets/screenshots/{row['output']}) |")
+    lines += ["", "Maintain the gallery after a reviewed screenshot update:", "",
+              "```sh", "# Requires Pillow for thumbnail resampling; no display access.",
+              "./scripts/gallery --refresh", "./scripts/gallery --check", "```", "",
+              "Check verifies the exact source and gallery hashes and README section.",
+              "Inspect the source screenshots before deliberately refreshing; never",
+              "use images of a host desktop or private work. Keep the archived",
+              "source commits reachable in their owning public repositories.", ""]
+    return "\n".join(lines)
+
+
+def refresh():
+    from PIL import Image
+    prepared = []
+    for repo, path, title, caption, output, hero in entries():
+        commit = subprocess.check_output(
+            ["git", "-C", str(ROOT / repo), "rev-parse", "HEAD"], text=True
+        ).strip()
+        original = source(repo, commit, path)
+        with Image.open(BytesIO(original)) as image:
+            image.load()
+            image = image.convert("RGB")
+            image.thumbnail((1440, 900) if hero else (720, 540), Image.Resampling.LANCZOS)
+            buffer = BytesIO()
+            image.save(buffer, "PNG", optimize=True)
+            data = buffer.getvalue()
+        if len(data) > MAX_THUMB:
+            raise ValueError(f"Gallery image exceeds bound: {repo}")
+        prepared.append(({
+            "repo": repo, "source": path, "commit": commit, "title": title,
+            "caption": caption, "output": output, "source_sha256": digest(original),
+            "gallery_sha256": digest(data), "dimensions": list(png_size(data)),
+        }, data))
+    records = [row for row, _ in prepared]
+    readme = HOME / "README.md"
+    rendered = render_readme(readme.read_text(), records)
+    credits = render_credits(records)
+    destinations = [OUT, MANIFEST, readme, HOME / "docs/screenshots.md",
+                    *(OUT / row["output"] for row, _ in prepared)]
+    if any(path.is_symlink() or path.resolve() != path for path in destinations):
+        raise ValueError("Gallery destinations must stay in the repository")
+    OUT.mkdir(exist_ok=True)
+    for row, data in prepared:
+        (OUT / row["output"]).write_bytes(data)
+    MANIFEST.write_text(json.dumps({"version": 1, "captures": records}, indent=2) + "\n")
+    readme.write_text(rendered)
+    (HOME / "docs/screenshots.md").write_text(credits)
+
+
+def check():
+    data = json.loads(MANIFEST.read_text())
+    records = data["captures"]
+    if data["version"] != 1 or len(records) != len(list(entries())):
+        raise ValueError("Invalid gallery manifest")
+    for row, (repo, path, title, caption, output, _) in zip(records, entries()):
+        if any(row[k] != v for k, v in (
+            ("repo", repo), ("source", path), ("title", title),
+            ("caption", caption), ("output", output),
+        )):
+            raise ValueError("Unexpected gallery source")
+        original = source(repo, row["commit"], path)
+        output_path = OUT / output
+        if output_path.is_symlink() or output_path.resolve() != output_path:
+            raise ValueError("Unexpected gallery path")
+        gallery = output_path.read_bytes()
+        if (len(gallery) > MAX_THUMB or digest(original) != row["source_sha256"]
+                or digest(gallery) != row["gallery_sha256"]
+                or list(png_size(gallery)) != row["dimensions"]):
+            raise ValueError(f"Stale screenshot: {repo}")
+    readme = (HOME / "README.md").read_text()
+    if render_readme(readme, records) != readme or (HOME / "docs/screenshots.md").read_text() != render_credits(records):
+        raise ValueError("Stale gallery links or source notes")
+    print(f"{len(records)} genuine screenshot sources and gallery copies verified")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    mode = parser.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--refresh", action="store_true")
+    mode.add_argument("--check", action="store_true")
+    args = parser.parse_args()
+    if args.refresh:
+        refresh()
+    check()
+
+
+if __name__ == "__main__":
+    main()

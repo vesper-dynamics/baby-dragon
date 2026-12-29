@@ -2,6 +2,39 @@
 
 **Development only.** [revisions.toml](revisions.toml) pins the sibling repositories.
 
+## 2026-12-29 · Public visual introduction
+
+The Baby Dragon integration README now opens with the actual nested Vesper
+Dusk desktop and an application gallery. Public app READMEs place approved
+icons, plain purpose, development status, genuine screenshots and quick
+starts before the implementation detail. The library pages retain the
+shared repository marks and technical documentation. The gallery includes
+native desktop and terminal applications; [capture sources](docs/screenshots.md)
+record exact owning commits and original images. `./scripts/gallery --check`
+verifies the local images and source hashes. Refresh is explicit and requires
+Pillow only for resizing. No fabricated UI, private host capture, personal
+music, documents, Git data, shell history, or installed configuration was
+used. Real nested captures use disposable fixture data, independent
+mount/network/PID namespaces and private display/session bus. Hardware
+telemetry screenshots use explicitly synthetic values.
+
+Testing the actual native Wayland player and Rust MP3 Diags uncovered a
+duplicate titlebar hover-style panic. Both consumers were fixed and verified
+in actual isolated native windows, and their debug binaries were refreshed
+without restarting any running app. Legacy Qt MP3 Diags keeps the original
+upstream artwork and has its own real application screenshot. Existing
+approved Vesper artwork and app icons remain unchanged.
+
+The full Weft context check also exposed an over-budget theme settings source
+file. Its existing tests moved mechanically into a focused module, preserving
+the public API; the context index now includes the wallpaper and settings
+test modules. The strict theme and Weft checks pass without weakening the
+bounded context contract.
+
+This is presentation and a narrow runtime regression fix, not a release,
+hardware verification, host install, or new ISO. Daily-driver test
+requirements remain in [the roadmap](ROADMAP.md#daily-driver-acceptance-gates).
+
 ## 2026-12-29 · Configurable shell and Vesper appearance
 
 The shell's versioned `panel.json` defines named applets, ordering, pinned

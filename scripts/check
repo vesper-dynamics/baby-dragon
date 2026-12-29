@@ -4,6 +4,7 @@ set -eu
 cd "$(dirname "$0")/.."
 ./scripts/guide --check
 ./scripts/marks --check
+./scripts/gallery --check
 python3 -m unittest discover -s tests
 
 case "${1:-}" in

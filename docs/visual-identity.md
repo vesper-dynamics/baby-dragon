@@ -19,3 +19,20 @@ static vector shapes, and produces assets/suite-marks.svg without fetching
 external images. `./scripts/check` verifies the checked-in atlas. The map
 pins capture the exact sibling revisions, so marks, README links and launch
 assets can be reviewed together.
+
+## Public project pages
+
+Show the software before explaining the implementation. Application READMEs
+lead with the approved application icon, one useful description, honest
+development status, a genuine screenshot and a short way to run it.
+Keep the reusable repository mark available in the README for the family
+atlas. Library READMEs can prioritize reusable APIs and architecture.
+
+Use real running software in isolated, synthetic fixtures for screenshots.
+Do not publish private home paths, documents, media, command histories,
+process inventories, credentials, or the physical host session. State what
+the image demonstrates and whether its example values are synthetic. Use
+the established Vesper appearance and approved art, not fabricated UI or
+unverified production claims. The integration page's [gallery sources](screenshots.md)
+record the exact owning commit and original capture. Refresh gallery copies
+only from deliberately reviewed source screenshots.

@@ -1,18 +1,138 @@
 # Baby Dragon
 
-<img align="right" src="assets/repo-mark.svg" width="96" height="96" alt="Baby Dragon flame repository mark">
+<img align="right" src="assets/repo-mark.svg" width="96" height="96" alt="Baby Dragon flame">
 
-**The native Rust desktop and userland for Vesper Linux, built for people and AI to work on together.**
+**A desktop that gets out of your way.**
 
-Small independent components. Shared visual foundations. Ordinary commands, collaborative editing, search and manual plans work with inference disabled.
+Baby Dragon is the native Rust desktop and application suite for **Vesper Linux**.
+A configurable workspace, familiar tools, and optional AI collaboration, all
+built on the same visual foundations. Your files stay ordinary files; your
+tools work without an account or a model.
 
-[Try the desktop](#desktop-foundations) · [Applications](#find-one-place-to-start) · [Contributor guide](CONTRIBUTING.md) · [Current checkpoint](HANDOFF.md) · [Roadmap](ROADMAP.md)
+[Explore the apps](#applications) · [Try the desktop](#desktop-foundations) · [Contribute](CONTRIBUTING.md) · [Current checkpoint](HANDOFF.md) · [Roadmap](ROADMAP.md)
 
-Vesper Linux is the developing Arch-based distribution; Baby Dragon is its desktop, applications and shared libraries. The component repositories retain their Baby Dragon identities.
+<!-- desktop-hero:start -->
+<a href="https://github.com/vesper-dynamics/bd-desktop"><img src="assets/screenshots/desktop.png" width="960" alt="Actual nested Baby Dragon desktop with Vesper Dusk wallpaper."></a>
 
-This repository is the map. Its parent holds separate Git checkouts. The shell and utilities build without the map. No background service or account is required.
+<sub>Real nested desktop capture · Vesper Dusk · development preview</sub>
+<!-- desktop-hero:end -->
 
-For the latest development build, read the [verification record](HANDOFF.md). To try the shell, start with [Weft](https://github.com/vesper-dynamics/weft#build-and-start).
+**Development preview · Linux · Rust / Wayland / GPUI · [MIT](LICENSE)**
+
+The real nested desktop is runnable today. Native hardware and login remain
+experimental; Vesper Linux is not yet a verified daily-driver distribution.
+You can try the nested shell without replacing your current desktop or
+installing a login session.
+
+## Applications
+
+<!-- application-gallery:start -->
+Real screenshots of the running applications, using disposable example data.
+<table>
+<tr>
+<td width="50%" valign="top">
+<a href="https://github.com/vesper-dynamics/bd-files"><img src="assets/screenshots/bd-files.png" width="420" alt="Baby Dragon Files running with example data"></a><br>
+<strong><a href="https://github.com/vesper-dynamics/bd-files">Baby Dragon Files</a></strong><br>
+Folder-first file management.
+</td>
+<td width="50%" valign="top">
+<a href="https://github.com/vesper-dynamics/bd-edit"><img src="assets/screenshots/bd-edit.png" width="420" alt="Vesper Edit running with example data"></a><br>
+<strong><a href="https://github.com/vesper-dynamics/bd-edit">Vesper Edit</a></strong><br>
+Native text and source editing.
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="https://github.com/vesper-dynamics/bd-player"><img src="assets/screenshots/bd-player.png" width="420" alt="Baby Dragon Player running with example data"></a><br>
+<strong><a href="https://github.com/vesper-dynamics/bd-player">Baby Dragon Player</a></strong><br>
+Your music, folders and queues.
+</td>
+<td width="50%" valign="top">
+<a href="https://github.com/vesper-dynamics/synweft"><img src="assets/screenshots/synweft.png" width="420" alt="Synweft running with example data"></a><br>
+<strong><a href="https://github.com/vesper-dynamics/synweft">Synweft</a></strong><br>
+A native workspace for human–AI collaboration.
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="https://github.com/vesper-dynamics/bd-monitor"><img src="assets/screenshots/bd-monitor.png" width="420" alt="Baby Dragon Monitor running with example data"></a><br>
+<strong><a href="https://github.com/vesper-dynamics/bd-monitor">Baby Dragon Monitor</a></strong><br>
+CPU, memory, GPU and process inspection.
+</td>
+<td width="50%" valign="top">
+<a href="https://github.com/vesper-dynamics/bd-viewer"><img src="assets/screenshots/bd-viewer.png" width="420" alt="Image &amp; PDF Viewer running with example data"></a><br>
+<strong><a href="https://github.com/vesper-dynamics/bd-viewer">Image &amp; PDF Viewer</a></strong><br>
+Browse local images and PDF documents.
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="https://github.com/vesper-dynamics/bd-notes"><img src="assets/screenshots/bd-notes.png" width="420" alt="Baby Dragon Notes running with example data"></a><br>
+<strong><a href="https://github.com/vesper-dynamics/bd-notes">Baby Dragon Notes</a></strong><br>
+Plain Markdown, searchable folders and backlinks.
+</td>
+<td width="50%" valign="top">
+<a href="https://github.com/vesper-dynamics/bd-settings"><img src="assets/screenshots/bd-settings.png" width="420" alt="Control Center running with example data"></a><br>
+<strong><a href="https://github.com/vesper-dynamics/bd-settings">Control Center</a></strong><br>
+Shared appearance and deliberate system controls.
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="https://github.com/vesper-dynamics/bd-mp3diags"><img src="assets/screenshots/bd-mp3diags.png" width="420" alt="MP3 Diags running with example data"></a><br>
+<strong><a href="https://github.com/vesper-dynamics/bd-mp3diags">MP3 Diags</a></strong><br>
+Diagnose MP3 files before explicitly repairing them.
+</td>
+<td width="50%" valign="top">
+<a href="https://github.com/vesper-dynamics/weft"><img src="assets/screenshots/weft.png" width="420" alt="Weft running with example data"></a><br>
+<strong><a href="https://github.com/vesper-dynamics/weft">Weft</a></strong><br>
+A persistent shell with optional collaboration.
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="https://github.com/vesper-dynamics/spool"><img src="assets/screenshots/spool.png" width="420" alt="Spool running with example data"></a><br>
+<strong><a href="https://github.com/vesper-dynamics/spool">Spool</a></strong><br>
+Terminal Git with inline diffs.
+</td>
+<td width="50%" valign="top">
+<a href="https://github.com/vesper-dynamics/bd-fetch"><img src="assets/screenshots/bd-fetch.png" width="420" alt="bd-fetch running with example data"></a><br>
+<strong><a href="https://github.com/vesper-dynamics/bd-fetch">bd-fetch</a></strong><br>
+Fast Linux hardware and system summaries.
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="https://github.com/vesper-dynamics/bd-process"><img src="assets/screenshots/bd-process.png" width="420" alt="bd-process running with example data"></a><br>
+<strong><a href="https://github.com/vesper-dynamics/bd-process">bd-process</a></strong><br>
+Live process inspection and structured output.
+</td>
+<td width="50%" valign="top">
+<a href="https://github.com/vesper-dynamics/bd-showcase"><img src="assets/screenshots/bd-showcase.png" width="420" alt="Showcase running with example data"></a><br>
+<strong><a href="https://github.com/vesper-dynamics/bd-showcase">Showcase</a></strong><br>
+Explore reusable native desktop and terminal controls.
+</td>
+</tr>
+</table>
+
+[Screenshot sources and capture notes](docs/screenshots.md).
+<!-- application-gallery:end -->
+
+## What makes it different?
+
+- **Your desktop, your way.** Floating or grid-tiling workspaces, a visual
+  overview, configurable panel or dock, and portable appearance bundles with
+  shared colors, icons, wallpaper and typography scale.
+- **Useful without AI.** Edit documents, work in a terminal, manage files,
+  browse images, listen to music, and inspect your computer using native
+  applications. Collaboration is an optional capability, not a prerequisite.
+- **Build to change.** Small independent Rust components, stable shared
+  interfaces, transparent review and reproducible checks. Replace a layout
+  policy or add an app without rebuilding the system's design.
+
+Vesper Linux is the developing Arch-based distribution; Baby Dragon is its
+desktop, applications and shared libraries. The component repositories retain
+their own identities. This repository is the integration map, not a monolith.
 
 ## Designed for AI-led development
 
@@ -23,6 +143,29 @@ Each repository gives contributors a narrow starting point in `AGENTS.md`, expli
 ## Desktop foundations
 
 [bd-desktop](https://github.com/vesper-dynamics/bd-desktop) provides the shell and a synthetic attention prototype. [bd-compositor](https://github.com/vesper-dynamics/bd-compositor) supplies both isolated nested Wayland rendering and an experimental opt-in native DRM/KMS/session backend; no native greeter session is installed. Both develop independently.
+
+### First look: nested desktop
+
+On a Linux desktop, use the pinned Rust toolchain (1.100.1), the native
+build dependencies listed by [bd-compositor](https://github.com/vesper-dynamics/bd-compositor)
+and [bd-desktop](https://github.com/vesper-dynamics/bd-desktop) (see the
+[Arch build dependency list](packaging/arch/PKGBUILD.in) for reference), plus Foot and
+`dbus-run-session`. In a new empty workspace directory, clone just the shell and
+its shared libraries:
+
+```sh
+git clone https://github.com/vesper-dynamics/baby-dragon.git
+for repo in bd-theme bd-search bd-ui bd-editor bd-gui bd-collaboration bd-praxis bd-context bd-desktop bd-compositor; do
+    git clone "https://github.com/vesper-dynamics/$repo.git"
+done
+cd baby-dragon
+./scripts/nested-desktop
+```
+
+The launcher builds the two shell components and opens a nested window.
+Close that window to exit. For the complete staged app suite, read
+[Run something](#run-something) and the
+[supervised session guide](scripts/session/README.md).
 
 | Try | Current status |
 | --- | --- |
@@ -122,7 +265,7 @@ Clone the repositories side by side from an empty parent directory.
 (
     set -e
     git clone https://github.com/vesper-dynamics/baby-dragon.git
-    for repo in $(baby-dragon/scripts/guide --projects); do
+    for repo in $(baby-dragon/scripts/guide --projects) bd-player bd-mp3diags; do
         git clone "https://github.com/vesper-dynamics/$repo.git"
     done
 )
@@ -130,7 +273,10 @@ cd baby-dragon
 ./scripts/guide --revisions
 ```
 
-Use the pinned Rust compiler, a Linux linker and the locked Cargo dependencies. With a populated Cargo cache add `CARGO_NET_OFFLINE=true`.
+Use the pinned Rust compiler, a Linux linker and the locked Cargo dependencies.
+For a complete staged desktop, first build the application binaries using
+their README instructions; the [supervised session guide](scripts/session/README.md)
+uses those built siblings and never installs them. With a populated Cargo cache add `CARGO_NET_OFFLINE=true`.
 
 ```sh
 (cd ../bd-monitor && cargo run --locked --)
