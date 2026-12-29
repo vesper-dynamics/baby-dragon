@@ -9,11 +9,48 @@ mkinitcpio-archiso
 syslinux
 archlinux-keyring
 less
-nano
+micro
 btrfs-progs
 e2fsprogs
 dosfstools
-# Native desktop runtime (hardware + virtual graphics)
+# Modern interactive userland (GNU remains under /usr/bin for compatibility)
+uutils-coreutils
+fd
+ripgrep
+fzf
+zoxide
+eza
+bat
+dust
+sd
+jq
+fish
+bash
+zsh
+# Developer-ready, offline toolchains (no first-run installers)
+git
+rust
+rust-src
+rust-analyzer
+gcc
+clang
+llvm
+gdb
+lldb
+make
+cmake
+ninja
+meson
+just
+pkgconf
+python
+python-pip
+python-pytest
+uv
+nodejs
+npm
+bun
+# Native desktop runtime (AMD/Mesa first, Intel and virtual graphics retained)
 mesa
 vulkan-radeon
 vulkan-intel

@@ -7,6 +7,14 @@ disposable, and includes both BIOS and UEFI boot profiles. Secure Boot signing
 is not implemented: use a disposable VM without Secure Boot for the first boot,
 not a change to an existing machine's firmware configuration.
 
+## Modern userland and development tools
+
+The default package profile includes the modern shell tools, Fish/Bash/Zsh,
+uutils alongside GNU compatibility, a micro recovery editor and complete
+Rust, C++, Python and JavaScript toolchains including uv and Bun. See the
+[distribution design](distribution.md) for the compatibility boundaries and
+planned upgrade/recovery model. This profile is not yet boot-tested.
+
 ## Build in an isolated Arch environment
 
 Use a dedicated current Arch x86-64 build VM with the official repositories,

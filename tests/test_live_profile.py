@@ -79,6 +79,19 @@ class LiveProfile(unittest.TestCase):
             selected = {line.strip() for line in (profile / "packages.x86_64").read_text().splitlines()
                         if line.strip() and not line.startswith("#")}
             self.assertTrue(set(CHECKER.EXPECTED) <= selected)
+            self.assertTrue({
+                "base", "uutils-coreutils", "fd", "ripgrep", "fzf", "zoxide",
+                "eza", "bat", "fish", "bash", "zsh", "micro", "git", "rust",
+                "rust-src", "rust-analyzer", "gcc", "clang", "gdb", "lldb",
+                "make", "cmake", "ninja", "meson", "just", "pkgconf",
+                "python", "python-pip", "python-pytest", "uv", "nodejs",
+                "npm", "bun", "amd-ucode", "vulkan-radeon", "xorg-xwayland",
+                "vulkan-intel", "vulkan-virtio",
+            } <= selected)
+            self.assertTrue({"nano", "vi", "vim", "neovim", "emacs", "nvidia"}.isdisjoint(selected))
+            self.assertTrue((root / "etc/skel/.bashrc").is_file())
+            self.assertTrue((root / "etc/skel/.zshrc").is_file())
+            self.assertTrue((root / "etc/skel/.config/fish/config.fish").is_file())
             self.assertTrue({"openssh", "sudo", "cloud-init", "archinstall", "udisks2"}.isdisjoint(selected))
             self.assertIn("root:!", (root / "etc/shadow").read_text())
             self.assertIn("dragon:!", (root / "etc/shadow").read_text())
