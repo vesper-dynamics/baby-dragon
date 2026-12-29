@@ -21,6 +21,7 @@ EXPECTED = {
     "bd-viewer": ("bd-viewer",),
     "bd-settings": ("bd-settings",),
     "bd-notes": ("bd-notes",),
+    "bd-edit": ("bd-edit",),
 }
 DESKTOPS = {
     "bd-desktop": "org.babydragon.launcher.window", "weft": "org.babydragon.weft",
@@ -28,10 +29,11 @@ DESKTOPS = {
     "bd-mp3diags": "org.babydragon.mp3diags",
     "bd-files": "org.babydragon.files", "bd-monitor": "org.babydragon.monitor",
     "bd-viewer": "org.babydragon.viewer", "bd-settings": "org.babydragon.settings",
-    "bd-notes": "org.babydragon.notes",
+    "bd-notes": "org.babydragon.notes", "bd-edit": "org.babydragon.edit",
 }
 RELEASE_APPS = {"bd-player", "bd-mp3diags", "bd-files", "bd-monitor", "bd-fetch"}
-LEGACY_GROUP = set(EXPECTED) - {"bd-viewer", "bd-settings", "bd-notes"}
+PRE_EDIT_GROUP = set(EXPECTED) - {"bd-edit"}
+LEGACY_GROUP = PRE_EDIT_GROUP - {"bd-viewer", "bd-settings", "bd-notes"}
 METADATA = {".PKGINFO", ".BUILDINFO", ".MTREE"}
 
 
@@ -106,6 +108,8 @@ def check(directory, expected=None):
                 raise ValueError(f"Missing Cargo notices: {name}")
         if name == "bd-fetch" and "usr/share/licenses/bd-fetch/LICENSE-fastfetch.txt" not in files:
             raise ValueError("Missing Fastfetch logo attribution")
+        if name == "bd-edit" and "usr/share/applications/babydragon-mimeapps.list" not in files:
+            raise ValueError("Missing Vesper Edit desktop-specific MIME defaults")
         if name in DESKTOPS:
             app = DESKTOPS[name]
             if f"usr/share/applications/{app}.desktop" not in files or not any(

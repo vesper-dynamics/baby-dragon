@@ -10,7 +10,7 @@ HOME = Path(__file__).resolve().parents[1]
 ROOT = HOME.parent
 LIMIT = 4096
 PROJECTS = (
-    "bd-agent", "bd-cli", "bd-context", "bd-editor", "bd-fetch", "bd-files", "bd-monitor", "bd-praxis", "bd-process",
+    "bd-agent", "bd-cli", "bd-context", "bd-edit", "bd-editor", "bd-fetch", "bd-files", "bd-monitor", "bd-praxis", "bd-process",
     "bd-provider", "bd-search", "bd-showcase", "bd-terminal", "bd-theme", "bd-ui", "weft",
     "bd-collaboration", "bd-git", "bd-gui", "synweft", "spool", "bd-desktop", "bd-compositor",
     "bd-viewer", "bd-settings", "bd-notes", "bd-greeter", "bd-lock", "bd-portal", "bd-polkit",

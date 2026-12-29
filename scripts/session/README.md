@@ -49,10 +49,12 @@ Popen handles and Linux pidfds for direct compositor, panel and managed
 application children, waits, and escalates only those remaining children.
 
 Only known native GUI suite apps (Files, Monitor, Viewer, Settings, Notes,
-Player, MP3 Diags and Synweft) have launch shims in the disposable
+Player, MP3 Diags, Edit and Synweft) have launch shims in the disposable
 staged catalog. Ordinary launch icons route through the same explicit
-manager. A one-path request to Files, Viewer or Notes can pass a literal
-absolute path but is never stored. Restore starts the selected app with no
+manager. A one-path request to Files, Viewer or Notes, and up to sixteen literal
+absolute paths for Edit, are permitted but never stored. The staged desktop
+provides Vesper-specific text MIME defaults for Edit without rewriting any
+user association file. Explicit user MIME choices take precedence. Restore starts the selected app with no
 arguments. Terminals, ad-hoc commands, app-created descendants and document
 or window layout restoration remain out of scope. --portal explicitly
 uses the existing private portal shell helper; no host portal registration.

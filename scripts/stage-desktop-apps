@@ -4,6 +4,7 @@ import argparse
 import configparser
 from pathlib import Path
 import shutil
+import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -18,6 +19,7 @@ APPS = {
     "bd-viewer": "org.babydragon.viewer",
     "bd-settings": "org.babydragon.settings",
     "bd-notes": "org.babydragon.notes",
+    "bd-edit": "org.babydragon.edit",
 }
 
 
@@ -52,6 +54,11 @@ def prepare(destination):
         if not icons:
             raise ValueError(f"No desktop icon for {name}")
         assets.extend(icons)
+    if "bd-edit" in APPS:
+        defaults = ROOT / "bd-edit/assets/babydragon-mimeapps.list"
+        if not defaults.is_file() or defaults.is_symlink():
+            raise ValueError("Missing Vesper text association defaults")
+        assets.append((defaults, Path("share/applications/babydragon-mimeapps.list")))
     for repo, command in (("spool", "spool"), ("bd-mp3diags", "bd-mp3diags-cli"), ("bd-fetch", "bdfetch")):
         commands[command] = built(ROOT / repo, command)
     if destination.is_symlink():
@@ -65,6 +72,8 @@ def prepare(destination):
         target = stage / relative
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(source, target)
+    if "bd-edit" in APPS and shutil.which("update-desktop-database"):
+        subprocess.run(["update-desktop-database", str(stage / "share/applications")], check=True)
     print(f"Staged {len(APPS)} launcher entries and {len(commands)} built commands: {stage}")
 
 
@@ -74,7 +83,7 @@ def main():
     args = parser.parse_args()
     try:
         prepare(args.destination)
-    except (OSError, KeyError, IndexError, ValueError, configparser.Error) as error:
+    except (OSError, KeyError, IndexError, ValueError, configparser.Error, subprocess.CalledProcessError) as error:
         print(f"Cannot stage development apps: {error}", file=sys.stderr)
         return 1
     return 0

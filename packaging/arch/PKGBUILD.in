@@ -1,6 +1,6 @@
 # Generated with scripts/package-arch. Build only; makepkg does not install.
 pkgbase=baby-dragon
-pkgname=(baby-dragon-session bd-compositor bd-desktop weft synweft spool bd-player bd-mp3diags bd-files bd-monitor bd-fetch bd-viewer bd-settings bd-notes)
+pkgname=(baby-dragon-session bd-compositor bd-desktop weft synweft spool bd-player bd-mp3diags bd-files bd-monitor bd-fetch bd-viewer bd-settings bd-notes bd-edit)
 pkgver=@VERSION@
 pkgrel=4
 pkgdesc='Baby Dragon native Linux desktop and independent Rust applications'
@@ -17,7 +17,7 @@ sha256sums=('@SHA256@')
 options=('!buildflags' '!lto' '!debug')
 
 # All local sibling dependencies and lockfiles are in the verified archive.
-_build_repos=(bd-compositor bd-desktop weft synweft spool bd-player bd-mp3diags bd-files bd-monitor bd-fetch bd-viewer bd-settings bd-notes)
+_build_repos=(bd-compositor bd-desktop weft synweft spool bd-player bd-mp3diags bd-files bd-monitor bd-fetch bd-viewer bd-settings bd-notes bd-edit)
 _gui_depends=('glibc' 'gcc-libs' 'libxcb' 'libxkbcommon' 'libxkbcommon-x11' 'wayland'
               'fontconfig' 'freetype2' 'vulkan-icd-loader' 'vulkan-driver' 'ttf-font' 'hicolor-icon-theme')
 prepare() {
@@ -58,7 +58,7 @@ check() {
             *) commands+=("$repo");;
         esac
         case "$repo" in
-            bd-desktop|weft|synweft|bd-player|bd-mp3diags|bd-files|bd-monitor|bd-viewer|bd-settings|bd-notes)
+            bd-desktop|weft|synweft|bd-player|bd-mp3diags|bd-files|bd-monitor|bd-viewer|bd-settings|bd-notes|bd-edit)
                 for file in "$srcdir/source/$repo/assets/"*.desktop; do
                     desktop-file-validate "$file"
                 done;;
@@ -197,4 +197,11 @@ package_bd-notes() {
     pkgdesc='Native plain-folder Markdown notebook'
     depends=("${_gui_depends[@]}")
     _stage_app bd-notes org.babydragon.notes bd-notes
+}
+
+package_bd-edit() {
+    pkgdesc='Native Vesper text and source editor'
+    depends=("${_gui_depends[@]}")
+    _stage_app bd-edit org.babydragon.edit bd-edit
+    install -Dm644 "$srcdir/source/bd-edit/assets/babydragon-mimeapps.list" "$pkgdir/usr/share/applications/babydragon-mimeapps.list"
 }

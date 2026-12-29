@@ -37,6 +37,10 @@ testable app before integrating into the desktop.
 - **bd-viewer (initial available):** folder navigation, image/PDF viewing, zoom/pan, EXIF,
   display-only rotation and explicit no-overwrite screenshot capture. Next: reviewed
   disk export, native chooser/input and high-refresh performance.
+- **bd-edit (initial available):** native standalone code and text editor using
+  bd-editor, bd-gui, bd-search and bd-git. Bounded project tree/search, tabs,
+  split panes, explicit atomic save/copy and desktop-specific MIME defaults.
+  Next real physical input, source grammars and explicit LSP integration.
 - **bd-notes (initial available):** ordinary Markdown folders, shared **bd-editor** document storage,
   edit/selection/undo and proposals; the app owns tags, backlinks, fuzzy jump and
   split Markdown preview. No separate editor engine or mandatory database.

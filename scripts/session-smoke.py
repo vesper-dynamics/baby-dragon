@@ -221,6 +221,30 @@ with tempfile.TemporaryDirectory(prefix="bd-session-smoke.") as directory:
             print("PASS optional portal shell hard-crash stops the private session without duplicate service restart",flush=True)
         else:
             print("SKIP optional portal shell crash (private portal dependencies unavailable)",flush=True)
+        if Path("/usr/bin/gio").is_file() and Path("/usr/bin/update-desktop-database").is_file():
+            session=start("mime-editor")
+            address,cookie,comp,status=ready(session)
+            assert status["apps"]==[]
+            assert query(address,cookie,"launch",app="bd-files",args=[])["ok"]
+            until(lambda:windows(session,1))
+            status=query(address,cookie,"status")
+            files_pid=status["app_processes"][0]["pid"]
+            # Read only the synthetic fixture app environment: its actual private
+            # session capability, XDG stage and PATH are the user's launch route.
+            app_env={k.decode():v.decode() for k,v in environment(files_pid).items()}
+            resolved=subprocess.check_output(["gio","mime","text/plain"],env=app_env,text=True)
+            assert "Default application" in resolved and "org.babydragon.edit.desktop" in resolved
+            f=tmp/"home/example.txt";before=f.read_bytes()
+            subprocess.run(["gio","open",str(f)],env=app_env,check=True)
+            status=until(lambda:(r if (r:=query(address,cookie,"status"))["apps"]==["bd-edit","bd-files"] else None))
+            assert until(lambda:windows(session,2))
+            assert f.read_bytes()==before
+            assert query(address,cookie,"logout")["ok"]
+            assert session.wait(timeout=15)==0
+            session=None
+            assert all(not Path(f"/proc/{x['pid']}").exists() for x in status["app_processes"])
+            assert unrelated.poll() is None
+            print("PASS private GIO default text open launched actual managed Vesper Edit, fixture unchanged",flush=True)
     except BaseException:
         for log in logs:
             log.seek(0)

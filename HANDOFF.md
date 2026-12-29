@@ -2,6 +2,38 @@
 
 **Development only.** [revisions.toml](revisions.toml) pins the sibling repositories.
 
+## 2026-12-29 · Vesper Edit
+
+[bd-edit](../bd-edit/README.md) is the standalone native text/source editor,
+separate from the Synweft collaborative workspace. Shared bd-editor sessions
+and bd-gui DocumentField provide native input, undo/history, explicit selection
+and replacement, Code/Vim/Helix bindings, scaled gutter/monospace source and
+theme-role lexical highlighting. Project tree and Quick Open use bd-search;
+explicit bounded project search, literal find/replace, multi-tab and split
+views, dirty guards, exact atomic Save and new-file recovery copy work. The
+Git projection uses bd-git read-only status and current worktree coordinates,
+with disk markers withheld for modified buffers.
+
+Five editor domain tests and strict build/docs/headless checks passed, including
+UTF-8 search, actual synthetic Git status/gutter, stale disk refusal, LF/CRLF,
+no-clobber and recovery copy. Actual private nested editor screenshot inspected
+both split views and readable virtual tree/source highlighting. Shared
+bd-gui checks (including actual modal/gutter geometry at 100% and 150%) and
+private AT-SPI smoke passed; bd-notes and Synweft consumer checks passed.
+
+Vesper-specific desktop MIME defaults for common text/source/config types
+are staged with the entry and icon. Private GIO queries for text/plain and
+text/rust resolve Edit; the actual supervised session opened a synthetic text
+file via GIO into a managed Vesper Edit window alongside Files and reaped the
+owned processes on logout, leaving the file unchanged. No host association
+changes or installations. The development Arch/live package source includes
+Edit, but packages/ISO are not rebuilt or released. User-provided Concept B
+raster artwork is retained, and the matching editor install stage copies it.
+
+Physical native chooser selection, IME/screen-reader interaction, full syntax
+grammar and language-server integration, large-file behavior and native
+application-aware logout remain verification/development work.
+
 ## 2026-12-29 · Vesper Linux and session completeness
 
 The distribution is named **Vesper Linux**; Baby Dragon remains the desktop,

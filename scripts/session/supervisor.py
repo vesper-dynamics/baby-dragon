@@ -17,7 +17,7 @@ from .state import APPS, State
 
 MAX_CHILDREN = 16
 START_TIMEOUT = 14
-PATH_APPS = {"bd-files", "bd-viewer", "bd-notes"}
+PATH_APPS = {"bd-files", "bd-viewer", "bd-notes", "bd-edit"}
 
 
 class Child:
@@ -84,10 +84,14 @@ def socket_owned(path, root):
 
 
 def local_app_args(app, args):
-    if not isinstance(args, list) or len(args) > 1:
-        raise ValueError("only literal single document/folder paths are accepted")
-    if args:
-        arg = args[0]
+    if not isinstance(args, list):
+        raise ValueError("only literal absolute document/folder paths are accepted")
+    if app == "bd-edit" and args[:1] == ["--"]:
+        args = args[1:]
+    limit = 16 if app == "bd-edit" else 1
+    if len(args) > limit:
+        raise ValueError("too many literal launch paths")
+    for arg in args:
         if (app not in PATH_APPS or not isinstance(arg, str) or len(arg.encode()) > 4096
                 or not Path(arg).is_absolute() or any(ord(x) < 32 or ord(x) == 127 for x in arg)):
             raise ValueError("application accepts no such launch arguments")
@@ -154,6 +158,7 @@ class Supervisor:
         env["XDG_CURRENT_DESKTOP"] = "BabyDragon"
         env["XDG_SESSION_DESKTOP"] = "baby-dragon"
         self.app_base = env.copy()
+        self.app_base["XDG_DATA_DIRS"] = str(self.stage / "share") + ":" + env.get("XDG_DATA_DIRS", "/usr/local/share:/usr/share")
         self.shell_base = env.copy()
         self.shell_base["XDG_DATA_HOME"] = str(directory / "catalog")
         self.shell_base["XDG_DATA_DIRS"] = str(self.stage / "share")

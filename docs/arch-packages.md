@@ -48,6 +48,7 @@ does not register a session or install anything on the host. Do not add
 | spool | Terminal Git interface |
 | bd-player | Native music player with MPRIS |
 | bd-mp3diags | GUI and CLI diagnostics and explicit MP3 repairs |
+| bd-edit | Native text and source editor, Vesper-specific MIME defaults |
 | bd-files | Native file manager; optional GIO MIME associations and UDisks2 removable-drive actions |
 | bd-monitor | Native system monitor |
 | bd-fetch | Terminal hardware and system summary (bdfetch) |
@@ -115,7 +116,7 @@ If you have installed all fourteen packages and want to remove them, exit the
 native session before running:
 
 ```sh
-sudo pacman -R baby-dragon-session bd-compositor bd-desktop weft synweft spool bd-player bd-mp3diags bd-files bd-monitor bd-fetch bd-viewer bd-settings bd-notes
+sudo pacman -R baby-dragon-session bd-compositor bd-desktop weft synweft spool bd-player bd-mp3diags bd-files bd-monitor bd-fetch bd-viewer bd-settings bd-notes bd-edit
 ```
 
 Omit any package you did not install or want to keep. This removes only

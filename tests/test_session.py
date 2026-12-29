@@ -64,8 +64,9 @@ class SessionTests(unittest.TestCase):
 
     def test_app_arguments_do_not_allow_commands(self):
         self.assertEqual(local_app_args("bd-files", ["/fixture with spaces"]), ["/fixture with spaces"])
+        self.assertEqual(local_app_args("bd-edit", ["--", "/one.rs", "/second file"]), ["/one.rs", "/second file"])
         for app, args in (("bd-files", ["--anything"]), ("bd-monitor", ["/fixture"]),
-                          ("bd-viewer", ["/fixture", "extra"]), ("bd-notes", ["x"])):
+                          ("bd-viewer", ["/fixture", "extra"]), ("bd-notes", ["x"]), ("bd-edit", ["--", "--help"]), ("bd-edit", ["/x"]*17)):
             with self.assertRaises(ValueError):
                 local_app_args(app, args)
 

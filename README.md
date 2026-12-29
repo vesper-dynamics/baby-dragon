@@ -34,7 +34,7 @@ Each repository gives contributors a narrow starting point in `AGENTS.md`, expli
 | [Day-one desktop plumbing](docs/desktop-plumbing.md) | Protocol scope, private desktop service integration, and security/presentation acceptance gates. |
 | [Vesper Linux live image profile](docs/live-image.md) | Experimental Archiso staging and VM-first boot plan; image build/boot not yet verified. |
 | [Release-ready archives](docs/release-packages.md) | Independent five-app PKGBUILDs, checksummed development tarballs; no automatic release. |
-| [Arch split packages](docs/arch-packages.md) | Build versioned packages for the native desktop and eleven standalone apps from pinned commits; no installation required. |
+| [Arch split packages](docs/arch-packages.md) | Build versioned packages for the native desktop and twelve standalone apps from pinned commits; no installation required. |
 | [Weft](https://github.com/vesper-dynamics/weft) · [Synweft](https://github.com/vesper-dynamics/synweft) | Standalone shell and collaborative editor. |
 | [Baby Dragon Player](https://github.com/vesper-dynamics/bd-player) · [MP3 Diags](https://github.com/vesper-dynamics/bd-mp3diags) | Standalone native music tools, with MPRIS in the player. |
 
@@ -85,6 +85,7 @@ For a change spanning applications, read one workflow. [Shell submission](topics
 | [bd-git](https://github.com/vesper-dynamics/bd-git) | Inspect an explicit Git worktree through gix. | [src/lib.rs](https://github.com/vesper-dynamics/bd-git/blob/main/src/lib.rs) |
 | [bd-gui](https://github.com/vesper-dynamics/bd-gui) | Share GPUI window defaults, controls and semantic colors. | [src/lib.rs](https://github.com/vesper-dynamics/bd-gui/blob/main/src/lib.rs) |
 | [bd-search](https://github.com/vesper-dynamics/bd-search) | Rank borrowed text with bounded queries and stable results. | [src/query.rs](https://github.com/vesper-dynamics/bd-search/blob/main/src/query.rs) |
+| [bd-edit](https://github.com/vesper-dynamics/bd-edit) | Standalone native editor with shared documents, project navigation, search, tabs, splits and deliberate saves. | [src/view/mod.rs](https://github.com/vesper-dynamics/bd-edit/blob/main/src/view/mod.rs) |
 | [bd-editor](https://github.com/vesper-dynamics/bd-editor) | Edit replicated commands and shared documents with human and assistant contributions. | [src/buffer/proposal.rs](https://github.com/vesper-dynamics/bd-editor/blob/main/src/buffer/proposal.rs) |
 | [bd-praxis](https://github.com/vesper-dynamics/bd-praxis) | Track revisions, attempts and evidence for a goal. | [src/verification.rs](https://github.com/vesper-dynamics/bd-praxis/blob/main/src/verification.rs) |
 | [bd-context](https://github.com/vesper-dynamics/bd-context) | Select evidence and assemble requests within explicit budgets. | [src/context/chat.rs](https://github.com/vesper-dynamics/bd-context/blob/main/src/context/chat.rs) |
