@@ -17,7 +17,7 @@ from .state import APPS, State
 
 MAX_CHILDREN = 16
 START_TIMEOUT = 14
-PATH_APPS = {"bd-files", "bd-viewer", "bd-notes", "bd-edit", "bd-video"}
+PATH_APPS = {"bd-files", "bd-viewer", "bd-notes", "bd-edit", "bd-video", "bd-convert"}
 
 
 class Child:
@@ -88,7 +88,7 @@ def local_app_args(app, args):
         raise ValueError("only literal absolute document/folder paths are accepted")
     if app == "bd-edit" and args[:1] == ["--"]:
         args = args[1:]
-    limit = 16 if app == "bd-edit" else 1
+    limit = 16 if app in {"bd-edit", "bd-convert"} else 1
     if len(args) > limit:
         raise ValueError("too many literal launch paths")
     for arg in args:

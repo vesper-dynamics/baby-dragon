@@ -2,6 +2,22 @@
 
 **Development only.** [revisions.toml](revisions.toml) pins the sibling repositories.
 
+## 2026-12-29 · Native audio converter
+
+[Baby Dragon Convert](https://github.com/vesper-dynamics/bd-convert) provides
+explicit local batch FLAC-to-MP3 conversion with LAME V0 as the default,
+reviewed destinations, standard ID3 tags, embedded cover preservation,
+sequential progress/cancellation, and CLI preview-by-default. Synthetic
+native headless conversion verified actual MP3 codec, sample rate, duration,
+six metadata tags and byte-identical embedded artwork. Real isolated
+Wayland pointer clicks reviewed and converted four silent FLACs, with all
+original SHA-256 hashes unchanged. Late output collision, stale input and
+cancel refusal verified. The native suite now stages 13 launcher entries
+and 16 built commands; the gallery includes the actual converter window.
+Arch package/live profile source expanded, but no host installation, image
+build, release, or personal media conversion. The Video pin includes its
+independently published Concept B icon update.
+
 ## 2026-12-29 · Movie player gallery
 
 The Video gallery card now uses an explicit user-selected movie still from

@@ -14,6 +14,7 @@ APPS = {
     "synweft": "org.babydragon.synweft",
     "bd-player": "org.babydragon.player",
     "bd-video": "org.babydragon.video",
+    "bd-convert": "org.babydragon.convert",
     "bd-mp3diags": "org.babydragon.mp3diags",
     "bd-files": "org.babydragon.files",
     "bd-monitor": "org.babydragon.monitor",

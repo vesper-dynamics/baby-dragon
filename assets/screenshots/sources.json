@@ -4,7 +4,7 @@
     {
       "repo": "bd-desktop",
       "source": "assets/screenshots/desktop.png",
-      "commit": "d99b041c450def0dc07911691d10931c5f8d1292",
+      "commit": "1d8e8900cb01cb33d5e73ff384c4581609775177",
       "title": "Vesper Linux desktop",
       "caption": "Actual nested Baby Dragon desktop with Vesper Dusk wallpaper.",
       "output": "desktop.png",
@@ -58,9 +58,23 @@
       ]
     },
     {
+      "repo": "bd-convert",
+      "source": "assets/screenshots/main.png",
+      "commit": "410378e3f5b82cc4d44e990dafb9d7058103e404",
+      "title": "Baby Dragon Convert",
+      "caption": "Convert albums to LAME MP3 V0 with tags and artwork.",
+      "output": "bd-convert.png",
+      "source_sha256": "4015f002d26cd22f4065d18e1a81382079982c4d091d286bd0727f8c5250bbdd",
+      "gallery_sha256": "e3029e5f698b11a9404cb3a8edb73c87e2a41a53ab790fab8da8766cfaee2431",
+      "dimensions": [
+        720,
+        450
+      ]
+    },
+    {
       "repo": "bd-video",
       "source": "assets/screenshots/main.png",
-      "commit": "9d9a31d359bb24b7d19505862d1081a8ce80fd14",
+      "commit": "840fa9ada99cd96b39793a7b52dd4efddd927972",
       "title": "Baby Dragon Video",
       "caption": "Watch local movies, with subtitles and playback controls. Screenshot: Good Will Hunting (1997).",
       "output": "bd-video.png",

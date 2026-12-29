@@ -25,6 +25,7 @@ APPS = (
     ("bd-files", "Baby Dragon Files", "Folder-first file management."),
     ("bd-edit", "Vesper Edit", "Native text and source editing."),
     ("bd-player", "Baby Dragon Player", "Your music, folders and queues."),
+    ("bd-convert", "Baby Dragon Convert", "Convert albums to LAME MP3 V0 with tags and artwork."),
     ("bd-video", "Baby Dragon Video", "Watch local movies, with subtitles and playback controls. Screenshot: Good Will Hunting (1997)."),
     ("synweft", "Synweft", "A native workspace for human–AI collaboration."),
     ("bd-monitor", "Baby Dragon Monitor", "CPU, memory, GPU and process inspection."),
