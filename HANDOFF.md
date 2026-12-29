@@ -2,6 +2,24 @@
 
 **Development only.** [revisions.toml](revisions.toml) pins the sibling repositories.
 
+## 2026-12-29 · Everyday application presentation
+
+Edit and Files established the shared compact-header convention. The
+remaining native apps now give the content priority: Activity, Notes,
+Viewer, Player, Video, Convert, MP3 Diags, Monitor, Settings and Synweft
+use calmer shared controls, unified headers where practical, and contextual
+actions. Keep media transport, category navigation, selected-file reviews,
+confirmation gates and meaningful statuses visible when they are needed.
+Installer, Greeter and Polkit remain explicitly labeled development
+fixtures with their existing virtual/mock safety boundaries intact.
+Real isolated graphical captures replace the previous gallery images;
+Video now uses the synthetic Vesper Dusk clip. Application check suites
+and private native visual checks passed, including media/conversion,
+Activity pause and reviewed clear, Settings taskbar Save/reanchor, and
+the fourteen staged launchers with actual Files minimize/restore/close.
+Not a physical hardware, production authentication or install test.
+No host settings or personal media/documents changed.
+
 ## 2026-12-29 · Native audio converter
 
 [Baby Dragon Convert](https://github.com/vesper-dynamics/bd-convert) provides

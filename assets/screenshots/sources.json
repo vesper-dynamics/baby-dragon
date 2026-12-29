@@ -4,7 +4,7 @@
     {
       "repo": "bd-desktop",
       "source": "assets/screenshots/desktop.png",
-      "commit": "ccba424e5c3cb9a50cdd7efe07a38e173e3ba9c0",
+      "commit": "2f0226e1ea2a175212b54b86e60cb2ca0b733f22",
       "title": "Vesper Linux desktop",
       "caption": "Actual nested Baby Dragon desktop with Vesper Dusk wallpaper.",
       "output": "desktop.png",
@@ -46,26 +46,26 @@
     {
       "repo": "bd-player",
       "source": "assets/screenshots/main.png",
-      "commit": "4d1f6e4067e90ae4807e94af60d0beec29a3c69d",
+      "commit": "ba349b23e658f54a788a1fbda1958d5a6ab72c9c",
       "title": "Baby Dragon Player",
       "caption": "Your music, folders and queues.",
       "output": "bd-player.png",
-      "source_sha256": "8015c5ccc9f1f4dd0f67b19b878f32c83775a4478893e13a94abc712f01c1713",
-      "gallery_sha256": "4f5975aa814782179a60a97b9e578c3c55b660daa9b003c55524a34379039f89",
+      "source_sha256": "484adebf6fae21fd23b0be94a3cb619f2bab63db9deaf564544e15b8af15bf92",
+      "gallery_sha256": "cc8756967523b5240612d421bffe6361293e0030f9f4fbfa0ac36f45cbdc18bb",
       "dimensions": [
         720,
-        441
+        450
       ]
     },
     {
       "repo": "bd-convert",
       "source": "assets/screenshots/main.png",
-      "commit": "966bf109a4a85b8bdf46f698ab17860d5979999c",
+      "commit": "9323163380f1daf5c99f108a215b6b4567d17248",
       "title": "Baby Dragon Convert",
       "caption": "Convert albums to LAME MP3 V0 with tags and artwork.",
       "output": "bd-convert.png",
-      "source_sha256": "4015f002d26cd22f4065d18e1a81382079982c4d091d286bd0727f8c5250bbdd",
-      "gallery_sha256": "e3029e5f698b11a9404cb3a8edb73c87e2a41a53ab790fab8da8766cfaee2431",
+      "source_sha256": "463b15abb4b28366dfdf1f4844c713e239204a0b9dc070103882a84a3302cb80",
+      "gallery_sha256": "6756e107a452d41b0c277f18d25b9a69f4eae650b879df0da7390c221a1ffebb",
       "dimensions": [
         720,
         450
@@ -74,12 +74,12 @@
     {
       "repo": "bd-video",
       "source": "assets/screenshots/main.png",
-      "commit": "840fa9ada99cd96b39793a7b52dd4efddd927972",
+      "commit": "f612b4885f79125da9d35206f3bc97ddf692d45b",
       "title": "Baby Dragon Video",
-      "caption": "Watch local movies, with subtitles and playback controls. Screenshot: Good Will Hunting (1997).",
+      "caption": "Watch local movies, with subtitles and playback controls.",
       "output": "bd-video.png",
-      "source_sha256": "81133994d0a040db1185759936802f813ab637a6c285042ea60dcf95ac2c8618",
-      "gallery_sha256": "376c421c0286e69f2c8100454a91d6861f2f4aa1ea5699cbfabac47c5d49f062",
+      "source_sha256": "227cbbb995d818e74d6e13cbfcc76fb507f06ca2cb4ac99c84111d8acaf5193e",
+      "gallery_sha256": "f354f97bd0bf1919902d9e20e9715d01097c0b43e67d1bdfced328bc5c5ffc1c",
       "dimensions": [
         720,
         450
@@ -88,26 +88,26 @@
     {
       "repo": "synweft",
       "source": "assets/screenshots/main.png",
-      "commit": "068d34ce44c5cd9a11b1e9f753bf5a1fb08f33b6",
+      "commit": "fafcc85841d755e5b887c1e9545a8d5fe722588e",
       "title": "Synweft",
       "caption": "A native workspace for human\u2013AI collaboration.",
       "output": "synweft.png",
-      "source_sha256": "84f75c25e5899e50b06f839aab5b682ed06f457a1035deb5e79bee94022a4715",
-      "gallery_sha256": "154196f6a3311105e9484f6f7eeafc26d9a2c3a0747352d59d39bad67b1322f4",
+      "source_sha256": "556e3df0237fcc72846d0eedf39629a2a27e1661aa0e3d40ab8a2e24a7e77064",
+      "gallery_sha256": "cbae11cfaa7f17bc661e84be160549d869cc4f192b90f73e07213ad0206b5330",
       "dimensions": [
         720,
-        450
+        441
       ]
     },
     {
       "repo": "bd-monitor",
       "source": "assets/screenshots/main.png",
-      "commit": "d4ea16469095e7e74bb4117bcd3ed7da13b1f21f",
+      "commit": "309f1cae95204a31c23c2a2b2161332f4bffc538",
       "title": "Baby Dragon Monitor",
       "caption": "CPU, memory, GPU and process inspection.",
       "output": "bd-monitor.png",
-      "source_sha256": "b4c89b92694ce33c799f741c539bf5fd41608a4eff7a93d938753d3494ee6d8d",
-      "gallery_sha256": "d5747892befd9174f62a7a116b44b17b666dcf3b4163d439fb016432b247fb8b",
+      "source_sha256": "075bc860dece799002d1f3fba239c0e1801ab264d47efdf048bcdc233baba512",
+      "gallery_sha256": "15fbc68d18dd9fb7c7408156d5ad51647a53295c3f1bb8a4120236ccfa2fd08e",
       "dimensions": [
         720,
         450
@@ -116,12 +116,12 @@
     {
       "repo": "bd-viewer",
       "source": "assets/screenshots/main.png",
-      "commit": "b219dd7ab8cbbc6a22e0b2aee39fc0097ce9b5b8",
+      "commit": "09eac172bd0ab149565b359ec9b35447562eea9c",
       "title": "Image & PDF Viewer",
       "caption": "Browse local images and PDF documents.",
       "output": "bd-viewer.png",
-      "source_sha256": "4138c3ec4fe0840c21267262b2e61dfbf73f64b205f3f021e0e1df8608769718",
-      "gallery_sha256": "7a965d632b2255f07fca228cec4794bf2fb00a2076eff106153f34dc8b16130e",
+      "source_sha256": "2f8729487d9cfd26400f7c40e4bd422768c90621a4a2ce6e6a37bc83edf8fc6a",
+      "gallery_sha256": "0fce3c319843a3cca23a8a20380ab97f39119f4e6085a128d93dd30089abc585",
       "dimensions": [
         720,
         450
@@ -130,12 +130,12 @@
     {
       "repo": "bd-notes",
       "source": "assets/screenshots/main.png",
-      "commit": "b2af5ada009df6d9574d612f873a1ff9fff34bac",
+      "commit": "4508e726a328af312f56230003a7e7bddf9a854d",
       "title": "Baby Dragon Notes",
       "caption": "Plain Markdown, searchable folders and backlinks.",
       "output": "bd-notes.png",
-      "source_sha256": "f07b28e0bca021fe1be239f99c870e18e7390975ce4a711f9e3b921d7505f2e7",
-      "gallery_sha256": "d7a1646b0eeb93a4d08b239e4df1276a1e9b317c0c257853c62b2e54055ca988",
+      "source_sha256": "770badcac8469585c9923e6e1d6388a38483f601f29474142294cdd787b5f856",
+      "gallery_sha256": "c04c0053cad6a8ec8905a63e1d79356d8f79ec92502ea4624d437303662c1ce7",
       "dimensions": [
         720,
         450
@@ -144,12 +144,12 @@
     {
       "repo": "bd-settings",
       "source": "assets/screenshots/main.png",
-      "commit": "85073a1b090872d82221ae05668d4f2a2b35e302",
+      "commit": "c8940ea4cf7316ff7f3e9c8cadb2731d7f5c5dd9",
       "title": "Control Center",
       "caption": "Shared appearance and deliberate system controls.",
       "output": "bd-settings.png",
-      "source_sha256": "cf6b971f52b4e357b21c72d4e8c7b86daa4bf5a4c76cbd277a127daa15ab8bec",
-      "gallery_sha256": "ab31cb0b7367c4c34d5569dace3a4fe043b656ecfc4db00d4f8e2bc288afe588",
+      "source_sha256": "3183f15c5e3fdc36b20c03c5fd7304afbd17c009feb181182e16fda5aac9f29d",
+      "gallery_sha256": "99ae22b3e652784a326929e714f8674670bbbcd45f5965202903b4c90fc9534b",
       "dimensions": [
         720,
         450
@@ -158,15 +158,15 @@
     {
       "repo": "bd-mp3diags",
       "source": "assets/screenshots/main.png",
-      "commit": "8f7855d0bd2b6d3ddd6f83200816203f1a2c2c61",
+      "commit": "3b5f75ee78f1cb67b74e6c3bcb7f562ebe595b43",
       "title": "MP3 Diags",
       "caption": "Diagnose MP3 files before explicitly repairing them.",
       "output": "bd-mp3diags.png",
-      "source_sha256": "648bec0b3158dd6d08ab3808e42e536dfaf4b3b44ff7b23c64a30a399c7ee891",
-      "gallery_sha256": "a92f243dabf8676d211b5e43946345ac2d102e5aea632f36c2771eb6d9e69d93",
+      "source_sha256": "00e77faa7dcaaf608189ca14154574c4f4607d9440f1bcf7a0ba4b69b9c5fc54",
+      "gallery_sha256": "e8303059f763c3be2a42cb77ce03b9b88795eab961c83685ab1d6491fa61b659",
       "dimensions": [
         720,
-        441
+        450
       ]
     },
     {
