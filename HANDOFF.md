@@ -2,6 +2,51 @@
 
 **Development only.** [revisions.toml](revisions.toml) pins the sibling repositories.
 
+## 2026-12-29 · Changeable workspace layout and overview
+
+Optional per-workspace automatic grid tiling, floating by default. The pure
+named layout policy is separated from client lifecycle, scene, input and
+control mechanics; it uses the logical work area, bounded eligible windows
+and client size constraints. If no matching cell fits, the overflow remains
+explicitly floating/manual; no silent minimize. Manual floating geometry is
+retained. Tiled content is clipped to the assigned slot during late or
+nonconforming resizes; popups remain outside as needed. Snapshot separates
+assigned and committed geometry, workspace membership, placement and tiling.
+The authenticated control can deliberately set workspace tiling, move the
+exact stable window ID, activate, or switch. New fixed chords are
+Super+Shift+W (overview, cooperating shell) and Super+Shift+T (toggle active
+workspace); existing configurable Super+W/T are not reserved retroactively.
+The Control Center schema/fixture and real validator agree.
+
+The pure shell projection joins live titles by identifier and displays four
+workspace cards with normalized window geometry (not screenshots), tiling
+state and explicit focus/switch/move/toggle actions. Overview is a private
+cooperating overlay, dismissible by Escape, keyboard navigation and panel
+control. Focus restoration observes actual mapped available windows and does
+not acquire keyboard during lock/active grabs. This is not a production lock
+or a new privileged protocol. See [workspace architecture decision](docs/decisions/0004-workspace-policy.md).
+
+Real private nested supervised Files and Vesper Edit integration verified two
+committed client geometries do not overlap; floating default, exact
+authorization refusal and stale ID rejection, reflow after moving to a
+separate workspace, independent toggles, minimize/restore and return to
+floating all passed. Independent compositor SHM clients tested exact
+committed tiles and original floating geometry restoration including rapid
+toggles. Independent real XWayland client matched tile configure sizes and
+restored floating placement, kept occupied X sockets intact, and verified X
+focus, minimize and foreign-handle closure. Compositor final default 53 and
+DRM 58 tests passed; existing real 1.25× scale/crop and panel/fullscreen layer
+regression passed. Actual virtual
+input overview/tiling, Escape and Tab/Enter dismissal, UI-driven tiling,
+select/move across cards, focus hidden-workspace window and switch/close
+were exercised in fresh private namespaces. Desktop final 37 tests and the
+visual schematic were verified; final joined supervisor, 11-entry actual
+launcher/task lifecycle, and real 1.25× portal Settings/FileChooser regression
+passed. No host screen content or pixels captured
+by overview. The shell owns no independent layout logic. No host Plasma changes. Workspace choices remain session-local;
+dynamic workspaces, stacked/tabbed windows, more layout policies and native
+multi-output rendering are separate followups.
+
 ## 2026-12-29 · Vesper Edit
 
 [bd-edit](../bd-edit/README.md) is the standalone native text/source editor,

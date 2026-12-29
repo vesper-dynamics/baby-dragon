@@ -11,6 +11,7 @@ import time
 import sys
 
 from session.protocol import send, read_message
+from session.workspace_smoke import control_credentials, exercise_workspaces
 
 ROOT = Path(__file__).resolve().parents[1]
 assert os.getuid() == 0
@@ -245,6 +246,20 @@ with tempfile.TemporaryDirectory(prefix="bd-session-smoke.") as directory:
             assert all(not Path(f"/proc/{x['pid']}").exists() for x in status["app_processes"])
             assert unrelated.poll() is None
             print("PASS private GIO default text open launched actual managed Vesper Edit, fixture unchanged",flush=True)
+        session=start("workspace-layout")
+        address,cookie,comp,status=ready(session)
+        assert status["apps"]==[]
+        assert query(address,cookie,"launch",app="bd-files",args=[] )["ok"]
+        assert query(address,cookie,"launch",app="bd-edit",args=[str(tmp/"home/example.txt")])["ok"]
+        until(lambda:windows(session,2))
+        joined=until(lambda:control_credentials(session,descendants,environment))
+        exercise_workspaces(joined,until)
+        status=query(address,cookie,"status")
+        assert query(address,cookie,"logout")["ok"]
+        assert session.wait(timeout=15)==0
+        session=None
+        assert all(not Path(f"/proc/{x['pid']}").exists() for x in status["app_processes"])
+        assert unrelated.poll() is None
     except BaseException:
         for log in logs:
             log.seek(0)

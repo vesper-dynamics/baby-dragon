@@ -16,7 +16,8 @@ preview accepts a reviewed local PNG/JPEG/WebP with exact identity; Apply or
 Default explicitly updates the shared preference. Shortcut edits
 query the owning compositor schema, validate a complete reviewed draft, reject
 stale writes, and take effect at next Baby Dragon session start. Workspace,
-media and recovery bindings are fixed. Input exports an explicitly reviewed
+media and recovery bindings are fixed. Super+Shift+W (overview) and
+Super+Shift+T (tiling) preserve the existing editable shortcut namespace. Input exports an explicitly reviewed
 new JSON profile for XKB layouts, variants, repeat and optional native-only
 mouse acceleration. Use `--input-profile /absolute/file.json` at deliberate
 session startup; no current seat change or overwrite.

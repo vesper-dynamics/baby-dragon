@@ -118,3 +118,12 @@ untested capabilities or enable anything on the host Plasma session.
 - Shared keyboard focus, native composition, accessible text/caret and action
   semantics pass actual private AT-SPI client tests. Exercise physical
   multilingual input, Orca speech and complete app-specific accessibility.
+
+## Changeable workspace policies
+
+See [workspace policy architecture](docs/decisions/0004-workspace-policy.md):
+keep geometry policy independently testable, per-workspace layout choice separate
+from window lifetime/floating state, and authoritative snapshots separate from
+shell presentation. Extend with additional strategies only against a tested
+contract and real consumer. Tabbed stacks, dynamic workspaces, native
+multi-monitor and animated workspace previews remain separate followups.

@@ -1,10 +1,10 @@
 # Baby Dragon compositor
 
-Start at [bd-compositor](../../bd-compositor/README.md). Run cargo run --locked -- --nested to request a separate Wayland display in an ordinary host window. It does not replace the host compositor or start clients. The private protocol test verifies toplevel and panel negotiation. Native single-output support is implemented behind the drm feature; physical rendering, input and VT recovery need testing.
+Start at [bd-compositor](../../bd-compositor/README.md). Run cargo run --locked -- --nested to request a separate Wayland display in an ordinary host window. It does not replace the host compositor or start clients. Native single-output support is implemented behind the drm feature; physical rendering, input and VT recovery need testing.
 
-Nested implementation now includes placement/restore, four workspaces, validated XDG popup grabs, foreign-toplevel list, optional launcher/terminal shortcuts and cursor rendering. Private protocol tests cover actual buffer lifecycle and window state; nested input and hardware session verification remain outstanding.
+Nested implementation now includes placement/restore, four workspaces, validated XDG popup grabs, foreign-toplevel list, optional launcher/terminal shortcuts and cursor rendering. Private tests cover actual buffer and window lifecycle; physical input and VT recovery remain unverified.
 
-Optional cooperating shell control is separate from the normal Wayland socket. Isolated virtual KWin rendering and private window/workspace controls passed via scripts/nested-smoke in the map.
+Private shell control is separate from Wayland. Run the map's `./scripts/nested-smoke` for virtual KWin rendering and window controls.
 
 Use `./scripts/native-desktop --build` to compile and preserve a native-feature binary without activating hardware. From a separately logged-in spare text VT, `./scripts/native-desktop --run` starts the experimental DRM/KMS desktop and private session bus. Optional `--device /dev/dri/cardN --connector DP-3` selectors. Do not run on the active Plasma VT; no greeter entry or system installation.
 
@@ -41,3 +41,8 @@ placement, mixed-scale rotation, pixel transforms and hotplug reconciliation.
 Native `--output-id ID` selects a single connector instead of card/connector
 selectors; there is no multi-monitor scanout, dynamic modeset, controller
 routing or per-output native scaling yet.
+
+Workspace-local Grid tiling defaults off; overflow
+stays floating. Super+Shift+T toggles tiling, Super+Shift+W requests overview.
+See [workspace policy](../docs/decisions/0004-workspace-policy.md) for
+placement, state and authenticated control boundaries.

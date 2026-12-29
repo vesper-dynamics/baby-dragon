@@ -22,3 +22,13 @@ session audio-controls permit deliberate routed hardware key effects;
 otherwise OSD is read-only. Use the private appearance smoke for real
 bottom-center geometry and image replacement/revocation. Keyring/login
 integration remains the development security contract, not host PAM changes.
+
+
+The workspace overview uses the compositor's bounded authenticated snapshot
+and joins display titles by stable foreign-toplevel identifiers. Four
+workspace cards show logical geometry, current window states and optional
+per-workspace tiling from the compositor. No window screenshot or host
+capture; selecting a card/window or a move destination is a deliberate
+action validated against the current projection. Open the overview from the
+panel or Super+Shift+W; Escape closes it. Super+Shift+T toggles the current
+workspace's layout. Floating remains the default.

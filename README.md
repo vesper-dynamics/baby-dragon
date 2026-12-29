@@ -31,6 +31,7 @@ Each repository gives contributors a narrow starting point in `AGENTS.md`, expli
 | `./scripts/nested-suite shared bottom` | Make all previously built sibling apps available to the nested launcher without installing them. Optional `--portal` starts a private portal frontend/backend (Settings and FileChooser only); `--scale 1.25` requests single-output fractional scale in nested mode; `--input-profile /absolute/file.json` selects a reviewed XKB profile. |
 | `./scripts/nested-suite-smoke` | Private graphical suite integration fixture (requires built apps and virtual KWin). |
 | `./scripts/native-desktop --build` then `--run` from a spare text VT | Direct hardware backend compiled; real rendering, input and VT recovery still need physical verification. |
+| [Workspace policy architecture](docs/decisions/0004-workspace-policy.md) | Replaceable layout policy, authoritative compositor state and explicit shell actions. |
 | [Day-one desktop plumbing](docs/desktop-plumbing.md) | Protocol scope, private desktop service integration, and security/presentation acceptance gates. |
 | [Vesper Linux live image profile](docs/live-image.md) | Experimental Archiso staging and VM-first boot plan; image build/boot not yet verified. |
 | [Release-ready archives](docs/release-packages.md) | Independent five-app PKGBUILDs, checksummed development tarballs; no automatic release. |
