@@ -15,8 +15,11 @@ class PlumbingEntrypoints(unittest.TestCase):
         help_result = subprocess.run([script, "--help"], capture_output=True, check=True)
         self.assertIn(b"--portal", help_result.stdout)
         self.assertIn(b"--scale FACTOR", help_result.stdout)
+        self.assertIn(b"--input-profile", help_result.stdout)
         for options in (["--scale"], ["--scale", "1.25", "--scale", "2"],
-                        ["--portal", "--portal"]):
+                        ["--portal", "--portal"], ["--input-profile"],
+                        ["--input-profile", "relative.json"],
+                        ["--input-profile", "/one.json", "--input-profile", "/two.json"]):
             result = subprocess.run([script, "shared", "bottom", *options], capture_output=True)
             self.assertEqual(result.returncode, 2)
 

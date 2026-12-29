@@ -14,7 +14,10 @@ Shared action registry, virtual list, modal scope, local drag intents and
 scrollbar live in bd-gui. The optional document feature wraps bd-editor's
 bounded native session. Run the private gallery via
 `cargo run --locked --features document --example gallery -- --headless`.
-Real screen reader, pointer and IME behavior are not yet certified.
+Real private AT-SPI Unicode/multiline text, caret moves, disabled semantics
+and action activation now pass. Shared keyboard focus and native preedit
+semantics tested; physical IME, Orca speech, pointer and application-specific
+accessibility remain to verify. Run `./scripts/accessibility-smoke` in bd-gui.
 
 Shared palette and font-scale sync watches the settings file off the render thread and requests
 native repaint for every open window. The two-process private Wayland smoke

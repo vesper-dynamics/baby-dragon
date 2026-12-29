@@ -8,14 +8,17 @@ checked startup choices, never changes to the current Plasma or KMS session.
 
 Start in `bd-settings/src/lib.rs`, `bd-settings/src/model.rs`,
 `bd-settings/src/backend.rs` and `bd-settings/src/display.rs`. Run
-`(cd bd-settings && ./scripts/check)`. Five real GPUI fixture pages have
-mapped in private Wayland, with synthetic adapter mutations only.
+`(cd bd-settings && ./scripts/check)`. All seven headless fixture pages pass. Private Wayland Input page mapped,
+with actual headless compositor validation and new-file-only export.
 
 Appearance applies the bounded shared font scale and palettes. Wallpaper
 preview accepts a reviewed local PNG/JPEG/WebP with exact identity; Apply or
 Default explicitly updates the shared preference. Shortcut edits
 query the owning compositor schema, validate a complete reviewed draft, reject
 stale writes, and take effect at next Baby Dragon session start. Workspace,
-media and recovery bindings are fixed.
+media and recovery bindings are fixed. Input exports an explicitly reviewed
+new JSON profile for XKB layouts, variants, repeat and optional native-only
+mouse acceleration. Use `--input-profile /absolute/file.json` at deliberate
+session startup; no current seat change or overwrite.
 
 **Open work.** Real supported display apply, multi-output and physical input testing.

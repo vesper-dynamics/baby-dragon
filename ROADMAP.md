@@ -93,3 +93,24 @@ with real trusted authentication/keyring, secure automatic lock/DPMS and
 suspend, actual PipeWire ScreenCast consent/stream lifecycle, multi-output
 fractional scaling and verified asynchronous presentation. Do not advertise
 untested capabilities or enable anything on the host Plasma session.
+
+
+## Session completeness and native test gates
+
+- Supervised nested lifecycle now exercises startup, one panel recovery,
+  clean logout and compositor-crash recovery. Only explicitly selected recorded
+  suite app IDs restore; no unreviewed relaunch or personal document tracking.
+  Native login-session integration and application-aware save/restore remain.
+- XKB layout/variant/options and repeat profiles and native libinput acceleration
+  are deliberate startup choices. Multi-output topology planning, safe connector
+  identity and device discovery precede integrated multi-output scanout, hotplug,
+  per-output scaling and game controller routing.
+- Files now has reviewed home Trash restore, Open With/default-app selection,
+  and UDisks2 removable-media operations. Physical mount/authorization and
+  cross-volume Trash are still to verify.
+- Actual isolated PAM/Polkit helper and PipeWire transport fixtures advance the
+  secure path; production login, lock, authorization, keyring, restricted
+  per-app streams and real consent are still gating. Do not enable host services.
+- Shared keyboard focus, native composition, accessible text/caret and action
+  semantics pass actual private AT-SPI client tests. Exercise physical
+  multilingual input, Orca speech and complete app-specific accessibility.

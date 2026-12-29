@@ -2,6 +2,81 @@
 
 **Development only.** [revisions.toml](revisions.toml) pins the sibling repositories.
 
+## 2026-12-29 · Vesper Linux and session completeness
+
+The distribution is named **Vesper Linux**; Baby Dragon remains the desktop,
+applications and shared libraries. The development live profile has its own
+`os-release`, boot menu labels and image name; bd-fetch recognizes `ID=vesper`
+with a matching variation of the Baby Dragon text mark. This changes source
+and synthetic staged profile only, not the host identity, an ISO or release.
+
+Run `./scripts/session-desktop` with built sibling binaries for the supervised
+nested desktop. The real isolated virtual smoke verified an actual Files
+window stays open at the same PID through one panel crash recovery, clean
+logout and exact owned-child reap, no implicit restore on the next start,
+explicit in-session and startup restoration, compositor crash checkpoint,
+1.25× scale and XKB profile on startup, and unrelated synthetic process
+survival. A separate optional portal wrapper crash now stops the private
+session without duplicate D-Bus service restart; exact helper pidfds confirm
+termination after its bus closes. The restricted launcher catalog required
+the system portal helpers to see installed GSettings schemas separately;
+they use an in-memory GSettings backend and private portal config. See
+[supervised session guide](scripts/session/README.md). Only explicitly chosen
+checkpoint files contain bounded app IDs, not documents, paths or argv.
+Save drafts before confirmed logout; production native login and app-specific
+session-save protocol remain pending.
+
+The compositor's new input profile compiles exact XKB layouts, variants and
+options; independent nested clients received US Dvorak and German keymaps,
+group switch and 37 Hz/450 ms repeat. Optional native libinput acceleration
+profile/speed is compiled and applied only to supported added/resumed devices,
+not nested input or host settings. Control Center Input exports a reviewed
+new JSON profile via headless validation, pinned directory and no clobber;
+ten tests, seven headless pages and private native page rendering passed.
+Use the deliberate `--input-profile /absolute/file.json` startup option.
+
+Headless output inventory/planner supports stable device+connector identity,
+independent scale in 120ths, rotation, negative origin, non-overlap, hit
+and pixel transforms and hotplug reconciliation; fake sysfs smoke verifies
+card renumber/removal/reappearance and controller capability discovery.
+`--output-id ID` selects one native connector without relying on a card number.
+The CLI commands `--list-outputs`, `--plan-output-layout PATH` and
+`--list-controllers` are read-only. Runtime rendering remains single-output;
+actual multi-monitor scanout/hotplug, native per-output scale and controller
+routing are **not** implemented. Final default 51 and DRM 56 tests pass
+(one separate optional lock probe). No physical devices opened in tests.
+
+Files now supports home Trash recovery with no overwrite, explicit Open With
+and Set Default via GIO, and reviewed UDisks2 removable-drive operations.
+Actual private UDisks mock bus tests exercised mount/unmount and stale UUID
+refusal; isolated GIO associations and literal path opens, synthetic Trash
+restore and collision/stale refusal, and headless review/cancel passed.
+Physical removable storage/authorization remain unverified.
+
+Security: real libpam against isolated synthetic credentials and official
+PolkitAgentSession installed helper proved authentication paths; the private
+authority always denied authorization. The greeter verifies kernel peer
+credentials before fixture framing. Private PipeWire video source delivered
+two real synthetic nested frames to an independent consumer and node
+revocation/denial passed. Public ScreenCast is deliberately unavailable until
+trusted native consent, lock/source authorization and restricted per-app
+remote exist. Secure production login, native presented lock, real policy
+authorization, encrypted keyring and idle/suspend lock remain acceptance
+gates, with the earlier keyring capability-dropping restriction unresolved.
+
+Shared bd-gui now has visible/focusable controls, disabled/toggled semantics
+and grapheme-aware composition/cancellation. Actual private AT-SPI client
+read Unicode and multiline text, moved both carets and activated a button;
+disabled controls expose no activation. Fifteen shared model tests and full
+foundation check passed. Full Orca speech, physical IME and mixed-direction
+geometry and complete application-specific accessibility remain to verify.
+Only an existing locked AccessKit version became a direct dependency; no
+new dependency versions were selected. All twelve downstream GUI consumers
+passed their full strict `./scripts/check` suites with regenerated one-line
+lock metadata. The final joined supervised session smoke (including portal
+wrapper failure) and real 1.25× portal frontend Settings/OpenFile cancel
+also passed on refreshed development binaries. The map remains development-only.
+
 ## 2026-12-29 · Day-one desktop plumbing
 
 Thirty sibling projects are pinned in the integration map; all 35 topics and 22 map tests pass.

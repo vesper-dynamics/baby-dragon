@@ -27,3 +27,17 @@ DPMS or suspend, which remain gated. Nested `--scale` accepts bounded
 native scaling, scaled XWayland, mixed outputs and async tearing are not
 verified. Run `(cd bd-compositor && ./scripts/scale-smoke)` for physical/logical output and panel reserve in a private virtual compositor. Layer rendering uses mapped geometry and Overlay remains above
 fullscreen; Top/background do not.
+
+Session-local `--input-profile PATH` sets real XKB layouts, variants/options
+and repeat. Optional mouse acceleration is native-only; nested validation
+rejects it. Actual private Wayland keymap, group switch and repeat smoke
+passed. The Control Center exports reviewed new profiles.
+
+Headless `--list-outputs`, `--validate-output-layout PATH`,
+`--plan-output-layout PATH` and `--list-controllers` expose read-only topology
+and evdev capability planning. See [output topology](../../bd-compositor/docs/output-topology.md).
+Stable connector ID survives simulated card renumbering, with tested logical
+placement, mixed-scale rotation, pixel transforms and hotplug reconciliation.
+Native `--output-id ID` selects a single connector instead of card/connector
+selectors; there is no multi-monitor scanout, dynamic modeset, controller
+routing or per-output native scaling yet.

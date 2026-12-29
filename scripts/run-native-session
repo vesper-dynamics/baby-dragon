@@ -6,8 +6,9 @@ compositor=$1 desktop=$2 bus=$3
 shift 3
 if [ "${1:-}" = --help ] || [ "${1:-}" = -h ]; then
     printf '%s\n' 'Native Baby Dragon session (experimental, single output).' \
-        'Options: --device /dev/dri/cardN --connector DP-3 --mode 3440x1440@144' \
+        'Options: --device /dev/dri/cardN --connector DP-3 | --output-id ID; --mode 3440x1440@144' \
         '         --vrr on --xwayland on --screencopy on --shortcuts /absolute/file.json' \
+        '         --input-profile /absolute/file.json' \
         '         --audio-controls on (deliberately enable session volume/mute effects)' \
         'Run only from a separately logged-in active text VT.' \
         'Ctrl+Alt+Esc exits; Ctrl+Alt+Fn switches VTs.'
@@ -21,15 +22,20 @@ case "$(tty)" in /dev/tty[1-9]|/dev/tty[1-5][0-9]|/dev/tty6[0-3]) ;; *) echo "A 
 # Only native selectors/explicit opt-ins; never arbitrary launch programs.
 remaining=$#
 shortcut_override=
+input_profile_override=
 audio_controls=
 [ $((remaining % 2)) -eq 0 ] || { echo "Missing native option value" >&2; exit 2; }
 while [ "$remaining" -gt 0 ]; do
     case "$1" in
-        --device|--connector|--mode) ;;
+        --device|--connector|--output-id|--mode) ;;
         --shortcuts)
             [ -z "$shortcut_override" ] || { echo "Duplicate shortcuts option" >&2; exit 2; }
             case "$2" in /*) ;; *) echo "Shortcut path must be absolute" >&2; exit 2;; esac
             shortcut_override=1;;
+        --input-profile)
+            [ -z "$input_profile_override" ] || { echo "Duplicate input profile option" >&2; exit 2; }
+            case "$2" in /*) ;; *) echo "Input profile path must be absolute" >&2; exit 2;; esac
+            input_profile_override=1;;
         --audio-controls)
             [ -z "$audio_controls" ] && [ "$2" = on ] || { echo "Specify --audio-controls on once" >&2; exit 2; }
             audio_controls=on

@@ -3,7 +3,7 @@
 set -eu
 root=$(cd "$(dirname "$0")/../.." && pwd)
 if [ "${1:-}" = "--help" ]; then
-    echo "Usage: nested-desktop [THEME] [top|bottom] [--audio-controls] [--screencopy] [--xwayland] [--portal] [--scale FACTOR]"
+    echo "Usage: nested-desktop [THEME] [top|bottom] [--audio-controls] [--screencopy] [--xwayland] [--portal] [--scale FACTOR] [--input-profile /absolute/file.json]"
     exit 0
 fi
 theme=${1:-shared}
@@ -11,7 +11,7 @@ edge=${2:-top}
 [ "$#" -eq 0 ] || shift
 [ "$#" -eq 0 ] || shift
 case "$edge" in top|bottom) ;; *) echo "Panel edge must be top or bottom" >&2; exit 2;; esac
-audio= capture= xwayland= portal= scale=
+audio= capture= xwayland= portal= scale= input_profile=
 while [ "$#" -gt 0 ]; do
     option=$1
     shift
@@ -23,6 +23,9 @@ while [ "$#" -gt 0 ]; do
         --scale)
             [ -z "$scale" ] && [ "$#" -gt 0 ] && [ -n "$1" ] || { echo "Specify one scale value" >&2; exit 2; }
             scale=$1; shift ;;
+        --input-profile)
+            [ -z "$input_profile" ] && [ "$#" -gt 0 ] || { echo "Specify one absolute input profile path" >&2; exit 2; }
+            case "$1" in /*) input_profile=$1; shift ;; *) echo "Input profile path must be absolute" >&2; exit 2;; esac ;;
         *) echo "Unknown option: $option" >&2; exit 2 ;;
     esac
 done
@@ -50,6 +53,7 @@ fi
 [ -z "$capture" ] || set -- "$@" --screencopy on
 [ -z "$xwayland" ] || set -- "$@" --xwayland on
 [ -z "$scale" ] || set -- "$@" --scale "$scale"
+[ -z "$input_profile" ] || set -- "$@" --input-profile "$input_profile"
 # Apply only the shared shortcuts explicitly saved by the user, on session start.
 config=${XDG_CONFIG_HOME:-}
 case "$config" in

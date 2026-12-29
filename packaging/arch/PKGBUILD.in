@@ -162,7 +162,10 @@ package_bd-mp3diags() {
 package_bd-files() {
     pkgdesc='Native folder-first file manager with reviewed file operations'
     depends=("${_gui_depends[@]}")
-    optdepends=('bd-viewer: deliberate image/PDF opening')
+    optdepends=('bd-viewer: deliberate image/PDF opening'
+                'glib2: GIO MIME associations and Open With'
+                'coreutils: bounded GIO requests'
+                'udisks2: explicit removable drive mount and unmount')
     _stage_app bd-files org.babydragon.files bd-files
 }
 package_bd-monitor() {

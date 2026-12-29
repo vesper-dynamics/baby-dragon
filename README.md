@@ -26,8 +26,9 @@ Each repository gives contributors a narrow starting point in `AGENTS.md`, expli
 
 | Try | Current status |
 | --- | --- |
+| `./scripts/session-desktop` | Supervised nested desktop; explicit app restore/checkpoint and owned-process logout. See [session guide](scripts/session/README.md). |
 | `./scripts/nested-desktop shared bottom` | Real desktop shell, tested in an isolated virtual Wayland host. |
-| `./scripts/nested-suite shared bottom` | Make all previously built sibling apps available to the nested launcher without installing them. Optional `--portal` starts a private portal frontend/backend (Settings and FileChooser only); `--scale 1.25` requests single-output fractional scale in nested mode. |
+| `./scripts/nested-suite shared bottom` | Make all previously built sibling apps available to the nested launcher without installing them. Optional `--portal` starts a private portal frontend/backend (Settings and FileChooser only); `--scale 1.25` requests single-output fractional scale in nested mode; `--input-profile /absolute/file.json` selects a reviewed XKB profile. |
 | `./scripts/nested-suite-smoke` | Private graphical suite integration fixture (requires built apps and virtual KWin). |
 | `./scripts/native-desktop --build` then `--run` from a spare text VT | Direct hardware backend compiled; real rendering, input and VT recovery still need physical verification. |
 | [Day-one desktop plumbing](docs/desktop-plumbing.md) | Protocol scope, private desktop service integration, and security/presentation acceptance gates. |

@@ -126,3 +126,27 @@ real PAM integration.
    presentation/latency measurements on deliberate user-selected hardware.
    Do not modify the existing Plasma session or build/publish a final ISO
    on the strength of development fixtures.
+
+
+## Next-phase isolated security proof
+
+The installed libpam passed a synthetic account/password + account-validation
+fixture in fresh user/mount/network/PID namespaces. The installed official
+PolkitAgentSession/helper used a separate private authority with real synthetic
+PAM; one correct matching cookie and UID response was observed and deliberately
+denied, while wrong password/cancellation sent no authority response. The
+greeter checks the Linux peer identity on the private socketpair. These are
+real library/helper tests, not a working production login or secure session
+lock. `bd-lock/scripts/pam-fixture-check` and
+`bd-polkit/scripts/helper-fixture-check` never use host authentication data.
+The capability-dropping restriction on GNOME Keyring remains; do not bypass it.
+
+The private `bd-portal/scripts/screencast-smoke` connects actual nested
+Wayland screencopy frames to a synthetic-approved PipeWire source; an
+independent consumer verified different live colors, stable node identity and
+revocation. Denial/EOF before grant produced no node; revoke/active approver
+EOF removed the node. This is a transport proof on private PipeWire and a
+private bus, not a public ScreenCast capability. Real request/session consent,
+a compositor-authorized source and lock revocation, a restricted per-client
+PipeWire remote FD, and frontend lifecycle must exist before advertising it.
+Neither production secrets nor real desktop frames were accessed.
