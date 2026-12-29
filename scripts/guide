@@ -14,7 +14,7 @@ PROJECTS = (
     "bd-provider", "bd-search", "bd-showcase", "bd-terminal", "bd-theme", "bd-ui", "weft",
     "bd-collaboration", "bd-git", "bd-gui", "synweft", "spool", "bd-desktop", "bd-compositor",
     "bd-viewer", "bd-settings", "bd-notes", "bd-greeter", "bd-lock", "bd-portal", "bd-polkit",
-    "vesper-setup", "bd-installer",
+    "vesper-setup", "bd-installer", "bd-video",
 )
 TOPICS = (*PROJECTS, "applications", "evidence", "submission", "topology", "utility")
 

@@ -25,6 +25,7 @@ APPS = (
     ("bd-files", "Baby Dragon Files", "Folder-first file management."),
     ("bd-edit", "Vesper Edit", "Native text and source editing."),
     ("bd-player", "Baby Dragon Player", "Your music, folders and queues."),
+    ("bd-video", "Baby Dragon Video", "Watch local movies, with subtitles and playback controls."),
     ("synweft", "Synweft", "A native workspace for human–AI collaboration."),
     ("bd-monitor", "Baby Dragon Monitor", "CPU, memory, GPU and process inspection."),
     ("bd-viewer", "Image & PDF Viewer", "Browse local images and PDF documents."),

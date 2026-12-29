@@ -48,70 +48,78 @@ Native text and source editing.
 Your music, folders and queues.
 </td>
 <td width="50%" valign="top">
+<a href="https://github.com/vesper-dynamics/bd-video"><img src="assets/screenshots/bd-video.png" width="420" alt="Baby Dragon Video running with example data"></a><br>
+<strong><a href="https://github.com/vesper-dynamics/bd-video">Baby Dragon Video</a></strong><br>
+Watch local movies, with subtitles and playback controls.
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
 <a href="https://github.com/vesper-dynamics/synweft"><img src="assets/screenshots/synweft.png" width="420" alt="Synweft running with example data"></a><br>
 <strong><a href="https://github.com/vesper-dynamics/synweft">Synweft</a></strong><br>
 A native workspace for human–AI collaboration.
 </td>
-</tr>
-<tr>
 <td width="50%" valign="top">
 <a href="https://github.com/vesper-dynamics/bd-monitor"><img src="assets/screenshots/bd-monitor.png" width="420" alt="Baby Dragon Monitor running with example data"></a><br>
 <strong><a href="https://github.com/vesper-dynamics/bd-monitor">Baby Dragon Monitor</a></strong><br>
 CPU, memory, GPU and process inspection.
 </td>
+</tr>
+<tr>
 <td width="50%" valign="top">
 <a href="https://github.com/vesper-dynamics/bd-viewer"><img src="assets/screenshots/bd-viewer.png" width="420" alt="Image &amp; PDF Viewer running with example data"></a><br>
 <strong><a href="https://github.com/vesper-dynamics/bd-viewer">Image &amp; PDF Viewer</a></strong><br>
 Browse local images and PDF documents.
 </td>
-</tr>
-<tr>
 <td width="50%" valign="top">
 <a href="https://github.com/vesper-dynamics/bd-notes"><img src="assets/screenshots/bd-notes.png" width="420" alt="Baby Dragon Notes running with example data"></a><br>
 <strong><a href="https://github.com/vesper-dynamics/bd-notes">Baby Dragon Notes</a></strong><br>
 Plain Markdown, searchable folders and backlinks.
 </td>
+</tr>
+<tr>
 <td width="50%" valign="top">
 <a href="https://github.com/vesper-dynamics/bd-settings"><img src="assets/screenshots/bd-settings.png" width="420" alt="Control Center running with example data"></a><br>
 <strong><a href="https://github.com/vesper-dynamics/bd-settings">Control Center</a></strong><br>
 Shared appearance and deliberate system controls.
 </td>
-</tr>
-<tr>
 <td width="50%" valign="top">
 <a href="https://github.com/vesper-dynamics/bd-mp3diags"><img src="assets/screenshots/bd-mp3diags.png" width="420" alt="MP3 Diags running with example data"></a><br>
 <strong><a href="https://github.com/vesper-dynamics/bd-mp3diags">MP3 Diags</a></strong><br>
 Diagnose MP3 files before explicitly repairing them.
 </td>
+</tr>
+<tr>
 <td width="50%" valign="top">
 <a href="https://github.com/vesper-dynamics/weft"><img src="assets/screenshots/weft.png" width="420" alt="Weft running with example data"></a><br>
 <strong><a href="https://github.com/vesper-dynamics/weft">Weft</a></strong><br>
 A persistent shell with optional collaboration.
 </td>
-</tr>
-<tr>
 <td width="50%" valign="top">
 <a href="https://github.com/vesper-dynamics/spool"><img src="assets/screenshots/spool.png" width="420" alt="Spool running with example data"></a><br>
 <strong><a href="https://github.com/vesper-dynamics/spool">Spool</a></strong><br>
 Terminal Git with inline diffs.
 </td>
+</tr>
+<tr>
 <td width="50%" valign="top">
 <a href="https://github.com/vesper-dynamics/bd-fetch"><img src="assets/screenshots/bd-fetch.png" width="420" alt="bd-fetch running with example data"></a><br>
 <strong><a href="https://github.com/vesper-dynamics/bd-fetch">bd-fetch</a></strong><br>
 Fast Linux hardware and system summaries.
 </td>
-</tr>
-<tr>
 <td width="50%" valign="top">
 <a href="https://github.com/vesper-dynamics/bd-process"><img src="assets/screenshots/bd-process.png" width="420" alt="bd-process running with example data"></a><br>
 <strong><a href="https://github.com/vesper-dynamics/bd-process">bd-process</a></strong><br>
 Live process inspection and structured output.
 </td>
+</tr>
+<tr>
 <td width="50%" valign="top">
 <a href="https://github.com/vesper-dynamics/bd-showcase"><img src="assets/screenshots/bd-showcase.png" width="420" alt="Showcase running with example data"></a><br>
 <strong><a href="https://github.com/vesper-dynamics/bd-showcase">Showcase</a></strong><br>
 Explore reusable native desktop and terminal controls.
 </td>
+<td width="50%" valign="top"><strong>Build your own</strong><br><a href="#interface-frameworks">Explore the shared frameworks</a> and create another native Baby Dragon application.</td>
 </tr>
 </table>
 
@@ -188,9 +196,10 @@ Close that window to exit. For the complete staged app suite, read
 | [Day-one desktop plumbing](docs/desktop-plumbing.md) | Protocol scope, private desktop service integration, and security/presentation acceptance gates. |
 | [Vesper Linux live image profile](docs/live-image.md) | Experimental Archiso staging and VM-first boot plan; image build/boot not yet verified. |
 | [Release-ready archives](docs/release-packages.md) | Independent five-app PKGBUILDs, checksummed development tarballs; no automatic release. |
-| [Arch split packages](docs/arch-packages.md) | Build versioned packages for the native desktop and twelve standalone apps from pinned commits; no installation required. |
+| [Arch split packages](docs/arch-packages.md) | Build versioned packages for the native desktop and thirteen standalone apps from pinned commits; no installation required. |
 | [Weft](https://github.com/vesper-dynamics/weft) · [Synweft](https://github.com/vesper-dynamics/synweft) | Standalone shell and collaborative editor. |
 | [Baby Dragon Player](https://github.com/vesper-dynamics/bd-player) · [MP3 Diags](https://github.com/vesper-dynamics/bd-mp3diags) | Standalone native music tools, with MPRIS in the player. |
+| [Baby Dragon Video](https://github.com/vesper-dynamics/bd-video) | Native local movie playback, timeline, audio tracks and subtitles. |
 
 ## A shared visual identity
 
@@ -252,6 +261,7 @@ For a change spanning applications, read one workflow. [Shell submission](topics
 | [bd-showcase](https://github.com/vesper-dynamics/bd-showcase) | Run a shared editor, live synthetic monitor and widget gallery. | [src/view.rs](https://github.com/vesper-dynamics/bd-showcase/blob/main/src/view.rs) |
 | [bd-monitor](https://github.com/vesper-dynamics/bd-monitor) | Live CPU/core graphs, RAM, GPU, disk/network rates and process tree. | [src/lib.rs](https://github.com/vesper-dynamics/bd-monitor/blob/main/src/lib.rs) |
 | [bd-files](https://github.com/vesper-dynamics/bd-files) | Native split-pane folder browser with tabs, filter, previews and explicit reviewed file operations. | [src/lib.rs](https://github.com/vesper-dynamics/bd-files/blob/main/src/lib.rs) |
+| [bd-video](https://github.com/vesper-dynamics/bd-video) | Local video playback, subtitles, tracks and explicit file selection. | [src/lib.rs](https://github.com/vesper-dynamics/bd-video/blob/main/src/lib.rs) |
 | [bd-viewer](https://github.com/vesper-dynamics/bd-viewer) | Local images, PDF pages, fit/zoom/pan, EXIF and explicitly captured screenshots. | [src/lib.rs](https://github.com/vesper-dynamics/bd-viewer/blob/main/src/lib.rs) |
 | [bd-settings](https://github.com/vesper-dynamics/bd-settings) | Control Center with shared appearance and reviewed service controls. | [src/lib.rs](https://github.com/vesper-dynamics/bd-settings/blob/main/src/lib.rs) |
 | [bd-notes](https://github.com/vesper-dynamics/bd-notes) | Plain-folder Markdown notes, shared editor, search, tags and backlinks. | [src/lib.rs](https://github.com/vesper-dynamics/bd-notes/blob/main/src/lib.rs) |

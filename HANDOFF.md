@@ -2,6 +2,21 @@
 
 **Development only.** [revisions.toml](revisions.toml) pins the sibling repositories.
 
+## 2026-12-29 · Native movie player
+
+[Baby Dragon Video](https://github.com/vesper-dynamics/bd-video) adds a
+native GPUI local-movie app with system libmpv, paused open, playback,
+seek, volume, audio/subtitle tracks, explicit subtitle loading, and fullscreen.
+The decoder uses bounded software frames (720p); physical audio, 4K/HDR and
+hardware acceleration remain open. Check and private synthetic decoding passed,
+including actual subtitle/audio track discovery, seek, playback, and replacing
+a movie. An isolated real nested window played a silent Vesper Dusk fixture;
+the gallery contains its genuine screenshot. The staged launcher proof verified
+12 desktop entries and 15 built commands, and the supervised private session
+regression passed. Arch package source and live profile entries are prepared,
+but no packages/image were built or installed. No actual media was touched.
+The installer pin also includes the separately published Concept B icon update.
+
 ## 2026-12-29 · Separate installer development (virtual only)
 
 [Vesper Setup](https://github.com/vesper-dynamics/vesper-setup) and

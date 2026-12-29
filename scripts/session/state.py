@@ -7,7 +7,7 @@ import secrets
 import stat
 
 APPS = frozenset(("bd-files", "bd-monitor", "bd-viewer", "bd-settings", "bd-notes", "bd-edit",
-                  "bd-player", "bd-mp3diags", "synweft"))
+                  "bd-player", "bd-video", "bd-mp3diags", "synweft"))
 LIMIT = 8192
 FLAGS = os.O_NOFOLLOW | os.O_NONBLOCK | os.O_CLOEXEC
 

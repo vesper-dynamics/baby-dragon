@@ -88,7 +88,7 @@ def prepare(package_dir, destination, requested=None):
         entries[name] = (path, metadata)
     if "baby-dragon-session" in entries:
         expected = set(entries)
-        if expected not in (set(module.EXPECTED), module.PRE_EDIT_GROUP, module.LEGACY_GROUP):
+        if expected not in (set(module.EXPECTED), module.PRE_VIDEO_GROUP, module.PRE_EDIT_GROUP, module.LEGACY_GROUP):
             raise ValueError("Incomplete desktop package snapshot")
     else:
         expected = set(entries)

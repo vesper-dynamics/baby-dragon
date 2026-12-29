@@ -14,6 +14,7 @@ EXPECTED = {
     "synweft": ("synweft",),
     "spool": ("spool",),
     "bd-player": ("bd-player",),
+    "bd-video": ("bd-video",),
     "bd-mp3diags": ("bd-mp3diags", "bd-mp3diags-cli"),
     "bd-files": ("bd-files",),
     "bd-monitor": ("bd-monitor",),
@@ -25,14 +26,15 @@ EXPECTED = {
 }
 DESKTOPS = {
     "bd-desktop": "org.babydragon.launcher.window", "weft": "org.babydragon.weft",
-    "synweft": "org.babydragon.synweft", "bd-player": "org.babydragon.player",
+    "synweft": "org.babydragon.synweft", "bd-player": "org.babydragon.player", "bd-video": "org.babydragon.video",
     "bd-mp3diags": "org.babydragon.mp3diags",
     "bd-files": "org.babydragon.files", "bd-monitor": "org.babydragon.monitor",
     "bd-viewer": "org.babydragon.viewer", "bd-settings": "org.babydragon.settings",
     "bd-notes": "org.babydragon.notes", "bd-edit": "org.babydragon.edit",
 }
 RELEASE_APPS = {"bd-player", "bd-mp3diags", "bd-files", "bd-monitor", "bd-fetch"}
-PRE_EDIT_GROUP = set(EXPECTED) - {"bd-edit"}
+PRE_VIDEO_GROUP = set(EXPECTED) - {"bd-video"}
+PRE_EDIT_GROUP = PRE_VIDEO_GROUP - {"bd-edit"}
 LEGACY_GROUP = PRE_EDIT_GROUP - {"bd-viewer", "bd-settings", "bd-notes"}
 METADATA = {".PKGINFO", ".BUILDINFO", ".MTREE"}
 
