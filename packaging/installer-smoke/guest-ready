@@ -1,0 +1,29 @@
+#!/bin/sh
+# Future disposable installed-guest acceptance only. Not an install hook.
+set -eu
+case "$(systemd-detect-virt)" in qemu|kvm) ;; *) exit 0;; esac
+key=/sys/firmware/qemu_fw_cfg/by_name/opt/org.babydragon/install-smoke/raw
+[ -r "$key" ] && [ -c /dev/ttyS0 ] || exit 0
+request=$(tr -d '\000' <"$key")
+nonce=${request%:*}
+mode=${request##*:}
+case "$nonce" in *[!0-9a-f]*) exit 0;; esac
+[ "${#nonce}" -eq 32 ] || exit 0
+case "$mode" in full|sibling) ;; *) exit 0;; esac
+# A live image or a synthetic mkfs fixture is not an installed system.
+[ ! -e /etc/baby-dragon-live ] || exit 0
+grep -Eq '^ID=("vesper"|vesper)$' /etc/os-release || exit 0
+case "$mode" in
+    full) root=@; home=@home; log=@log; cache=@cache ;;
+    sibling) root=@vesper; home=@vesper-home; log=@vesper-log; cache=@vesper-cache ;;
+esac
+subvolume() {
+    [ "$(findmnt -rn -M "$1" -o FSTYPE,FSROOT)" = "btrfs /$2" ]
+}
+subvolume / "$root" && subvolume /home "$home" &&
+    subvolume /var/log "$log" && subvolume /var/cache "$cache" || exit 0
+[ "$(findmnt -rn -M /efi -o FSTYPE)" = vfat ] || exit 0
+systemctl is-active --quiet getty@tty1.service || exit 0
+# This proves the booted guest's mount contract and getty, NOT desktop,
+# authorization, authentication, graphics, or a safe physical install.
+printf '\nVESPER_INSTALLED_READY:%s:%s\n' "$nonce" "$mode" >/dev/ttyS0

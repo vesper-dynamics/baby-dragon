@@ -160,3 +160,14 @@ Start with disposable test sessions and synthetic credentials/devices.
 Advance native hardware and login-manager tests only in an explicitly
 selected test environment. An ISO or installation is not a prerequisite
 for developing these components.
+
+
+## Installer development
+
+See [two installer layers](docs/installers.md). Keep rootless application
+selection and explicit user-local file operations separate from OS
+installation. For the OS, validate reviewed full-disk and sibling-Btrfs
+plans against disposable images only, preserve the existing installation
+and separate home in sibling mode, and prove actual guest installation and
+UEFI boot with the VM acceptance contract. No production system installer
+or physical disk testing until those gates and the daily-driver gates pass.

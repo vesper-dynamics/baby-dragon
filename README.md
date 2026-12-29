@@ -118,6 +118,16 @@ Explore reusable native desktop and terminal controls.
 [Screenshot sources and capture notes](docs/screenshots.md).
 <!-- application-gallery:end -->
 
+## Installer development
+
+Two separate tools are being developed for Vesper Linux. The
+[app suite installer (vesper-setup)](https://github.com/vesper-dynamics/vesper-setup)
+reviews a user-local selection of apps and artwork without root.
+[The OS installer (bd-installer)](https://github.com/vesper-dynamics/bd-installer)
+has reviewed full-disk and sibling Btrfs plans, restricted to disposable
+virtual fixtures during development. Neither is a recommendation to
+install Vesper Linux on physical hardware. See [installer boundaries and VM gates](docs/installers.md).
+
 ## What makes it different?
 
 - **Your desktop, your way.** Floating or grid-tiling workspaces, a visual

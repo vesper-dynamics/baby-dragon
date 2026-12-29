@@ -1,0 +1,13 @@
+[Unit]
+Description=Disposable installed Vesper guest readiness report
+After=getty@tty1.service
+Requires=getty@tty1.service
+ConditionVirtualization=true
+ConditionPathExists=/sys/firmware/qemu_fw_cfg/by_name/opt/org.babydragon/install-smoke/raw
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/vesper-installed-smoke-ready
+
+[Install]
+WantedBy=multi-user.target

@@ -104,3 +104,10 @@ relaunch, and power off the guest. Then exercise audio, networking, clipboard,
 XWayland, screenshots, fallback modes, multi-output and screen locking
 separately. A successful VM boot precedes real-hardware testing. The live image
 is not ready for installation or release until these checks are complete.
+
+
+The two [installer development tools](installers.md) are separate from the
+live profile. An installed-system QEMU acceptance runner and test-only guest
+reporter exist separately; they are not installed or enabled in this live
+profile. The live image remains explicitly non-installing until actual
+virtual full-disk and sibling installation acceptance has passed.

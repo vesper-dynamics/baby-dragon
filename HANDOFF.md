@@ -2,6 +2,49 @@
 
 **Development only.** [revisions.toml](revisions.toml) pins the sibling repositories.
 
+## 2026-12-29 · Separate installer development (virtual only)
+
+[Vesper Setup](https://github.com/vesper-dynamics/vesper-setup) and
+[Vesper Install](https://github.com/vesper-dynamics/bd-installer) are separate
+Rust/GPUI projects. Neither has been installed on the workstation or added
+to the live image.
+
+Vesper Setup has a native eight-app selector and read-only plan with exact
+source content hashes, file/dir identities, fixed destinations and modes.
+An explicit confirmation is required, root Apply is refused, and files
+publish without overwriting. CLI tests exercised stale/wrong plan refusal,
+exact-mode staging, existing-file refusal, and rollback preserving an
+unrelated collision during a transaction. The actual headless GPUI handler
+flow selected, reviewed, canceled, changed selection and applied only to
+a disposable prefix; real private Wayland mapping and root refusal passed.
+Independent read-only review of all eight current built applications listed
+67 files (including icons, desktop entries and MP3 Diags CLI helper) without
+writing the disposable destination. No upgrades, uninstall, package-manager,
+MIME association, service, host cache or dependency installation.
+
+Vesper Install is development-only. Its full-disk image fixture builds an
+entirely new regular 1 GiB sparse GPT disk with FAT32 ESP and Btrfs root,
+using `@`, `@home`, `@log`, `@cache` and the zstd:1 policy. Actual virtual
+file checks validated GPT geometry/types, FAT marker, Btrfs read-only check,
+the four actual subvolumes, a real zstd-compressed extent and copied partition
+byte hashes. The receipt explicitly marks the synthetic result nonbootable:
+no real root filesystem, credentials, bootloader or kernel installed.
+The sibling plan is review-only, with `@vesper` and separate home/log/cache,
+no modification of the existing installation. No physical disk enumeration,
+partitions, mounts, loop devices, host firmware, packages or privilege changes.
+
+The future installed-system UEFI QEMU runner pins regular input files and
+copies into a private disposable directory. The guest sees only the raw disk
+copy and separate OVMF copy; no shared folders, host disks, KVM, network or
+host firmware writes. The test-only guest reporter requires the real Vesper
+identity, reviewed root/home/log/cache subvolume and EFI mount contract, and
+nonce-bound getty readiness. Mock runner tests actually verify argument
+boundaries, source bytes unchanged, unsafe input refusal and failed guest
+readiness. QEMU is not installed on the development workstation and no
+bootable installed image exists yet. Full/sibling installation and UEFI
+boot remain required in a disposable VM before any hardware installation.
+See [installer boundaries and virtual acceptance](docs/installers.md).
+
 ## 2026-12-29 · Launcher alignment polish
 
 The application launcher rows now fill their actual virtual-list viewport.

@@ -1,0 +1,170 @@
+#!/usr/bin/env python3
+"""Future installed-system acceptance gate: boot only an isolated raw-image copy."""
+import argparse
+import errno
+import json
+import os
+from pathlib import Path
+import secrets
+import shutil
+import stat
+import subprocess
+import tempfile
+import time
+
+MIN_DISK = 64 * 1024**2
+MAX_DISK = 64 * 1024**3
+MAX_FIRMWARE = 64 * 1024**2
+MODES = ("full", "sibling")
+CHUNK = 1024**2
+
+
+def copy_regular(source, destination, min_size, max_size, gpt=False):
+    """Copy from a pinned regular-file descriptor; never open a device for I/O."""
+    source = Path(source)
+    if not source.is_absolute() or source.is_symlink():
+        raise ValueError("Use a direct absolute regular-file path, not a symlink")
+    observed = source.lstat()
+    if not stat.S_ISREG(observed.st_mode) or not min_size <= observed.st_size <= max_size:
+        raise ValueError("Input is not a bounded regular file")
+    # O_PATH pins the directory entry without opening the file/device for
+    # data I/O. Verify the inode first, then reopen that exact regular file.
+    pinned = os.open(source, os.O_PATH | os.O_NOFOLLOW | os.O_CLOEXEC)
+    try:
+        original = os.fstat(pinned)
+        if ((original.st_dev, original.st_ino) != (observed.st_dev, observed.st_ino)
+                or not stat.S_ISREG(original.st_mode)
+                or not min_size <= original.st_size <= max_size):
+            raise ValueError("Input changed before copy")
+        flags = os.O_RDONLY | os.O_NONBLOCK | os.O_CLOEXEC
+        with os.fdopen(os.open(f"/proc/self/fd/{pinned}", flags), "rb", buffering=0) as src:
+            if gpt:
+                if original.st_size % 512:
+                    raise ValueError("Raw disk image must contain whole 512-byte sectors")
+                src.seek(512)
+                if src.read(8) != b"EFI PART":
+                    raise ValueError("Input lacks a GPT header; expected raw GPT image")
+            src.seek(0)
+            with Path(destination).open("xb") as dest:
+                # SEEK_DATA/SEEK_HOLE preserve sparse files without reading every
+                # zero block. A filesystem without these hints falls back safely.
+                position = 0
+                sparse = True
+                while position < original.st_size:
+                    if sparse:
+                        try:
+                            position = os.lseek(src.fileno(), position, os.SEEK_DATA)
+                            limit = min(original.st_size, os.lseek(src.fileno(), position, os.SEEK_HOLE))
+                        except OSError as error:
+                            if error.errno == errno.ENXIO:
+                                break
+                            if error.errno not in (errno.EINVAL, errno.ENOTSUP):
+                                raise
+                            sparse = False
+                            limit = original.st_size
+                    else:
+                        limit = original.st_size
+                    src.seek(position)
+                    dest.seek(position)
+                    while position < limit:
+                        data = src.read(min(CHUNK, limit-position))
+                        if not data:
+                            raise ValueError("Image changed during copy")
+                        if sparse or data.count(0) != len(data):
+                            dest.write(data)
+                        else:
+                            dest.seek(len(data), os.SEEK_CUR)
+                        position += len(data)
+                dest.truncate(original.st_size)
+                dest.flush()
+                os.fsync(dest.fileno())
+            later = os.fstat(src.fileno())
+            named = source.lstat()
+
+            def identity(s):
+                return (s.st_dev, s.st_ino, s.st_size, s.st_mtime_ns, s.st_ctime_ns)
+
+            if identity(original) != identity(later) or identity(original) != identity(named):
+                raise ValueError("Input changed during copy")
+    finally:
+        os.close(pinned)
+
+
+def command(qemu, disk, serial, nonce, mode, code, variables):
+    """Explicitly enumerated guest devices: no host block path or writable firmware."""
+    if mode not in MODES:
+        raise ValueError("Choose full or sibling")
+    # Each path is created inside the private working directory. JSON prevents
+    # a filename containing QEMU separators from adding block driver options.
+    return [qemu, "-no-user-config", "-nodefaults", "-machine", "q35,accel=tcg",
+            "-cpu", "max", "-m", "4096", "-smp", "4", "-display", "none",
+            "-nic", "none", "-monitor", "none", "-no-reboot", "-no-shutdown",
+            "-serial", f"file:{serial}",
+            "-drive", f"if=pflash,format=raw,readonly=on,file={code}",
+            "-drive", f"if=pflash,format=raw,file={variables}",
+            "-blockdev", json.dumps({"driver": "raw", "node-name": "fixture-disk",
+                                     "file": {"driver": "file", "filename": str(disk)}}),
+            "-device", "virtio-blk-pci,drive=fixture-disk,bootindex=0",
+            "-fw_cfg", f"name=opt/org.babydragon/install-smoke,string={nonce}:{mode}"]
+
+
+def boot(disk, code, variables, mode, timeout=300, qemu=None):
+    if mode not in MODES or not 1 <= timeout <= 600:
+        raise ValueError("Choose full/sibling and timeout 1..600 seconds")
+    qemu = qemu or shutil.which("qemu-system-x86_64")
+    if not qemu:
+        raise ValueError("QEMU is not installed; installed-system boot acceptance remains pending")
+    # tmpfs or another controlled local directory; callers never provide a
+    # writable device path. Firmware and disk inputs remain read-only.
+    with tempfile.TemporaryDirectory(prefix="vesper-installed-vm-", dir="/tmp") as temp:
+        work = Path(temp)
+        disk_copy, code_copy, vars_copy = (work / name for name in ("guest.img", "OVMF_CODE.fd", "OVMF_VARS.fd"))
+        copy_regular(disk, disk_copy, MIN_DISK, MAX_DISK, gpt=True)
+        copy_regular(code, code_copy, 1, MAX_FIRMWARE)
+        copy_regular(variables, vars_copy, 1, MAX_FIRMWARE)
+        serial, log = work / "serial.log", work / "qemu.log"
+        nonce = secrets.token_hex(16)
+        marker = f"VESPER_INSTALLED_READY:{nonce}:{mode}".encode()
+        args = command(qemu, disk_copy, serial, nonce, mode, code_copy, vars_copy)
+        with log.open("wb") as output, subprocess.Popen(
+            args, stdin=subprocess.DEVNULL, stdout=output, stderr=subprocess.STDOUT,
+        ) as guest:
+            try:
+                deadline = time.monotonic() + timeout
+                while time.monotonic() < deadline:
+                    if serial.is_file():
+                        with serial.open("rb") as stream:
+                            stream.seek(max(0, serial.stat().st_size - 1024**2))
+                            if marker in stream.read().splitlines():
+                                print(f"PASS nonce-bound installed-system guest readiness ({mode})")
+                                return
+                    if guest.poll() is not None:
+                        break
+                    time.sleep(.2)
+                raise ValueError(f"Guest did not report installed-system readiness ({guest.poll()}); no boot acceptance")
+            finally:
+                if guest.poll() is None:
+                    guest.terminate()
+                    try:
+                        guest.wait(timeout=5)
+                    except subprocess.TimeoutExpired:
+                        guest.kill()
+                        guest.wait(timeout=5)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("disk", type=Path, help="explicit, bootable disposable regular raw GPT image")
+    parser.add_argument("--mode", required=True, choices=MODES)
+    parser.add_argument("--ovmf-code", required=True, type=Path)
+    parser.add_argument("--ovmf-vars", required=True, type=Path)
+    parser.add_argument("--timeout", type=int, default=300)
+    args = parser.parse_args()
+    try:
+        boot(args.disk, args.ovmf_code, args.ovmf_vars, args.mode, args.timeout)
+    except (ValueError, OSError, subprocess.SubprocessError) as error:
+        parser.exit(1, f"Installed VM smoke failed: {error}\n")
+
+
+if __name__ == "__main__":
+    main()
