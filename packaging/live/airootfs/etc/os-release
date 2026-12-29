@@ -1,0 +1,8 @@
+NAME="Vesper Linux"
+PRETTY_NAME="Vesper Linux (development)"
+ID=vesper
+ID_LIKE=arch
+BUILD_ID=rolling
+VARIANT="Development"
+VARIANT_ID=development
+HOME_URL="https://github.com/vesper-dynamics/baby-dragon"

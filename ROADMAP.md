@@ -15,7 +15,7 @@ The [framework](docs/decisions/0002-terminal-framework.md) supports a shared doc
 
 ## Wider direction
 
-An Arch-based Linux image now has a development [live-image profile](docs/live-image.md) with a separate local recovery console and versioned package staging. ISO build and VM boot still need verification. Typed operations, local knowledge and encrypted storage remain wider design directions. Add a shared crate only when it has a clear owner and a tested consumer.
+Vesper Linux, the Arch-based distribution using the Baby Dragon desktop and userland, now has a development [live-image profile](docs/live-image.md) with a separate local recovery console and versioned package staging. ISO build and VM boot still need verification. Typed operations, local knowledge and encrypted storage remain wider design directions. Add a shared crate only when it has a clear owner and a tested consumer.
 
 ## Deferred exploration
 

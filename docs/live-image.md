@@ -1,6 +1,6 @@
-# Baby Dragon live image (development)
+# Vesper Linux live image (development)
 
-A native Arch-based desktop, not a new kernel or installer. The profile
+Vesper Linux is the Arch-based distribution; Baby Dragon is the desktop and userland. The development profile is not a new kernel or installer. The profile
 combines the upstream Arch x86-64 kernel, firmware, Mesa, networking, audio,
 fonts and the desktop and independent Baby Dragon applications. The boot environment is
 disposable, and includes both BIOS and UEFI boot profiles. Secure Boot signing
@@ -52,7 +52,7 @@ acceleration and standard virtual GPU, with no writable virtual disk:
 
 ```sh
 qemu-system-x86_64 -machine q35,accel=tcg -cpu max -m 8192 -smp 4 \
-    -vga virtio -nic none -boot d -cdrom /absolute/path/to/baby-dragon.iso
+    -vga virtio -nic none -boot d -cdrom /absolute/path/to/vesper-linux.iso
 ```
 
 Actual virtual DRM rendering may require a different virtual graphics
@@ -66,8 +66,8 @@ host firmware. The guest emits a unique serial marker only when requested
 via QEMU fw_cfg and the local login service is running.
 
 ```sh
-./scripts/smoke-live-vm /absolute/path/to/baby-dragon.iso
-./scripts/smoke-live-vm /absolute/path/to/baby-dragon.iso \
+./scripts/smoke-live-vm /absolute/path/to/vesper-linux.iso
+./scripts/smoke-live-vm /absolute/path/to/vesper-linux.iso \
     --ovmf-code /path/to/OVMF_CODE.fd --ovmf-vars /path/to/matching/OVMF_VARS.fd
 ```
 

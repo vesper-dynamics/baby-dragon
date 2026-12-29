@@ -1,4 +1,4 @@
-Baby Dragon development live image (ephemeral, non-administrative user).
+Vesper Linux development live image (Baby Dragon desktop) (ephemeral, non-administrative user).
 Ctrl+Alt+Esc exits the desktop; Ctrl+Alt+F2 opens the recovery console.
 Run baby-dragon-live from the first console to retry.
 No installer, no automatic mount of installed systems, no remote login.

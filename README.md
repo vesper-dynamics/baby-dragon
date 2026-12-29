@@ -2,11 +2,13 @@
 
 <img align="right" src="assets/repo-mark.svg" width="96" height="96" alt="Baby Dragon flame repository mark">
 
-**A native Rust userland and desktop for a Linux computer that people and AI can work on together.**
+**The native Rust desktop and userland for Vesper Linux, built for people and AI to work on together.**
 
 Small independent components. Shared visual foundations. Ordinary commands, collaborative editing, search and manual plans work with inference disabled.
 
 [Try the desktop](#desktop-foundations) · [Applications](#find-one-place-to-start) · [Contributor guide](CONTRIBUTING.md) · [Current checkpoint](HANDOFF.md) · [Roadmap](ROADMAP.md)
+
+Vesper Linux is the developing Arch-based distribution; Baby Dragon is its desktop, applications and shared libraries. The component repositories retain their Baby Dragon identities.
 
 This repository is the map. Its parent holds separate Git checkouts. The shell and utilities build without the map. No background service or account is required.
 
@@ -29,7 +31,7 @@ Each repository gives contributors a narrow starting point in `AGENTS.md`, expli
 | `./scripts/nested-suite-smoke` | Private graphical suite integration fixture (requires built apps and virtual KWin). |
 | `./scripts/native-desktop --build` then `--run` from a spare text VT | Direct hardware backend compiled; real rendering, input and VT recovery still need physical verification. |
 | [Day-one desktop plumbing](docs/desktop-plumbing.md) | Protocol scope, private desktop service integration, and security/presentation acceptance gates. |
-| [Live image profile](docs/live-image.md) | Experimental Archiso staging and VM-first boot plan; image build/boot not yet verified. |
+| [Vesper Linux live image profile](docs/live-image.md) | Experimental Archiso staging and VM-first boot plan; image build/boot not yet verified. |
 | [Release-ready archives](docs/release-packages.md) | Independent five-app PKGBUILDs, checksummed development tarballs; no automatic release. |
 | [Arch split packages](docs/arch-packages.md) | Build versioned packages for the native desktop and eleven standalone apps from pinned commits; no installation required. |
 | [Weft](https://github.com/vesper-dynamics/weft) · [Synweft](https://github.com/vesper-dynamics/synweft) | Standalone shell and collaborative editor. |

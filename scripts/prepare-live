@@ -56,8 +56,8 @@ def prepare(packages, destination, releng=RELENG):
         shutil.copytree(releng / name, profile / name)
         for config in (profile / name).rglob("*"):
             if config.is_file() and config.suffix in {".cfg", ".conf"}:
-                body = config.read_text().replace("Arch Linux install medium", "Baby Dragon live desktop")
-                body = body.replace("MENU TITLE Arch Linux", "MENU TITLE Baby Dragon")
+                body = config.read_text().replace("Arch Linux install medium", "Vesper Linux live desktop")
+                body = body.replace("MENU TITLE Arch Linux", "MENU TITLE Vesper Linux")
                 body = body.replace("It allows you to install Arch Linux or perform system maintenance.",
                                     "Experimental desktop; no installer is included.")
                 config.write_text(body)
