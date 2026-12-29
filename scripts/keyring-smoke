@@ -5,16 +5,25 @@ set -euo pipefail
 root=$(cd "$(dirname "$0")/.." && pwd)
 if [[ "${1:-}" != --isolated ]]; then
     [[ $# == 0 ]] || { echo "Usage: keyring-smoke" >&2; exit 2; }
-    for tool in gnome-keyring-daemon secret-tool gdbus timeout unshare; do
+    test "$(id -u)" != 0 || { echo "Run this fixture as an unprivileged user." >&2; exit 2; }
+    for tool in gnome-keyring-daemon secret-tool gdbus timeout unshare setpriv; do
         command -v "$tool" >/dev/null || { echo "Missing fixture dependency: $tool" >&2; exit 2; }
     done
-    exec unshare --user --map-root-user --mount --net --pid --fork --kill-child --mount-proc --propagation private bash -c '
+    exec unshare --user --map-current-user --keep-caps --mount --net --pid --fork --kill-child --mount-proc --propagation private bash -c '
         set -e
         mount -t tmpfs -o mode=1777,size=128M tmpfs /tmp
-        exec "$1/scripts/keyring-smoke" --isolated
+        # Map the ordinary caller UID, not root. Namespace capabilities are
+        # used only to mount our disposable tmpfs, then all are dropped.
+        # This exercises the daemon as a normal unprivileged login user.
+        exec setpriv --no-new-privs --inh-caps=-all --ambient-caps=-all --bounding-set=-all "$1/scripts/keyring-smoke" --isolated
     ' bash "$root"
 fi
-test "$$" = 1 && test "$(id -u)" = 0 && test "$(stat -f -c %T /tmp)" = tmpfs
+test "$$" = 1 && test "$(id -u)" != 0 && test "$(stat -f -c %T /tmp)" = tmpfs
+# Fail closed unless the private namespace has no retained capabilities.
+for field in CapInh CapPrm CapEff CapBnd CapAmb; do
+    test "$(awk -v key="$field:" '$1 == key {print $2}' /proc/self/status)" = 0000000000000000
+done
+test "$(awk '/^NoNewPrivs:/ {print $2}' /proc/self/status)" = 1
 tmp=$(mktemp -d /tmp/bd-keyring-smoke.XXXXXX)
 mkdir -p "$tmp"/{home,run,cache,data,config,control}
 chmod 700 "$tmp/run" "$tmp/control"

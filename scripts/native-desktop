@@ -6,7 +6,7 @@ root=$(cd "$(dirname "$0")/../.." && pwd)
 case "${1:-}" in
     --build)
         [ "$#" -eq 1 ] || { echo "Usage: native-desktop --build" >&2; exit 2; }
-        (cd "$root/bd-compositor" && cargo build --locked --features drm,xwayland)
+        (cd "$root/bd-compositor" && CARGO_TARGET_DIR="$root/bd-compositor/target" cargo build --locked --features drm,xwayland)
         # Keep a native-feature binary separate from later nested-only builds.
         source="$root/bd-compositor/target/debug/bd-compositor"
         staged=$(mktemp "$source.drm.XXXXXX")
@@ -14,7 +14,7 @@ case "${1:-}" in
         cp -p -- "$source" "$staged"
         mv -f -- "$staged" "$source-drm"
         trap - EXIT
-        (cd "$root/bd-desktop" && cargo build --locked)
+        (cd "$root/bd-desktop" && CARGO_TARGET_DIR="$root/bd-desktop/target" cargo build --locked)
         exit 0 ;;
     --run) shift ;;
     ""|--help|-h)

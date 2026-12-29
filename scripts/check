@@ -7,22 +7,52 @@ cd "$(dirname "$0")/.."
 ./scripts/gallery --check
 python3 -m unittest discover -s tests
 
+failed=""
+run_check() {
+    label=$1
+    shift
+    echo "Checking $label"
+    "$@" || failed="$failed $label"
+}
+
 case "${1:-}" in
     "") exit 0 ;;
-    --all) ;;
-    *) echo "Usage: ./scripts/check [--all]" >&2; exit 2 ;;
+    --all)
+        projects=$(./scripts/guide --projects)
+        # Standalone suite applications have their own packaging revision map.
+        # They are staged in the same desktop and must not escape --all.
+        standalone=$(python3 - <<'PY'
+import re
+import tomllib
+from pathlib import Path
+revisions = tomllib.loads(Path("packaging/arch/app-revisions.toml").read_text())["revisions"]
+for name in sorted(revisions):
+    if not re.fullmatch(r"bd-[a-z0-9-]+", name):
+        raise SystemExit(f"Invalid standalone project name: {name!r}")
+    print(name)
+PY
+)
+        for repo in $projects $standalone; do
+            run_check "$repo" sh -c 'cd "../$1" && ./scripts/check' sh "$repo"
+        done
+        run_check downstream python3 scripts/downstream-test.py
+        ;;
+    --integration)
+        # Every listed smoke owns a fresh private namespace/display/bus or a
+        # synthetic socketpair. Never run the native session or real installer.
+        run_check native-build ./scripts/native-desktop --build
+        run_check native-check sh -c 'cd ../bd-compositor && ./scripts/check --native'
+        for smoke in nested-suite-smoke notification-smoke screencopy-smoke session-smoke theme-sync-smoke portal-frontend-smoke keyring-smoke; do
+            run_check "$smoke" "./scripts/$smoke"
+        done
+        for pair in bd-lock/pam-fixture-check bd-polkit/helper-fixture-check bd-compositor/lock-protocol-smoke bd-compositor/xwayland-smoke bd-compositor/scale-smoke bd-portal/screencast-smoke bd-gui/accessibility-smoke; do
+            run_check "$pair" sh -c 'cd "../$1" && "./scripts/$2"' sh "${pair%/*}" "${pair#*/}"
+        done
+        ;;
+    *) echo "Usage: ./scripts/check [--all|--integration]" >&2; exit 2 ;;
 esac
 
-failed=""
-projects=$(./scripts/guide --projects)
-for repo in $projects; do
-    echo "Checking $repo"
-    (cd "../$repo" && ./scripts/check) || failed="$failed $repo"
-done
-echo "Checking isolated Cargo archives"
-python3 scripts/downstream-test.py || failed="$failed downstream"
-
 if [ -n "$failed" ]; then
-    echo "Failed projects:$failed" >&2
+    echo "Failed projects or fixtures:$failed" >&2
     exit 1
 fi

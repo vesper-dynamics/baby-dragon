@@ -2,6 +2,40 @@
 
 **Development only.** [revisions.toml](revisions.toml) pins the sibling repositories.
 
+## 2026-12-29 · Stability checkpoint before new graphics features
+
+All 39 sibling/local repositories were compared directly with their GitHub
+branch tips. The 35-project strict aggregate check and separate Player/MP3
+Diags Rust checks passed (728 test passes across feature sets), the C++
+MP3 Diags Release/CTest smoke passed, and the consumer built from six
+normalized Cargo archives. The combined DRM/XWayland build and tests
+passed without running on a physical seat.
+
+Private integration verified actual launcher/task identity and lifetime,
+notifications/tray, screencopy at 1× and 1.25×, supervised session crash
+recovery and window operations, cross-app theme sync, XDG Settings/file
+request frontend, XWayland mapping/focus/teardown, lock protocol probe,
+synthetic PAM success/denial/cancel/unknown, official Polkit helper with a
+denying mock authority, private PipeWire frame/revoke and AT-SPI actions.
+
+The encrypted GNOME Keyring fixture now passes. The test maps the ordinary
+caller UID, mounts a fresh private tmpfs with namespace-only capabilities,
+then drops every capability and sets no-new-privileges before starting the
+daemon. Synthetic login-token store, encrypted backing-file check, fresh
+login unlock, retrieve and clear passed. It proves the provider fixture,
+not production PAM login or real user keyring auto-unlock.
+
+Use `./scripts/check --all` for mapped and standalone Rust projects,
+`./scripts/check --integration` for the isolated desktop fixtures (build
+the local application binaries first), and `./scripts/native-desktop --build`
+for the separately staged DRM/XWayland binary. Missing optional system
+dependencies or fixture errors are reported rather than silently skipped.
+No host session, package installation, physical disk or credentials changed.
+Continue with disposable VM boot/install and first daily-use sessions;
+physical display hotplug, suspend/resume, native login/secure locking,
+actual audio/gaming and public screen-sharing consent remain acceptance
+gates. Keep HDR separate until these are reliable.
+
 ## 2026-12-29 · Everyday Spool Git workflows
 
 Spool and bd-git now support reviewed fetch/pull/push, cached upstream and
@@ -364,7 +398,8 @@ revocation/denial passed. Public ScreenCast is deliberately unavailable until
 trusted native consent, lock/source authorization and restricted per-app
 remote exist. Secure production login, native presented lock, real policy
 authorization, encrypted keyring and idle/suspend lock remain acceptance
-gates, with the earlier keyring capability-dropping restriction unresolved.
+gates. The isolated provider-level keyring test was subsequently fixed and
+passed (see the latest stability checkpoint).
 
 Shared bd-gui now has visible/focusable controls, disabled/toggled semantics
 and grapheme-aware composition/cancellation. Actual private AT-SPI client
@@ -453,8 +488,9 @@ unique-authority identity and fail-closed acknowledgement, and native
 private GPUI rendering. Never real password entry, helper/PAM authority
 registration or privilege grant. The synthetic GNOME Keyring login-token
 smoke failed before service startup at the executor's capability-dropping
-restriction; no real PAM configuration, actual keyring, credentials or
-Secret Service state was accessed. Production login/keyring, secure lock,
+restriction in that earlier run; the latest checkpoint resolves the
+fixture issue. No real PAM configuration, user's keyring, credentials or
+host Secret Service state was accessed. Production login/keyring, secure lock,
 native power and presentation, and actual screen-sharing remain explicit
 [desktop plumbing acceptance gates](docs/desktop-plumbing.md).
 
