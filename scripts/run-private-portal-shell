@@ -1,0 +1,79 @@
+#!/bin/sh
+# Only for an explicitly opted-in Baby Dragon nested session on its private
+# bus. Never register a host portal or change the host's portal preferences.
+set -eu
+[ "$#" -ge 3 ] || { echo "Missing portal shell components" >&2; exit 2; }
+desktop=$1 backend=$2 assets=$3
+shift 3
+runtime=${XDG_RUNTIME_DIR:?}
+bus=${BD_PRIVATE_BUS:-}
+case "$runtime" in /*) ;; *) exit 2 ;; esac
+[ -n "$bus" ] && [ "${DBUS_SESSION_BUS_ADDRESS:-}" = "unix:path=$bus" ] &&
+    [ -S "$bus" ] && [ "$(realpath "$runtime")" = "$runtime" ] || {
+    echo "Portal requires the Baby Dragon private session bus." >&2; exit 2;
+}
+case "$bus" in "$runtime"/bd-session.*/bus) ;; *) echo "Unexpected private bus path" >&2; exit 2;; esac
+case "${WAYLAND_DISPLAY:-}" in bd-dragon-[1-9]|bd-dragon-[12][0-9]|bd-dragon-3[01]) ;; *) echo "Portal requires a Baby Dragon Wayland session" >&2; exit 2;; esac
+[ -z "${WAYLAND_SOCKET:-}" ] && [ -S "$runtime/$WAYLAND_DISPLAY" ] || exit 2
+for executable in "$desktop" "$backend" /usr/lib/xdg-desktop-portal /usr/lib/xdg-permission-store; do
+    [ -x "$executable" ] || { echo "Missing portal session component: $executable" >&2; exit 2; }
+done
+command -v gdbus >/dev/null || { echo "gdbus required for private portal readiness" >&2; exit 2; }
+tmp=$(mktemp -d "$runtime/bd-portal.XXXXXX")
+permission_pid= backend_pid= frontend_pid= desktop_pid=
+owns_child() {
+    [ "$(awk '/^PPid:/ {print $2}' "/proc/$1/status" 2>/dev/null || true)" = "$$" ]
+}
+stop_child() {
+    [ -n "$1" ] || return 0
+    if owns_child "$1"; then
+        kill -TERM "$1" 2>/dev/null || true
+        i=0
+        while owns_child "$1" && [ "$(awk '/^State:/ {print $2}' "/proc/$1/status" 2>/dev/null || true)" != Z ]; do
+            i=$((i+1))
+            [ "$i" -lt 20 ] || break
+            sleep .05
+        done
+        if owns_child "$1" && [ "$(awk '/^State:/ {print $2}' "/proc/$1/status" 2>/dev/null || true)" != Z ]; then
+            kill -KILL "$1" 2>/dev/null || true
+        fi
+    fi
+    wait "$1" 2>/dev/null || true
+}
+cleanup() {
+    stop_child "$desktop_pid"
+    stop_child "$frontend_pid"
+    stop_child "$backend_pid"
+    stop_child "$permission_pid"
+    rm -rf -- "$tmp"
+}
+trap cleanup EXIT
+trap 'exit 130' INT
+trap 'exit 143' TERM HUP
+mkdir -p "$tmp/config/xdg-desktop-portal" "$tmp/cache" "$tmp/data" "$tmp/portals"
+cp -- "$assets/babydragon.portal" "$tmp/portals/"
+cp -- "$assets/baby-dragon-portals.conf" "$tmp/config/xdg-desktop-portal/portals.conf"
+# Portal frontend and permission store use a per-session synthetic XDG store,
+# not the host portal's persistent defaults or document exports.
+GSYSTEM="unix:path=$tmp/no-system-bus"
+env -u BD_CONTROL_TOKEN -u BD_CONTROL_SOCKET -u DISPLAY -u WAYLAND_SOCKET \
+    DBUS_SYSTEM_BUS_ADDRESS="$GSYSTEM" XDG_CONFIG_HOME="$tmp/config" XDG_DATA_HOME="$tmp/data" XDG_CACHE_HOME="$tmp/cache" \
+    /usr/lib/xdg-permission-store &
+permission_pid=$!
+env -u BD_CONTROL_TOKEN -u BD_CONTROL_SOCKET -u DISPLAY -u WAYLAND_SOCKET \
+    DBUS_SYSTEM_BUS_ADDRESS="$GSYSTEM" "$backend" --private-bus &
+backend_pid=$!
+env -u BD_CONTROL_TOKEN -u BD_CONTROL_SOCKET gdbus wait --session --timeout=10 org.freedesktop.impl.portal.desktop.babydragon
+env -u BD_CONTROL_TOKEN -u BD_CONTROL_SOCKET gdbus wait --session --timeout=8 org.freedesktop.impl.portal.PermissionStore
+env -u BD_CONTROL_TOKEN -u BD_CONTROL_SOCKET -u DISPLAY -u WAYLAND_SOCKET \
+    DBUS_SYSTEM_BUS_ADDRESS="$GSYSTEM" XDG_CONFIG_HOME="$tmp/config" XDG_DATA_HOME="$tmp/data" XDG_CACHE_HOME="$tmp/cache" \
+    XDG_DESKTOP_PORTAL_DIR="$tmp/portals" XDG_CURRENT_DESKTOP=BabyDragon /usr/lib/xdg-desktop-portal &
+frontend_pid=$!
+env -u BD_CONTROL_TOKEN -u BD_CONTROL_SOCKET gdbus wait --session --timeout=10 org.freedesktop.portal.Desktop
+# Only the cooperating desktop receives the compositor's shell capability.
+"$desktop" "$@" &
+desktop_pid=$!
+rc=0
+wait "$desktop_pid" || rc=$?
+desktop_pid=
+exit "$rc"

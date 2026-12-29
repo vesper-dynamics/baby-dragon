@@ -18,4 +18,6 @@ For focused validation, use State::role. Check editor and emphasis overrides in 
 
 The optional settings feature owns the shared palette and optional bounded UI font scale (80–150%) at
 `~/.config/baby-dragon/settings.json` (honors XDG_CONFIG_HOME). Explicit locked
-atomic writes preserve other JSON fields; invalid settings never reset the app. Legacy palette-only documents remain valid.
+atomic writes preserve other JSON fields; invalid settings never reset the app. Legacy palette-only documents remain valid. Reviewed wallpaper stores an absolute
+local file identity and dimensions, or explicit Default; a stale/replaced file
+is rejected and the renderer falls back rather than trusting the path.

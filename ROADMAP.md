@@ -81,3 +81,15 @@ inventing unrelated branding. Do not replace existing icons or the mascot.
 7. First application consumers: bd-files (initial implemented) and bd-monitor
    with shared virtual rows. Files mutations and process termination must be explicit, never
    automatic. Verify targets before applying.
+
+
+## Day-one desktop plumbing (next phases)
+
+See [desktop plumbing](docs/desktop-plumbing.md) for protocol and security
+acceptance boundaries. Add pointer constraints and relative motion, focus-safe
+activation, idle notification/inhibition, portal Settings and file chooser,
+private Polkit agent protocol foundations, reviewed wallpaper and OSD. Continue
+with real trusted authentication/keyring, secure automatic lock/DPMS and
+suspend, actual PipeWire ScreenCast consent/stream lifecycle, multi-output
+fractional scaling and verified asynchronous presentation. Do not advertise
+untested capabilities or enable anything on the host Plasma session.

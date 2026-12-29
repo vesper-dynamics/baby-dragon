@@ -11,7 +11,9 @@ Start in `bd-settings/src/lib.rs`, `bd-settings/src/model.rs`,
 `(cd bd-settings && ./scripts/check)`. Five real GPUI fixture pages have
 mapped in private Wayland, with synthetic adapter mutations only.
 
-Appearance applies the bounded shared font scale and palettes. Shortcut edits
+Appearance applies the bounded shared font scale and palettes. Wallpaper
+preview accepts a reviewed local PNG/JPEG/WebP with exact identity; Apply or
+Default explicitly updates the shared preference. Shortcut edits
 query the owning compositor schema, validate a complete reviewed draft, reject
 stale writes, and take effect at next Baby Dragon session start. Workspace,
 media and recovery bindings are fixed.

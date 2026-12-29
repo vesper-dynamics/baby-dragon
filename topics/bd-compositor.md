@@ -17,3 +17,13 @@ media or VT recovery paths. The Control Center saves a reviewed complete map;
 a new session applies it. The private ext-session-lock fixture verifies
 simulated presentation/abandonment, but runtime advertisement is disabled
 until real host blank-frame presentation and authentication are proven.
+
+Native pointer constraints/relative input use true libinput deltas;
+absolute-only nested Winit does not advertise them. XDG activation checks
+seat, recent legitimate input, focused source, one-shot expiry and workspace.
+Idle notify v1/v2 and mapped visible inhibitors are independent of lock,
+DPMS or suspend, which remain gated. Nested `--scale` accepts bounded
+1–3 rational 120ths, verifies viewport/logical geometry/physical capture;
+native scaling, scaled XWayland, mixed outputs and async tearing are not
+verified. Run `(cd bd-compositor && ./scripts/scale-smoke)` for physical/logical output and panel reserve in a private virtual compositor. Layer rendering uses mapped geometry and Overlay remains above
+fullscreen; Top/background do not.

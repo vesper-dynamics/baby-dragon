@@ -1,0 +1,63 @@
+#!/usr/bin/env bash
+# Exercise the installed freedesktop frontend against bd-portal only in
+# a disposable Wayland/session-bus environment. No service registration,
+# portal selection change, real user's files, physical display or system bus.
+set -euo pipefail
+root=$(cd "$(dirname "$0")/../.." && pwd)
+if [[ "${1:-}" != --isolated ]]; then
+    scale=
+    if [[ $# != 0 ]]; then
+        [[ $# == 2 && "$1" == --scale && -n "$2" ]] || { echo "Usage: portal-frontend-smoke [--scale FACTOR]" >&2; exit 2; }
+        scale=$2
+    fi
+    for tool in kwin_wayland unshare timeout python3 gdbus; do command -v "$tool" >/dev/null || exit 2; done
+    for executable in "$root/bd-compositor/target/debug/bd-compositor" "$root/bd-portal/target/debug/xdg-desktop-portal-babydragon" "$root/bd-desktop/target/debug/bd-desktop" /usr/lib/xdg-desktop-portal /usr/lib/xdg-permission-store; do
+        test -x "$executable" || { echo "Missing $executable" >&2; exit 2; }
+    done
+    python3 -c 'from gi.repository import Gio, GLib'
+    mkdir -p "$root/baby-dragon/target"
+    logs=$(mktemp -d "$root/baby-dragon/target/portal-frontend-smoke.XXXXXX")
+    echo "Private portal smoke logs: $logs"
+    exec unshare --user --map-root-user --mount --net --pid --fork --kill-child --mount-proc --propagation private bash -c '
+        set -e
+        mount -t tmpfs -o mode=1777,size=256M tmpfs /tmp
+        mkdir -m1777 /tmp/.X11-unix
+        exec "$1/scripts/portal-frontend-smoke" --isolated "$2" "$3"
+    ' bash "$root/baby-dragon" "$logs" "$scale"
+fi
+test "$$" = 1 && test "$(id -u)" = 0 && test "$(stat -f -c %T /tmp)" = tmpfs
+test ! -e /tmp/.X0-lock
+logs=$2
+scale=$3
+tmp=$(mktemp -d /tmp/bd-portal-front.XXXXXX)
+mkdir -p "$tmp"/{home,run,cache,data,config/baby-dragon}
+chmod 700 "$tmp/run"
+printf '{"theme":"vesper"}\n' > "$tmp/config/baby-dragon/settings.json"
+printf 'synthetic portal file\n' > "$tmp/home/fixture.txt"
+cat >"$tmp/run.sh" <<'INNER'
+set -euo pipefail
+kwin_wayland --virtual --no-lockscreen --no-global-shortcuts --no-kactivities --socket bd-host --width 1280 --height 800 >"$LOGS/host.log" 2>&1 &
+host=$!
+for _ in $(seq 1 100); do [[ -S "$XDG_RUNTIME_DIR/bd-host" ]] && break; kill -0 "$host"; sleep .1; done
+test -S "$XDG_RUNTIME_DIR/bd-host"
+scale_args=()
+[[ -z "$SCALE_FACTOR" ]] || scale_args=(--scale "$SCALE_FACTOR")
+WAYLAND_DISPLAY=bd-host "$COMP" --nested "${scale_args[@]}" --shell-program "$PORTAL_SHELL" \
+    --shell-arg "$DESKTOP" --shell-arg "$PORTAL" --shell-arg "$ASSETS" \
+    --shell-arg --panel --shell-arg --reserve --shell-arg --live-tasks >"$LOGS/comp.log" 2>&1 &
+comp=$!
+for _ in $(seq 1 100); do [[ -S "$XDG_RUNTIME_DIR/bd-dragon-1" ]] && break; kill -0 "$comp"; sleep .1; done
+test -S "$XDG_RUNTIME_DIR/bd-dragon-1"
+export WAYLAND_DISPLAY=bd-dragon-1
+python3 "$CHECK"
+kill -0 "$comp"
+test "$(cat "$HOME/fixture.txt")" = "synthetic portal file"
+INNER
+env -i PATH=/usr/bin:/bin USER=fixture HOME="$tmp/home" XDG_RUNTIME_DIR="$tmp/run" \
+    XDG_CONFIG_HOME="$tmp/config" XDG_CACHE_HOME="$tmp/cache" XDG_DATA_HOME="$tmp/data" XDG_DATA_DIRS="$tmp/data:/usr/share" \
+    XDG_CURRENT_DESKTOP=BabyDragon XDG_SESSION_DESKTOP=baby-dragon XDG_SESSION_TYPE=wayland SCALE_FACTOR="$scale" \
+    DBUS_SYSTEM_BUS_ADDRESS="unix:path=$tmp/no-system-bus" LIBGL_ALWAYS_SOFTWARE=1 QT_QPA_PLATFORM=offscreen LOGS="$logs" \
+    COMP="$root/bd-compositor/target/debug/bd-compositor" PORTAL="$root/bd-portal/target/debug/xdg-desktop-portal-babydragon" \
+    DESKTOP="$root/bd-desktop/target/debug/bd-desktop" PORTAL_SHELL="$root/baby-dragon/scripts/run-private-portal-shell" \
+    ASSETS="$root/bd-portal/assets" CHECK="$root/baby-dragon/scripts/portal-frontend-check.py" \
+    timeout -k 2s 45s "$root/baby-dragon/scripts/private-bus" bash "$tmp/run.sh"

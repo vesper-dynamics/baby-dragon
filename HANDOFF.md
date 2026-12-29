@@ -2,6 +2,85 @@
 
 **Development only.** [revisions.toml](revisions.toml) pins the sibling repositories.
 
+## 2026-12-29 · Day-one desktop plumbing
+
+Thirty sibling projects are pinned in the integration map; all 35 topics and 22 map tests pass.
+After the new compositor and shell commits, re-ran the actual nested-suite
+launcher/task lifecycle, desktop panel, default screencopy, shared live
+theme, notification/tray and 1.25× portal frontend smokes successfully.
+
+Native pointer constraints and relative-pointer are connected to the real
+libinput input route. Independent private clients verified accelerated and
+unaccelerated deltas, absolute suppression while locked, warp hint,
+confinement, persistent/one-shot lifetimes and focus/visibility revocation.
+Winit's absolute-only nested backend deliberately advertises neither
+pointer extension; native device/game behavior remains physically untested.
+XDG activation in both backends validates focused originating surface,
+seat/input serial, bounded one-use expiry, first-map permission, and
+workspace/grab restrictions. It is not an unrestricted focus-stealing API.
+
+Idle notifier v1/v2 and idle-inhibit now have bounded subscriptions and
+visible, mapped-surface inhibitor accounting (including hidden, minimized,
+fully occluded and disconnected surfaces). Actual independent-client
+notifications, inactivity, duplicate inhibitor and cleanup pass. v2
+input-idle behavior is distinct from ordinary inhibited idle. DPMS,
+suspend and automatic lock still require verified real lock presentation,
+authentication and native device lifecycle; none are enabled.
+
+Single-output nested `--scale DECIMAL` accepts 1–3× in steps of 1/120.
+The actual compositor viewport/fractional-scale implementation distinguishes
+logical placement/input and physical rendering/capture. Real isolated
+1.25× smoke verified preferred scale 150, exact 100×75 physical crop from
+80×60 logical geometry, colors/cursor, and 44 logical px panel reservation.
+Layer render origins now follow the mapped layer geometry rather than
+the surface bounding-box origin; fullscreen keeps its Overlay but suppresses
+the Top/background panel layers. Physical native scale, multiple outputs,
+scaled XWayland and asynchronous tearing presentation are not supported.
+
+Wallpaper is a reviewed shared bd-theme preference (bounded, exact local
+PNG/JPEG/WebP file identity or Default); bd-settings renders a preview and
+applies explicitly. Desktop verifies the saved identity, fits the image
+with dim/blur cover margins, reacts to changes, and falls back if replaced.
+Private visual smoke checked real image replacement/revocation, workspace
+and volume OSD bottom-center pixel placement and expiry. Default routed
+volume feedback is read-only. Explicit session audio controls use checked
+current default sink identity and bounded changes for deliberate hardware
+keys, with post-action state confirmation in isolated mock tests; never
+a silent host audio mutation. Mock exact node and serial recheck proved
+unmute and 73→78% bounded volume change, ambiguous serial refusal and matching
+confirmed panel/OSD feedback. The independent wpctl invocations are not
+an atomic compare-and-swap across changes to the PipeWire graph.
+The compositor's final strict default/DRM suite passed 41/46 unit/protocol
+and two headless CLI tests each (one optional lock probe ignored), and the
+desktop's final strict check passed 32 tests plus both actual private
+appearance smokes. Shared theme and Settings checks passed 14 and eight
+tests respectively, with six headless Settings pages and private wallpaper
+selection rendering.
+
+New [bd-portal](../bd-portal/README.md) backend and
+[bd-polkit](../bd-polkit/README.md) prompt fixture are pinned. Portal
+Settings and FileChooser offer bounded reviewed local choices, exact
+private request ownership/cancel lifecycle, and no file writes. Real native
+chooser window mapped, outsider Close denied, owner cancellation removed
+the request and closed the window. The installed freedesktop frontend
+passed Read/ReadAll/SettingChanged and actual OpenFile/Close through the
+private shell wrapper at default and 1.25× nested scale. Use
+`./scripts/nested-suite shared bottom --portal` after building the apps.
+This opt-in starts a private backend, frontend and temporary permission
+store; no host portal registration, chooser approval or sandbox export was
+performed. ScreenCast/RemoteDesktop are not advertised without real
+consent, capture and PipeWire transport.
+
+Polkit has genuine typed mock D-Bus registration, request, cancel, timeout,
+unique-authority identity and fail-closed acknowledgement, and native
+private GPUI rendering. Never real password entry, helper/PAM authority
+registration or privilege grant. The synthetic GNOME Keyring login-token
+smoke failed before service startup at the executor's capability-dropping
+restriction; no real PAM configuration, actual keyring, credentials or
+Secret Service state was accessed. Production login/keyring, secure lock,
+native power and presentation, and actual screen-sharing remain explicit
+[desktop plumbing acceptance gates](docs/desktop-plumbing.md).
+
 ## 2026-12-28 · Applications, shared preferences and integration audit
 
 Five repositories are now in the pinned suite: Viewer, Settings, Notes,

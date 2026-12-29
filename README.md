@@ -25,9 +25,10 @@ Each repository gives contributors a narrow starting point in `AGENTS.md`, expli
 | Try | Current status |
 | --- | --- |
 | `./scripts/nested-desktop shared bottom` | Real desktop shell, tested in an isolated virtual Wayland host. |
-| `./scripts/nested-suite shared bottom` | Make all previously built sibling apps available to the nested launcher without installing them. |
+| `./scripts/nested-suite shared bottom` | Make all previously built sibling apps available to the nested launcher without installing them. Optional `--portal` starts a private portal frontend/backend (Settings and FileChooser only); `--scale 1.25` requests single-output fractional scale in nested mode. |
 | `./scripts/nested-suite-smoke` | Private graphical suite integration fixture (requires built apps and virtual KWin). |
 | `./scripts/native-desktop --build` then `--run` from a spare text VT | Direct hardware backend compiled; real rendering, input and VT recovery still need physical verification. |
+| [Day-one desktop plumbing](docs/desktop-plumbing.md) | Protocol scope, private desktop service integration, and security/presentation acceptance gates. |
 | [Live image profile](docs/live-image.md) | Experimental Archiso staging and VM-first boot plan; image build/boot not yet verified. |
 | [Release-ready archives](docs/release-packages.md) | Independent five-app PKGBUILDs, checksummed development tarballs; no automatic release. |
 | [Arch split packages](docs/arch-packages.md) | Build versioned packages for the native desktop and eleven standalone apps from pinned commits; no installation required. |
@@ -96,6 +97,8 @@ For a change spanning applications, read one workflow. [Shell submission](topics
 | [bd-viewer](https://github.com/vesper-dynamics/bd-viewer) | Local images, PDF pages, fit/zoom/pan, EXIF and explicitly captured screenshots. | [src/lib.rs](https://github.com/vesper-dynamics/bd-viewer/blob/main/src/lib.rs) |
 | [bd-settings](https://github.com/vesper-dynamics/bd-settings) | Control Center with shared appearance and reviewed service controls. | [src/lib.rs](https://github.com/vesper-dynamics/bd-settings/blob/main/src/lib.rs) |
 | [bd-notes](https://github.com/vesper-dynamics/bd-notes) | Plain-folder Markdown notes, shared editor, search, tags and backlinks. | [src/lib.rs](https://github.com/vesper-dynamics/bd-notes/blob/main/src/lib.rs) |
+| [bd-portal](https://github.com/vesper-dynamics/bd-portal) | Private XDG Desktop Portal Settings and native file chooser backend. | [src/lib.rs](https://github.com/vesper-dynamics/bd-portal/blob/main/src/lib.rs) |
+| [bd-polkit](https://github.com/vesper-dynamics/bd-polkit) | Native Polkit prompt and mock authority protocol fixture, with no production authorization. | [src/lib.rs](https://github.com/vesper-dynamics/bd-polkit/blob/main/src/lib.rs) |
 | [bd-lock](https://github.com/vesper-dynamics/bd-lock) | Development-only session-lock protocol probe; no real authentication or live lock. | [src/main.rs](https://github.com/vesper-dynamics/bd-lock/blob/main/src/main.rs) |
 | [bd-greeter](https://github.com/vesper-dynamics/bd-greeter) | Native login design and isolated greetd protocol development fixture (not real authentication). | [src/lib.rs](https://github.com/vesper-dynamics/bd-greeter/blob/main/src/lib.rs) |
 | [bd-fetch](https://github.com/vesper-dynamics/bd-fetch) | Fast theme-aware system and hardware snapshots, including AMD GPU telemetry and structured JSON. | [src/lib.rs](https://github.com/vesper-dynamics/bd-fetch/blob/main/src/lib.rs) |

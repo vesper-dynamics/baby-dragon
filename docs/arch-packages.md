@@ -82,7 +82,9 @@ new snapshot for upgrades; never mix compositor and shell package versions.
 For the five independent app PKGBUILDs and GitHub Release-ready tarballs, see
 [release packages](release-packages.md). The lock client and greeter remain
 separate development fixtures, not installed or advertised as real login
-components by the desktop package set.
+components by the desktop package set. The new private portal backend and
+Polkit fixture remain source-development components; no installed portal
+selection, authentication service or other system integration is added.
 
 For a disposable live image instead of an installed session, see the
 [Archiso profile](live-image.md).

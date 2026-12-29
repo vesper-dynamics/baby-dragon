@@ -1,0 +1,63 @@
+#!/usr/bin/env bash
+# Test GNOME Keyring's actual login-token/Secret Service plumbing with synthetic
+# data only; not a real PAM login, never a live user's keyring.
+set -euo pipefail
+root=$(cd "$(dirname "$0")/.." && pwd)
+if [[ "${1:-}" != --isolated ]]; then
+    [[ $# == 0 ]] || { echo "Usage: keyring-smoke" >&2; exit 2; }
+    for tool in gnome-keyring-daemon secret-tool gdbus timeout unshare; do
+        command -v "$tool" >/dev/null || { echo "Missing fixture dependency: $tool" >&2; exit 2; }
+    done
+    exec unshare --user --map-root-user --mount --net --pid --fork --kill-child --mount-proc --propagation private bash -c '
+        set -e
+        mount -t tmpfs -o mode=1777,size=128M tmpfs /tmp
+        exec "$1/scripts/keyring-smoke" --isolated
+    ' bash "$root"
+fi
+test "$$" = 1 && test "$(id -u)" = 0 && test "$(stat -f -c %T /tmp)" = tmpfs
+tmp=$(mktemp -d /tmp/bd-keyring-smoke.XXXXXX)
+mkdir -p "$tmp"/{home,run,cache,data,config,control}
+chmod 700 "$tmp/run" "$tmp/control"
+cat >"$tmp/test.sh" <<'INNER'
+set -euo pipefail
+# Literal non-sensitive test values. No user's password or real secret is used.
+token='baby-dragon-synthetic-login-token'
+fixture='baby-dragon-synthetic-secret-value'
+daemon=
+cleanup(){ if [[ -n "$daemon" ]]; then kill -TERM "$daemon" 2>/dev/null || true; wait "$daemon" 2>/dev/null || true; fi; }
+trap cleanup EXIT
+start() {
+    printf '%s' "$token" | gnome-keyring-daemon --login --foreground --control-directory "$GNOME_KEYRING_CONTROL" >"$TMPROOT/login.log" 2>&1 &
+    daemon=$!
+    for _ in $(seq 1 100); do
+        [[ -S "$GNOME_KEYRING_CONTROL/control" ]] && break
+        kill -0 "$daemon" 2>/dev/null || { echo "Private login-token process exited"; cat "$TMPROOT/login.log"; exit 1; }
+        sleep .1
+    done
+    test -S "$GNOME_KEYRING_CONTROL/control"
+    gnome-keyring-daemon --start --components=secrets --control-directory "$GNOME_KEYRING_CONTROL" >"$TMPROOT/start.log" 2>&1
+    gdbus wait --session --timeout=8 org.freedesktop.secrets
+}
+start
+printf '%s' "$fixture" | secret-tool store --label='Baby Dragon synthetic fixture' bd-test id-1
+test "$(secret-tool lookup bd-test id-1)" = "$fixture"
+# Confirm the selected synthetic keyring was stored and not plaintext.
+[[ -d "$XDG_DATA_HOME/keyrings" ]]
+find "$XDG_DATA_HOME/keyrings" -type f | grep -q .
+if grep -aRFq -- "$fixture" "$XDG_DATA_HOME/keyrings"; then
+    echo "Synthetic keyring stored plaintext unexpectedly" >&2; exit 1
+fi
+echo 'PASS private Secret Service store/lookup with login token and fixture value absent from backing file bytes'
+cleanup; daemon=
+# A fresh login process unlocks the same disposable keyring via the same
+# synthetic token, without a UI prompt or an unencrypted passwordless keyring.
+start
+test "$(secret-tool lookup bd-test id-1)" = "$fixture"
+secret-tool clear bd-test id-1
+test -z "$(secret-tool lookup bd-test id-1 || true)"
+echo 'PASS separate synthetic login unlock/retrieve/clear'
+INNER
+env -i PATH=/usr/bin:/bin USER=fixture HOME="$tmp/home" XDG_RUNTIME_DIR="$tmp/run" XDG_CONFIG_HOME="$tmp/config" \
+    XDG_CACHE_HOME="$tmp/cache" XDG_DATA_HOME="$tmp/data" DBUS_SYSTEM_BUS_ADDRESS="unix:path=$tmp/no-system-bus" \
+    GNOME_KEYRING_CONTROL="$tmp/control" TMPROOT="$tmp" \
+    timeout -k 2s 35s "$root/scripts/private-bus" bash "$tmp/test.sh"

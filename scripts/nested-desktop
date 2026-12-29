@@ -2,51 +2,68 @@
 # Explicitly launch a normal nested window, not a replacement login session.
 set -eu
 root=$(cd "$(dirname "$0")/../.." && pwd)
-if [ "${1:-}" = "--help" ] || [ "$#" -gt 5 ]; then
-    echo "Usage: nested-desktop [THEME] [top|bottom] [--audio-controls] [--screencopy] [--xwayland]"
+if [ "${1:-}" = "--help" ]; then
+    echo "Usage: nested-desktop [THEME] [top|bottom] [--audio-controls] [--screencopy] [--xwayland] [--portal] [--scale FACTOR]"
     exit 0
 fi
 theme=${1:-shared}
 edge=${2:-top}
+[ "$#" -eq 0 ] || shift
+[ "$#" -eq 0 ] || shift
 case "$edge" in top|bottom) ;; *) echo "Panel edge must be top or bottom" >&2; exit 2;; esac
-audio= capture= xwayland=
-for option in "${3:-}" "${4:-}" "${5:-}"; do
+audio= capture= xwayland= portal= scale=
+while [ "$#" -gt 0 ]; do
+    option=$1
+    shift
     case "$option" in
-        "") ;;
         --audio-controls) [ -z "$audio" ] || exit 2; audio=$option ;;
         --screencopy) [ -z "$capture" ] || exit 2; capture=$option ;;
         --xwayland) [ -z "$xwayland" ] || exit 2; xwayland=$option ;;
+        --portal) [ -z "$portal" ] || exit 2; portal=$option ;;
+        --scale)
+            [ -z "$scale" ] && [ "$#" -gt 0 ] && [ -n "$1" ] || { echo "Specify one scale value" >&2; exit 2; }
+            scale=$1; shift ;;
         *) echo "Unknown option: $option" >&2; exit 2 ;;
     esac
 done
 case "$theme" in shared|vesper|obsidian|dawn|aurora|ember|matrix|ocean|forest|rose|solar|arctic|midnight) ;; *) echo "Unknown theme" >&2; exit 2;; esac
 command -v foot >/dev/null || { echo "Install foot or use the explicit compositor options for another terminal" >&2; exit 2; }
 if [ -n "$xwayland" ]; then
-    (cd "$root/bd-compositor" && cargo build --locked --features xwayland)
+    (cd "$root/bd-compositor" && CARGO_TARGET_DIR="$root/bd-compositor/target" cargo build --locked --features xwayland)
 else
-    (cd "$root/bd-compositor" && cargo build --locked)
+    (cd "$root/bd-compositor" && CARGO_TARGET_DIR="$root/bd-compositor/target" cargo build --locked)
 fi
-(cd "$root/bd-desktop" && cargo build --locked)
+(cd "$root/bd-desktop" && CARGO_TARGET_DIR="$root/bd-desktop/target" cargo build --locked)
 desktop="$root/bd-desktop/target/debug/bd-desktop"
+shell=$desktop
 set --
-[ "$theme" = shared ] || set -- --shell-arg --theme --shell-arg "$theme"
+if [ -n "$portal" ]; then
+    (cd "$root/bd-portal" && CARGO_TARGET_DIR="$root/bd-portal/target" cargo build --locked)
+    backend="$root/bd-portal/target/debug/xdg-desktop-portal-babydragon"
+    [ -x "$backend" ] || { echo "Build bd-portal before using --portal" >&2; exit 2; }
+    shell="$root/baby-dragon/scripts/run-private-portal-shell"
+    export XDG_CURRENT_DESKTOP=BabyDragon GTK_USE_PORTAL=1
+    set -- --shell-arg "$desktop" --shell-arg "$backend" --shell-arg "$root/bd-portal/assets"
+fi
+[ "$theme" = shared ] || set -- "$@" --shell-arg --theme --shell-arg "$theme"
 [ -z "$audio" ] || set -- "$@" --shell-arg --audio-controls
 [ -z "$capture" ] || set -- "$@" --screencopy on
 [ -z "$xwayland" ] || set -- "$@" --xwayland on
+[ -z "$scale" ] || set -- "$@" --scale "$scale"
 # Apply only the shared shortcuts explicitly saved by the user, on session start.
 config=${XDG_CONFIG_HOME:-}
 case "$config" in
-        /*) ;;
-        *) case "${HOME:-}" in /*) config=$HOME/.config ;; *) config= ;; esac ;;
-    esac
+    /*) ;;
+    *) case "${HOME:-}" in /*) config=$HOME/.config ;; *) config= ;; esac ;;
+esac
 case "$config" in
     /*) keymap=$config/baby-dragon/shortcuts.json
         if [ -e "$keymap" ] || [ -L "$keymap" ]; then set -- "$@" --shortcuts "$keymap"; fi ;;
 esac
 exec "$root/baby-dragon/scripts/private-bus" "$root/bd-compositor/target/debug/bd-compositor" --nested \
-    --media-keys on --shell-program "$desktop" --shell-arg --panel --shell-arg --reserve --shell-arg --live-tasks \
+    --media-keys on --shell-program "$shell" "$@" --shell-arg --panel --shell-arg --reserve --shell-arg --live-tasks \
     --shell-arg --background --shell-arg --notifications --shell-arg --tray \
-    --shell-arg --panel-edge --shell-arg "$edge" --shell-arg --system-status --shell-arg --media-controls "$@" \
+    --shell-arg --panel-edge --shell-arg "$edge" --shell-arg --system-status --shell-arg --media-controls \
     --shell-arg --terminal-program --shell-arg foot \
     --launcher-program "$desktop" --launcher-arg --launcher \
     --launcher-arg --terminal-program --launcher-arg foot --terminal-program foot
