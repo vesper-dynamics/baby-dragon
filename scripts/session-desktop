@@ -1,0 +1,54 @@
+#!/usr/bin/env python3
+"""Explicit supervised nested development session. Does not touch the host login."""
+from pathlib import Path
+import argparse
+import os
+import sys
+
+from session.state import APPS, inspect
+from session.supervisor import Supervisor
+
+HERE = Path(__file__).resolve().parent
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--state", type=Path, help="explicit absolute private checkpoint file")
+    parser.add_argument("--list-restore", action="store_true", help="only read the existing checkpoint")
+    parser.add_argument("--restore", action="append", choices=sorted(APPS), default=[],
+                        help="explicitly restore one recorded application; repeat for multiple")
+    parser.add_argument("--theme", default="shared", choices="shared vesper obsidian dawn aurora ember matrix ocean forest rose solar arctic midnight".split())
+    parser.add_argument("--edge", choices=("top", "bottom"), default="bottom")
+    parser.add_argument("--scale", help="explicit compositor nested output scale")
+    parser.add_argument("--input-profile", type=Path, help="explicit absolute session-local compositor input profile")
+    parser.add_argument("--portal", action="store_true", help="explicit private portal frontend/backend")
+    parser.add_argument("--inner", action="store_true", help=argparse.SUPPRESS)
+    args = parser.parse_args()
+    if args.list_restore:
+        if not args.state or args.restore or args.inner:
+            parser.error("--list-restore requires --state alone")
+        apps, status = inspect(args.state)
+        print(f"Previous checkpoint: {status}")
+        for app in sorted(apps):
+            print(f"  {app}")
+        print("Nothing restores automatically. Choose --restore APP explicitly.")
+        return 0
+    if args.input_profile is not None and not args.input_profile.is_absolute():
+        parser.error("--input-profile requires an absolute path")
+    if args.scale is not None and not args.scale:
+        parser.error("--scale must not be empty")
+    if args.restore and not args.state:
+        parser.error("--restore requires --state")
+    if not args.inner:
+        # Do not pass the inherited host session bus to application launches.
+        os.execv(str(HERE / "private-bus"),
+                 [str(HERE / "private-bus"), str(Path(__file__).resolve()), "--inner", *sys.argv[1:]])
+    return Supervisor(HERE, args).run()
+
+
+if __name__ == "__main__":
+    try:
+        raise SystemExit(main())
+    except (OSError, ValueError, RuntimeError) as exc:
+        print(f"Session refused: {exc}", file=sys.stderr)
+        raise SystemExit(2)

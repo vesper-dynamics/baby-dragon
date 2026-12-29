@@ -1,0 +1,22 @@
+#!/usr/bin/env python3
+"""Compositor-owned direct shell child reports its actual private Wayland display."""
+import os
+from pathlib import Path
+import socket
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from session.protocol import capture_shell, read_message, send
+
+with socket.socket(socket.AF_UNIX) as conn:
+    conn.settimeout(5)
+    conn.connect(os.environ["BD_SESSION_SOCKET"])
+    send(conn, {"action": "shell-ready", "cookie": os.environ["BD_SESSION_COOKIE"], **capture_shell()})
+    result = read_message(conn)
+    if result.get("ok") is not True:
+        sys.exit(2)
+    # Remain the exact compositor-owned shell bootstrap until the supervisor
+    # closes the connection or the compositor reaps it.
+    conn.settimeout(None)
+    while conn.recv(128):
+        pass

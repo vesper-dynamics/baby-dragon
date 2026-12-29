@@ -1,0 +1,54 @@
+#!/usr/bin/env python3
+"""Managed app shim or explicit bd-session status/restore/logout command."""
+import argparse
+from pathlib import Path
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from session.protocol import client
+from session.state import APPS
+
+
+def main():
+    name = Path(sys.argv[0]).name
+    if name in APPS:
+        reply = client("launch", app=name, args=sys.argv[1:])
+    else:
+        parser = argparse.ArgumentParser(description=__doc__)
+        sub = parser.add_subparsers(dest="action", required=True)
+        sub.add_parser("status")
+        launch = sub.add_parser("launch")
+        launch.add_argument("app", choices=sorted(APPS))
+        restore = sub.add_parser("restore")
+        restore.add_argument("app", choices=sorted(APPS))
+        logout = sub.add_parser("logout")
+        logout.add_argument("--confirm", action="store_true")
+        args = parser.parse_args()
+        if args.action == "logout":
+            if not args.confirm:
+                result = client("status")
+                print(f"Managed application IDs: {', '.join(result.get('apps', [])) or 'none'}")
+                print("Save all drafts first. Use bd-session logout --confirm to end the private session.")
+                return 2
+            reply = client("logout")
+        elif args.action == "status":
+            reply = client("status")
+        elif args.action == "launch":
+            reply = client("launch", app=args.app, args=[])
+        else:
+            reply = client("restore", app=args.app)
+    if not reply.get("ok"):
+        print(reply.get("error", "Session request refused"), file=sys.stderr)
+        return 2
+    if name not in APPS:
+        import json
+        print(json.dumps(reply, indent=2, sort_keys=True))
+    return 0
+
+
+if __name__ == "__main__":
+    try:
+        raise SystemExit(main())
+    except (OSError, ValueError, KeyError) as exc:
+        print(f"Session client: {exc}", file=sys.stderr)
+        raise SystemExit(2)
