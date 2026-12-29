@@ -68,7 +68,7 @@ esac
 exec "$root/baby-dragon/scripts/private-bus" "$root/bd-compositor/target/debug/bd-compositor" --nested \
     --media-keys on --shell-program "$shell" "$@" --shell-arg --panel --shell-arg --panel-default-reserve --shell-arg --live-tasks \
     --shell-arg --background --shell-arg --notifications --shell-arg --tray \
-    --shell-arg --panel-default-edge --shell-arg top --shell-arg --system-status --shell-arg --media-controls \
+    --shell-arg --panel-default-edge --shell-arg bottom --shell-arg --system-status --shell-arg --media-controls \
     --shell-arg --terminal-program --shell-arg foot \
     --launcher-program "$desktop" --launcher-arg --launcher \
     --launcher-arg --terminal-program --launcher-arg foot --terminal-program foot
