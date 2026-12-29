@@ -16,8 +16,8 @@ is distributed here.
 | Application | Original capture (exact revision) | Gallery copy |
 | --- | --- | --- |
 | Vesper Linux desktop | [PNG](https://github.com/vesper-dynamics/bd-desktop/blob/ccba424e5c3cb9a50cdd7efe07a38e173e3ba9c0/assets/screenshots/desktop.png) | [PNG](../assets/screenshots/desktop.png) |
-| Baby Dragon Files | [PNG](https://github.com/vesper-dynamics/bd-files/blob/afcea1565ade9d910b46048191976ec9e62a2864/assets/screenshots/main.png) | [PNG](../assets/screenshots/bd-files.png) |
-| Vesper Edit | [PNG](https://github.com/vesper-dynamics/bd-edit/blob/a7fe38ed68a955d4603271c2151f7fde90179e69/assets/screenshots/main.png) | [PNG](../assets/screenshots/bd-edit.png) |
+| Baby Dragon Files | [PNG](https://github.com/vesper-dynamics/bd-files/blob/6f447b4bd965d409cb96659aaeaca6787740d731/assets/screenshots/main.png) | [PNG](../assets/screenshots/bd-files.png) |
+| Vesper Edit | [PNG](https://github.com/vesper-dynamics/bd-edit/blob/52ebd3ab013dc2462e6403bb84f216e6ec40b97c/assets/screenshots/main.png) | [PNG](../assets/screenshots/bd-edit.png) |
 | Baby Dragon Player | [PNG](https://github.com/vesper-dynamics/bd-player/blob/4d1f6e4067e90ae4807e94af60d0beec29a3c69d/assets/screenshots/main.png) | [PNG](../assets/screenshots/bd-player.png) |
 | Baby Dragon Convert | [PNG](https://github.com/vesper-dynamics/bd-convert/blob/966bf109a4a85b8bdf46f698ab17860d5979999c/assets/screenshots/main.png) | [PNG](../assets/screenshots/bd-convert.png) |
 | Baby Dragon Video | [PNG](https://github.com/vesper-dynamics/bd-video/blob/840fa9ada99cd96b39793a7b52dd4efddd927972/assets/screenshots/main.png) | [PNG](../assets/screenshots/bd-video.png) |

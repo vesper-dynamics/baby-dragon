@@ -24,3 +24,8 @@ semantic keyboard/accessibility paths, deliberate review and visible errors.
 Use the shared quiet controls rather than repeated heavy borders and
 inconsistent corner radii; verify an ordinary empty view and a real
 content view, not only a showcase.
+
+Where window width permits, merge app actions and tabs into a single shared
+42px titlebar. Preserve window dragging, native controls and an accessible
+menu for secondary commands. Do not introduce a permanent bar just because
+a capability exists.
