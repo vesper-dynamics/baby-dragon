@@ -4,7 +4,7 @@
     {
       "repo": "bd-desktop",
       "source": "assets/screenshots/desktop.png",
-      "commit": "1d8e8900cb01cb33d5e73ff384c4581609775177",
+      "commit": "ccba424e5c3cb9a50cdd7efe07a38e173e3ba9c0",
       "title": "Vesper Linux desktop",
       "caption": "Actual nested Baby Dragon desktop with Vesper Dusk wallpaper.",
       "output": "desktop.png",
@@ -18,12 +18,12 @@
     {
       "repo": "bd-files",
       "source": "assets/screenshots/main.png",
-      "commit": "7a30252eebaae5ba90ee5bd0a1bbfe39d10b82fa",
+      "commit": "afcea1565ade9d910b46048191976ec9e62a2864",
       "title": "Baby Dragon Files",
       "caption": "Folder-first file management.",
       "output": "bd-files.png",
-      "source_sha256": "b0f1598bb824eec00d1e8595ecc3a20934bd4dff98cfb6f5668a606df8ec3464",
-      "gallery_sha256": "083e575c8fef248383e3bff7cc3ff30227ec04b1b521d3566857c81667209076",
+      "source_sha256": "f23f63515bac1613d419ae3492a27919dd5276d5f33cd9b1aefd5a6917ad8ca8",
+      "gallery_sha256": "9e7cc91d9f0162606720083006f80966d1aad26d055a8a38599a28d6ae35e8f3",
       "dimensions": [
         720,
         450
@@ -32,12 +32,12 @@
     {
       "repo": "bd-edit",
       "source": "assets/screenshots/main.png",
-      "commit": "087eb06bcc6db134c3bfe96068703668cb0989fe",
+      "commit": "a7fe38ed68a955d4603271c2151f7fde90179e69",
       "title": "Vesper Edit",
       "caption": "Native text and source editing.",
       "output": "bd-edit.png",
-      "source_sha256": "368df0016527abc05a2a97d2c3520d296bbd04ee9e914e2a9c1436985e014318",
-      "gallery_sha256": "12c110e2c0561f30f045a7edf494ab815427dc8395fd7eebdac0a44ac6c6f0f6",
+      "source_sha256": "4b6b6ab462968ab18b41980cdcf8d73b4529c1d5f4d74e02d5543722338a5589",
+      "gallery_sha256": "eeff6d057d0506201ea4c5471df681d458ed4c34a5b39bf7efb96c2ae8208058",
       "dimensions": [
         720,
         450
@@ -60,7 +60,7 @@
     {
       "repo": "bd-convert",
       "source": "assets/screenshots/main.png",
-      "commit": "410378e3f5b82cc4d44e990dafb9d7058103e404",
+      "commit": "966bf109a4a85b8bdf46f698ab17860d5979999c",
       "title": "Baby Dragon Convert",
       "caption": "Convert albums to LAME MP3 V0 with tags and artwork.",
       "output": "bd-convert.png",
@@ -144,7 +144,7 @@
     {
       "repo": "bd-settings",
       "source": "assets/screenshots/main.png",
-      "commit": "3afb5e7b8c940998b56c72ea12d5ebce77659528",
+      "commit": "85073a1b090872d82221ae05668d4f2a2b35e302",
       "title": "Control Center",
       "caption": "Shared appearance and deliberate system controls.",
       "output": "bd-settings.png",

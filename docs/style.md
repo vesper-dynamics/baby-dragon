@@ -13,3 +13,14 @@ Use stable Rustfmt with each repository's settings. Keep Python and shell script
 - What happens on cancellation, partial input, stale data or invalid UTF-8?
 - Who is authorized to read, stage, execute or write?
 - Which source of truth changes, and how does the next reader find it?
+
+## Interfaces are for use, not demonstration
+
+Start with the thing a person came to use: document, folder, picture, music,
+or video. Keep ordinary actions apparent and secondary workflows behind an
+anchored menu, a contextual panel, or Settings. Don't advertise every
+feature or print a row of developer shortcuts on the main surface. Keep
+semantic keyboard/accessibility paths, deliberate review and visible errors.
+Use the shared quiet controls rather than repeated heavy borders and
+inconsistent corner radii; verify an ordinary empty view and a real
+content view, not only a showcase.
