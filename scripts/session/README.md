@@ -9,7 +9,9 @@ This opens a private nested Baby Dragon computer. It does not install a
 login manager, touch physical VT/DRM, replace the host session, or track
 applications opened on the host. The compositor and shell have independent
 startup; the supervisor waits for its actual reserved panel to map. A
-nonzero panel exit triggers at most one restart without relaunching apps.
+nonzero panel exit triggers at most one restart without relaunching apps
+when the optional portal wrapper is not enabled. A failed portal wrapper
+ends the private session rather than restarting duplicate D-Bus service owners.
 A second failure or compositor exit stops the private session.
 
 Optional persistence is **explicit**. Create/select an owned directory
@@ -70,4 +72,7 @@ no implicit restoration, explicitly selected restoration, compositor-crash
 checkpoint and exact owned app reap, and reviewed startup restoration with explicit scale and input profile.
 An unrelated synthetic process survives logout. The actual hardware
 native session, unsaved-document coordination, physical interaction,
-and optional supervised portal mode are not covered by this smoke.
+and real portal export are not covered by this smoke. The optional portal
+wrapper crash path is checked when the private frontend/backend binaries and
+GDBus are available; it refuses a duplicate service restart, reaps managed apps and confirms
+that the original panel/helper processes exit after the private bus closes.

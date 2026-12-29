@@ -55,9 +55,11 @@ cp -- "$assets/babydragon.portal" "$tmp/portals/"
 cp -- "$assets/baby-dragon-portals.conf" "$tmp/config/xdg-desktop-portal/portals.conf"
 # Portal frontend and permission store use a per-session synthetic XDG store,
 # not the host portal's persistent defaults or document exports.
+# The supervised launcher deliberately uses a narrow app catalog. Give only
+# the system helpers their installed GSettings schemas, not the shell catalog.
 GSYSTEM="unix:path=$tmp/no-system-bus"
 env -u BD_CONTROL_TOKEN -u BD_CONTROL_SOCKET -u DISPLAY -u WAYLAND_SOCKET \
-    DBUS_SYSTEM_BUS_ADDRESS="$GSYSTEM" XDG_CONFIG_HOME="$tmp/config" XDG_DATA_HOME="$tmp/data" XDG_CACHE_HOME="$tmp/cache" \
+    DBUS_SYSTEM_BUS_ADDRESS="$GSYSTEM" XDG_DATA_DIRS=/usr/share GSETTINGS_BACKEND=memory XDG_CONFIG_HOME="$tmp/config" XDG_DATA_HOME="$tmp/data" XDG_CACHE_HOME="$tmp/cache" \
     /usr/lib/xdg-permission-store &
 permission_pid=$!
 env -u BD_CONTROL_TOKEN -u BD_CONTROL_SOCKET -u DISPLAY -u WAYLAND_SOCKET \
@@ -66,7 +68,7 @@ backend_pid=$!
 env -u BD_CONTROL_TOKEN -u BD_CONTROL_SOCKET gdbus wait --session --timeout=10 org.freedesktop.impl.portal.desktop.babydragon
 env -u BD_CONTROL_TOKEN -u BD_CONTROL_SOCKET gdbus wait --session --timeout=8 org.freedesktop.impl.portal.PermissionStore
 env -u BD_CONTROL_TOKEN -u BD_CONTROL_SOCKET -u DISPLAY -u WAYLAND_SOCKET \
-    DBUS_SYSTEM_BUS_ADDRESS="$GSYSTEM" XDG_CONFIG_HOME="$tmp/config" XDG_DATA_HOME="$tmp/data" XDG_CACHE_HOME="$tmp/cache" \
+    DBUS_SYSTEM_BUS_ADDRESS="$GSYSTEM" XDG_DATA_DIRS=/usr/share GSETTINGS_BACKEND=memory XDG_CONFIG_HOME="$tmp/config" XDG_DATA_HOME="$tmp/data" XDG_CACHE_HOME="$tmp/cache" \
     XDG_DESKTOP_PORTAL_DIR="$tmp/portals" XDG_CURRENT_DESKTOP=BabyDragon /usr/lib/xdg-desktop-portal &
 frontend_pid=$!
 env -u BD_CONTROL_TOKEN -u BD_CONTROL_SOCKET gdbus wait --session --timeout=10 org.freedesktop.portal.Desktop

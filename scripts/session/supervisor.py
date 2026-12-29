@@ -401,6 +401,12 @@ class Supervisor:
                                         # exact compositor child priority over that result.
                                         self.panel_clean_since = time.monotonic()
                                         continue
+                                    if self.args.portal:
+                                        # The portal wrapper normally reaps its own children,
+                                        # but a hard crash may leave private-bus owners alive.
+                                        # Do not relaunch duplicate service owners in that bus.
+                                        print("Portal shell failed; stopping this private session without restart.", flush=True)
+                                        break
                                     if self.restarts >= 1:
                                         print("Panel failed again; stopping this session.", flush=True)
                                         break

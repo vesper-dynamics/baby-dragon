@@ -3,6 +3,7 @@ import json
 import os
 from pathlib import Path
 import signal
+import select
 import socket
 import subprocess
 import tempfile
@@ -106,7 +107,8 @@ with tempfile.TemporaryDirectory(prefix="bd-session-smoke.") as directory:
     (tmp/"home/example.txt").write_text("Synthetic fixture only\n")
     env=os.environ.copy()
     env.update({"HOME":str(tmp/"home"),"USER":"fixture","XDG_RUNTIME_DIR":str(tmp/"run"),
-                "XDG_CONFIG_HOME":str(tmp/"config"),"XDG_DATA_HOME":str(tmp/"data"),"XDG_CACHE_HOME":str(tmp/"cache")})
+                "XDG_CONFIG_HOME":str(tmp/"config"),"XDG_DATA_HOME":str(tmp/"data"),"XDG_CACHE_HOME":str(tmp/"cache"),
+                "DBUS_SYSTEM_BUS_ADDRESS":"unix:path="+str(tmp/"no-system-bus")})
     state=tmp/"state/session.json"
     host=unrelated=session=None
     logs=[]
@@ -183,6 +185,42 @@ with tempfile.TemporaryDirectory(prefix="bd-session-smoke.") as directory:
         session=None
         assert unrelated.poll() is None
         print("PASS reviewed startup restore, explicit scale/input-profile and logout; unrelated process left running",flush=True)
+        if all(p.is_file() for p in (ROOT.parent/"bd-portal/target/debug/xdg-desktop-portal-babydragon",
+                                    Path("/usr/lib/xdg-desktop-portal"),Path("/usr/lib/xdg-permission-store"),Path("/usr/bin/gdbus"))):
+            session=start("portal","--portal","--restore","bd-files")
+            address,cookie,comp,status=ready(session)
+            until(lambda:windows(session,1))
+            status=query(address,cookie,"status")
+            app_pid=status["app_processes"][0]["pid"]
+            panel_children=[os.pidfd_open(pid) for pid in descendants(status["panel_pid"])]
+            assert len(panel_children)>=3
+            try:
+                exact_stop(status["panel_pid"])
+                assert session.wait(timeout=20)!=0
+                session=None
+                # Private portal services and the actual panel must terminate
+                # after the private bus/compositor are shut down, not merely
+                # disappear from the supervisor's direct-child inventory.
+                watcher=select.poll()
+                for fd in panel_children: watcher.register(fd,select.POLLIN)
+                remaining=set(panel_children)
+                deadline=time.monotonic()+5
+                while remaining and time.monotonic()<deadline:
+                    for fd,event in watcher.poll(200):
+                        if event:
+                            remaining.discard(fd)
+                            watcher.unregister(fd)
+                assert not remaining,"private portal helper survived its private session"
+            finally:
+                for fd in panel_children: os.close(fd)
+            assert not Path(f"/proc/{app_pid}").exists()
+            assert unrelated.poll() is None
+            assert json.loads(state.read_text())=={"version":1,"apps":["bd-files"],"status":"crashed"}
+            logs[-1].seek(0)
+            assert "Portal shell failed; stopping this private session without restart." in logs[-1].read()
+            print("PASS optional portal shell hard-crash stops the private session without duplicate service restart",flush=True)
+        else:
+            print("SKIP optional portal shell crash (private portal dependencies unavailable)",flush=True)
     except BaseException:
         for log in logs:
             log.seek(0)

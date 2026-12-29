@@ -4,6 +4,7 @@ set -euo pipefail
 root=$(cd "$(dirname "$0")/.." && pwd)
 exec unshare --user --map-root-user --mount --net --pid --fork --kill-child --mount-proc --propagation private bash -c '
     set -eu
+    ulimit -c 0
     mount -t tmpfs -o mode=1777,size=256M tmpfs /tmp
     mkdir -m1777 /tmp/.X11-unix
     exec env -i PATH=/usr/bin:/bin LIBGL_ALWAYS_SOFTWARE=1 QT_QPA_PLATFORM=offscreen timeout -k 4s 100s python3 "$1/scripts/session-smoke.py"
