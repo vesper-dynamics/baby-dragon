@@ -16,7 +16,7 @@ Optional code presentation in bd-gui adds theme roles, source gutter and
 monospaced text. `./scripts/check` in bd-edit tests synthetic disk state,
 actual local Git, UTF-8 find, split/headless edit and staged text defaults.
 `./scripts/visual-smoke` maps and captures only a private nested editor.
-The supervised suite stages `org.babydragon.edit.desktop` and BabyDragon-only
+The explorer starts collapsed, toggled by Project/Ctrl+B, and Ctrl+P reveals Quick Open. The supervised suite stages `org.babydragon.edit.desktop` and BabyDragon-only
 MIME defaults; explicit user defaults take precedence.
 
 **Open work.** Physical keyboard/IME/assistive use, full parser and grammar,
