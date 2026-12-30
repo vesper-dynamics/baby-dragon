@@ -4,12 +4,12 @@
     {
       "repo": "bd-desktop",
       "source": "assets/screenshots/desktop.png",
-      "commit": "3e08096afebb85c6eea8dbcfae0a6b1bbde2340d",
+      "commit": "b2b5fbee3255fe4e627fd109495f7b6cc8bddf62",
       "title": "Vesper Linux desktop",
       "caption": "Actual nested Baby Dragon desktop with Vesper Dusk wallpaper.",
       "output": "desktop.png",
-      "source_sha256": "cdc3bd565e892c4208fa6fcb6a3c5d2aeb7f863049b52921965971f2fd8a5446",
-      "gallery_sha256": "cdc3bd565e892c4208fa6fcb6a3c5d2aeb7f863049b52921965971f2fd8a5446",
+      "source_sha256": "ed1c15795de3529612634b06726e5e0cda800e1b7aa6f91f6d159e8d40b647ec",
+      "gallery_sha256": "ed1c15795de3529612634b06726e5e0cda800e1b7aa6f91f6d159e8d40b647ec",
       "dimensions": [
         1280,
         800
