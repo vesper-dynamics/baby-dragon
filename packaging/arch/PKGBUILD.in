@@ -161,8 +161,8 @@ package_bd-mp3diags() {
 }
 
 package_bd-files() {
-    pkgdesc='Native folder-first file manager with reviewed file operations'
-    depends=("${_gui_depends[@]}")
+    pkgdesc='Native folder-first file manager with built-in archive management'
+    depends=("${_gui_depends[@]}" libarchive)
     optdepends=('bd-viewer: deliberate image/PDF opening'
                 'glib2: GIO MIME associations and Open With'
                 'coreutils: bounded GIO requests'

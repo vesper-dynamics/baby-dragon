@@ -11,7 +11,7 @@ credentials, or physical desktop content is intentionally captured.
 | Application | Original capture (exact revision) | Gallery copy |
 | --- | --- | --- |
 | Vesper Linux desktop | [PNG](https://github.com/vesper-dynamics/bd-desktop/blob/b2b5fbee3255fe4e627fd109495f7b6cc8bddf62/assets/screenshots/desktop.png) | [PNG](../assets/screenshots/desktop.png) |
-| Baby Dragon Files | [PNG](https://github.com/vesper-dynamics/bd-files/blob/e4e0000a5a0e306a46933f40602f4a068a46a970/assets/screenshots/main.png) | [PNG](../assets/screenshots/bd-files.png) |
+| Baby Dragon Files | [PNG](https://github.com/vesper-dynamics/bd-files/blob/78a4dae640ccf756bddac399b5f1291b38c1cf5e/assets/screenshots/main.png) | [PNG](../assets/screenshots/bd-files.png) |
 | Vesper Edit | [PNG](https://github.com/vesper-dynamics/bd-edit/blob/b7359ddc786a266a2665b89be1ff290b21f77f84/assets/screenshots/main.png) | [PNG](../assets/screenshots/bd-edit.png) |
 | Baby Dragon Player | [PNG](https://github.com/vesper-dynamics/bd-player/blob/ba349b23e658f54a788a1fbda1958d5a6ab72c9c/assets/screenshots/main.png) | [PNG](../assets/screenshots/bd-player.png) |
 | Baby Dragon Convert | [PNG](https://github.com/vesper-dynamics/bd-convert/blob/9323163380f1daf5c99f108a215b6b4567d17248/assets/screenshots/main.png) | [PNG](../assets/screenshots/bd-convert.png) |

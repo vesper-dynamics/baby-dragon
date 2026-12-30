@@ -18,12 +18,12 @@
     {
       "repo": "bd-files",
       "source": "assets/screenshots/main.png",
-      "commit": "e4e0000a5a0e306a46933f40602f4a068a46a970",
+      "commit": "78a4dae640ccf756bddac399b5f1291b38c1cf5e",
       "title": "Baby Dragon Files",
       "caption": "Folder-first file management.",
       "output": "bd-files.png",
-      "source_sha256": "ce68547e7400cb8033fec0cd083e5693b36607ec37ccf24deeae04278e55585a",
-      "gallery_sha256": "6555db6949ea052789ad63ee38205e1847872b23572af3f28b002c462bc47110",
+      "source_sha256": "dfee0f11e7adf84dbae389ae25c524226ab05e4113bd1fefa76de9fcc9dc58d9",
+      "gallery_sha256": "fe5621a73d9879c6e97f028937588c798fdee55f95f6783de323b7495655316b",
       "dimensions": [
         720,
         450

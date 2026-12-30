@@ -1,7 +1,7 @@
 # Local integration checkpoint. See HANDOFF.md for release limitations.
 [revisions]
 bd-monitor = "309f1cae95204a31c23c2a2b2161332f4bffc538"
-bd-files = "e4e0000a5a0e306a46933f40602f4a068a46a970"
+bd-files = "78a4dae640ccf756bddac399b5f1291b38c1cf5e"
 bd-fetch = "1511fd7ef1b34c18ddac44f04e58abeaaa34dad4"
 bd-collaboration = "6e4efc4841e1161c5da82e833dfdc356aea9b03a"
 bd-git = "6002ece924f6c617e4670cb6a7d832821e1e1bc6"
