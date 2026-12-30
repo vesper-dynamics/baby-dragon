@@ -59,3 +59,13 @@ and which still need compositor support or hardware validation.
 ### Motion and spatial composition
 
 Use shared `bd-gui::motion` timing tokens and monotonic, retargetable values for interactive size transitions. Prefer brief, directional entry and quick dismissal; keyboard action is immediate. Request display frames only while changing and honour reduced motion. The Split shell separates Spaces, information/notifications, system controls and applications/interactive minis. Do not duplicate media in Quick Settings or notifications in the status island. The on-demand palette keeps the input below the results. Keep application chrome compact and spatially attached.
+
+### Media and contextual chrome
+
+Keep content primary. Use `bd_gui::media_controls` for small floating
+control groups and prominent transport actions; use `bd_gui::motion::ContextChrome`
+for surfaces that appear only while useful. Place menus near their triggers
+and maintain stable content geometry. Not-playing, dragging, an open menu
+and errors may hold relevant controls visible. Respect reduced motion and
+focus restoration. Use one reusable implementation rather than per-app
+versions, and keep playback, storage and system services out of `bd-gui`.

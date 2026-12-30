@@ -4,7 +4,7 @@
     {
       "repo": "bd-desktop",
       "source": "assets/screenshots/split-apps.png",
-      "commit": "0365e43d67f9e0bfee71271a40950c3152d709f0",
+      "commit": "18e9e005ee01ce70972b3d2da07e7c8fff21ea55",
       "title": "Baby Dragon desktop",
       "caption": "Actual nested Baby Dragon Split desktop: four quiet regions and the Apps grid with bottom input.",
       "output": "desktop.png",
@@ -18,7 +18,7 @@
     {
       "repo": "bd-desktop",
       "source": "assets/screenshots/split-apps-light.png",
-      "commit": "0365e43d67f9e0bfee71271a40950c3152d709f0",
+      "commit": "18e9e005ee01ce70972b3d2da07e7c8fff21ea55",
       "title": "Light mode",
       "caption": "The same Split palette in Material Light.",
       "output": "shell-split-apps-light.png",
@@ -32,7 +32,7 @@
     {
       "repo": "bd-desktop",
       "source": "assets/screenshots/split-media.png",
-      "commit": "0365e43d67f9e0bfee71271a40950c3152d709f0",
+      "commit": "18e9e005ee01ce70972b3d2da07e7c8fff21ea55",
       "title": "Interactive media",
       "caption": "The active media mini appears beside the centred app dock.",
       "output": "shell-split-media.png",
@@ -46,7 +46,7 @@
     {
       "repo": "bd-desktop",
       "source": "assets/screenshots/split-search.png",
-      "commit": "0365e43d67f9e0bfee71271a40950c3152d709f0",
+      "commit": "18e9e005ee01ce70972b3d2da07e7c8fff21ea55",
       "title": "Search",
       "caption": "The palette shrinks to matching apps above the input.",
       "output": "shell-split-search.png",
@@ -60,7 +60,7 @@
     {
       "repo": "bd-desktop",
       "source": "assets/screenshots/split-notice.png",
-      "commit": "0365e43d67f9e0bfee71271a40950c3152d709f0",
+      "commit": "18e9e005ee01ce70972b3d2da07e7c8fff21ea55",
       "title": "Information island",
       "caption": "The clock briefly expands for a notification.",
       "output": "shell-split-notice.png",
@@ -74,7 +74,7 @@
     {
       "repo": "bd-desktop",
       "source": "assets/screenshots/split-calendar.png",
-      "commit": "0365e43d67f9e0bfee71271a40950c3152d709f0",
+      "commit": "18e9e005ee01ce70972b3d2da07e7c8fff21ea55",
       "title": "Calendar",
       "caption": "The calendar opens directly below the information island.",
       "output": "shell-split-calendar.png",
@@ -88,7 +88,7 @@
     {
       "repo": "bd-desktop",
       "source": "assets/screenshots/split-history.png",
-      "commit": "0365e43d67f9e0bfee71271a40950c3152d709f0",
+      "commit": "18e9e005ee01ce70972b3d2da07e7c8fff21ea55",
       "title": "Notification history",
       "caption": "Notices remain available after the temporary pulse.",
       "output": "shell-split-history.png",
@@ -102,7 +102,7 @@
     {
       "repo": "bd-desktop",
       "source": "assets/screenshots/split-settings.png",
-      "commit": "0365e43d67f9e0bfee71271a40950c3152d709f0",
+      "commit": "18e9e005ee01ce70972b3d2da07e7c8fff21ea55",
       "title": "Quick settings",
       "caption": "System controls only; unavailable devices stay unavailable.",
       "output": "shell-split-settings.png",
@@ -116,7 +116,7 @@
     {
       "repo": "bd-desktop",
       "source": "assets/screenshots/split-rest.png",
-      "commit": "0365e43d67f9e0bfee71271a40950c3152d709f0",
+      "commit": "18e9e005ee01ce70972b3d2da07e7c8fff21ea55",
       "title": "At rest",
       "caption": "The four distinct areas leave the desktop clear.",
       "output": "shell-split-rest.png",
@@ -172,12 +172,12 @@
     {
       "repo": "bd-player",
       "source": "assets/screenshots/main.png",
-      "commit": "5d20df3683c9e62bbabd12845d68bc2f012cf9a3",
+      "commit": "c37668d7b974963085f7a45f0c0618db224c637f",
       "title": "Baby Dragon Player",
-      "caption": "Your music, folders and queues.",
+      "caption": "Your music, folders and queues, with contextual search and floating playback islands.",
       "output": "bd-player.png",
-      "source_sha256": "053e3b6c2ec7d5859c33c346d6ed1dd8c48094966845568539066907804256bb",
-      "gallery_sha256": "b36b8d3ad4c219a21dcaedd782dd5de03a44f88ff07dcc447930e48c239bced0",
+      "source_sha256": "e6e9076e7f4d5e6bf10860515c2f90c88413c7edb36e3ae8524629d3b6e47668",
+      "gallery_sha256": "00589a17638aee9449fb350f898f5c642f3d8f80cab9ce7bed0a5dac3b68defd",
       "dimensions": [
         720,
         450
@@ -200,12 +200,12 @@
     {
       "repo": "bd-video",
       "source": "assets/screenshots/main.png",
-      "commit": "d94c6c9bd28048e4fb4061f0e9339720fb85ca9c",
+      "commit": "b90ad0124ae9e5452159bf7faddbeb2bbd0fa820",
       "title": "Baby Dragon Video",
-      "caption": "Watch local movies, with subtitles and playback controls.",
+      "caption": "Picture-first local video with controls that disappear while watching.",
       "output": "bd-video.png",
-      "source_sha256": "b4ef2a130ef4192d4cab55e02491ddd1ebc9c59f51b0032feb3c0a1f503f386e",
-      "gallery_sha256": "e689570b641ba91751d26ccacc0402eedfe91b32adb55253f8a8d4f56b0f3bcc",
+      "source_sha256": "f77e16fa193b2954cf6c1dec6294d41e0ff8c7d218d3069558666e6acd60626c",
+      "gallery_sha256": "46c4f67bf51a168b14d77417e351b5fbcc5d8aedf1aba24362009ad106108906",
       "dimensions": [
         720,
         450

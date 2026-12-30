@@ -202,6 +202,13 @@ The visual language is a reusable design system across Baby Dragon, not a collec
 - Player: search actual artist and song title first; album metadata and filename fallback are secondary, not an opaque primary filter. An artist search should make playing that artist easy.
 - Video: menu rows use concise labels, current values and familiar selection/chevron affordances rather than repeating “Change.”
 
+### Content-first media, reusable across apps
+
+- Video is the picture, not a player surrounded by permanent toolbars. Floating controls are close to their purpose; they reveal on motion and disappear while watching, remaining available when paused, adjusting or choosing an action.
+- Music is the library: a collapsible folder view, queue navigation, title/artist list, an on-demand search field and contextual row actions. Playing a filtered folder should continue through the matching songs. The Now Playing thumbnail and information, central transport and playback options are distinct compact islands; no duplicate artwork or permanent success strip.
+- Reuse the original shared `bd-gui` media islands, semantic icons, accessible actions and interruptible motion. Do not construct separate control/theme systems for each app. Mature codecs, audio engines and platform services remain behind the interface.
+- This is a practical design reference, not a mandate to hide essential actions. Keep keyboard shortcuts, focus, error feedback, accessibility and reduced-motion behavior intact.
+
 ### Implementation boundaries
 
 - **`bd-theme`:** shared Material-based semantic roles and visual tokens, including default `Dark` / `Light` palettes and future complete appearance layers.
@@ -223,6 +230,7 @@ The visual language is a reusable design system across Baby Dragon, not a collec
 - [Style guide](style.md) and [Visual identity](visual-identity.md)
 - [Roadmap](../ROADMAP.md) and [Screenshot gallery](screenshots.md)
 - [Hull](https://github.com/vyeos/hull) (MIT): reference for spatially separated shell regions, concise system tiles, adaptive on-demand search and motion; its [motion module](https://github.com/vyeos/hull/blob/main/src/ui/anim.rs) informed timing and interruptibility. Baby Dragon uses its own implementation and visual language.
+- [Reel](https://github.com/vyeos/reel) (MIT): reference for unobtrusive movie controls, content-first composition and contextual motion; implemented using Baby Dragon’s own shared design primitives.
 - [Smooth](https://smoothapp.dev/) and its [project documentation](https://github.com/fursonek/smooth) (inspiration for modular shell interactions; original Baby Dragon implementation, no GPL code adopted).
 - [Material Design color roles](https://m3.material.io/styles/color/the-color-system) and [Material Symbols](https://developers.google.com/fonts/docs/material_symbols) (Apache 2.0).
 - [W3C text contrast guidance](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html) and [non-text contrast guidance](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html).

@@ -9,21 +9,21 @@ credentials, or physical desktop content is intentionally captured.
 
 | Application | Original capture (exact revision) | Gallery copy |
 | --- | --- | --- |
-| Baby Dragon desktop | [PNG](https://github.com/vesper-dynamics/bd-desktop/blob/0365e43d67f9e0bfee71271a40950c3152d709f0/assets/screenshots/split-apps.png) | [PNG](../assets/screenshots/desktop.png) |
-| Light mode | [PNG](https://github.com/vesper-dynamics/bd-desktop/blob/0365e43d67f9e0bfee71271a40950c3152d709f0/assets/screenshots/split-apps-light.png) | [PNG](../assets/screenshots/shell-split-apps-light.png) |
-| Interactive media | [PNG](https://github.com/vesper-dynamics/bd-desktop/blob/0365e43d67f9e0bfee71271a40950c3152d709f0/assets/screenshots/split-media.png) | [PNG](../assets/screenshots/shell-split-media.png) |
-| Search | [PNG](https://github.com/vesper-dynamics/bd-desktop/blob/0365e43d67f9e0bfee71271a40950c3152d709f0/assets/screenshots/split-search.png) | [PNG](../assets/screenshots/shell-split-search.png) |
-| Information island | [PNG](https://github.com/vesper-dynamics/bd-desktop/blob/0365e43d67f9e0bfee71271a40950c3152d709f0/assets/screenshots/split-notice.png) | [PNG](../assets/screenshots/shell-split-notice.png) |
-| Calendar | [PNG](https://github.com/vesper-dynamics/bd-desktop/blob/0365e43d67f9e0bfee71271a40950c3152d709f0/assets/screenshots/split-calendar.png) | [PNG](../assets/screenshots/shell-split-calendar.png) |
-| Notification history | [PNG](https://github.com/vesper-dynamics/bd-desktop/blob/0365e43d67f9e0bfee71271a40950c3152d709f0/assets/screenshots/split-history.png) | [PNG](../assets/screenshots/shell-split-history.png) |
-| Quick settings | [PNG](https://github.com/vesper-dynamics/bd-desktop/blob/0365e43d67f9e0bfee71271a40950c3152d709f0/assets/screenshots/split-settings.png) | [PNG](../assets/screenshots/shell-split-settings.png) |
-| At rest | [PNG](https://github.com/vesper-dynamics/bd-desktop/blob/0365e43d67f9e0bfee71271a40950c3152d709f0/assets/screenshots/split-rest.png) | [PNG](../assets/screenshots/shell-split-rest.png) |
+| Baby Dragon desktop | [PNG](https://github.com/vesper-dynamics/bd-desktop/blob/18e9e005ee01ce70972b3d2da07e7c8fff21ea55/assets/screenshots/split-apps.png) | [PNG](../assets/screenshots/desktop.png) |
+| Light mode | [PNG](https://github.com/vesper-dynamics/bd-desktop/blob/18e9e005ee01ce70972b3d2da07e7c8fff21ea55/assets/screenshots/split-apps-light.png) | [PNG](../assets/screenshots/shell-split-apps-light.png) |
+| Interactive media | [PNG](https://github.com/vesper-dynamics/bd-desktop/blob/18e9e005ee01ce70972b3d2da07e7c8fff21ea55/assets/screenshots/split-media.png) | [PNG](../assets/screenshots/shell-split-media.png) |
+| Search | [PNG](https://github.com/vesper-dynamics/bd-desktop/blob/18e9e005ee01ce70972b3d2da07e7c8fff21ea55/assets/screenshots/split-search.png) | [PNG](../assets/screenshots/shell-split-search.png) |
+| Information island | [PNG](https://github.com/vesper-dynamics/bd-desktop/blob/18e9e005ee01ce70972b3d2da07e7c8fff21ea55/assets/screenshots/split-notice.png) | [PNG](../assets/screenshots/shell-split-notice.png) |
+| Calendar | [PNG](https://github.com/vesper-dynamics/bd-desktop/blob/18e9e005ee01ce70972b3d2da07e7c8fff21ea55/assets/screenshots/split-calendar.png) | [PNG](../assets/screenshots/shell-split-calendar.png) |
+| Notification history | [PNG](https://github.com/vesper-dynamics/bd-desktop/blob/18e9e005ee01ce70972b3d2da07e7c8fff21ea55/assets/screenshots/split-history.png) | [PNG](../assets/screenshots/shell-split-history.png) |
+| Quick settings | [PNG](https://github.com/vesper-dynamics/bd-desktop/blob/18e9e005ee01ce70972b3d2da07e7c8fff21ea55/assets/screenshots/split-settings.png) | [PNG](../assets/screenshots/shell-split-settings.png) |
+| At rest | [PNG](https://github.com/vesper-dynamics/bd-desktop/blob/18e9e005ee01ce70972b3d2da07e7c8fff21ea55/assets/screenshots/split-rest.png) | [PNG](../assets/screenshots/shell-split-rest.png) |
 | Ember | [PNG](https://github.com/vesper-dynamics/bd-ember/blob/72f73d795c7551519d1b3df8bacb230d71e7587c/assets/screenshots/main.png) | [PNG](../assets/screenshots/bd-ember.png) |
 | Baby Dragon Files | [PNG](https://github.com/vesper-dynamics/bd-files/blob/59fb22dd38b58d5f2de59f00f9c548dad51f6c42/assets/screenshots/main.png) | [PNG](../assets/screenshots/bd-files.png) |
 | Vesper Edit | [PNG](https://github.com/vesper-dynamics/bd-edit/blob/0df2a916f50e26841fc449af4bb87ca3327ca377/assets/screenshots/main.png) | [PNG](../assets/screenshots/bd-edit.png) |
-| Baby Dragon Player | [PNG](https://github.com/vesper-dynamics/bd-player/blob/5d20df3683c9e62bbabd12845d68bc2f012cf9a3/assets/screenshots/main.png) | [PNG](../assets/screenshots/bd-player.png) |
+| Baby Dragon Player | [PNG](https://github.com/vesper-dynamics/bd-player/blob/c37668d7b974963085f7a45f0c0618db224c637f/assets/screenshots/main.png) | [PNG](../assets/screenshots/bd-player.png) |
 | Baby Dragon Convert | [PNG](https://github.com/vesper-dynamics/bd-convert/blob/541a534605ba147b941e586018d3ac84ae3f4867/assets/screenshots/main.png) | [PNG](../assets/screenshots/bd-convert.png) |
-| Baby Dragon Video | [PNG](https://github.com/vesper-dynamics/bd-video/blob/d94c6c9bd28048e4fb4061f0e9339720fb85ca9c/assets/screenshots/main.png) | [PNG](../assets/screenshots/bd-video.png) |
+| Baby Dragon Video | [PNG](https://github.com/vesper-dynamics/bd-video/blob/b90ad0124ae9e5452159bf7faddbeb2bbd0fa820/assets/screenshots/main.png) | [PNG](../assets/screenshots/bd-video.png) |
 | Synweft | [PNG](https://github.com/vesper-dynamics/synweft/blob/585b2b06679fd0eb90ad38ded16dba1a09b10239/assets/screenshots/main.png) | [PNG](../assets/screenshots/synweft.png) |
 | Baby Dragon Monitor | [PNG](https://github.com/vesper-dynamics/bd-monitor/blob/ba6ecc92e4f239d6f308d8fceb04c1cded41c6ad/assets/screenshots/main.png) | [PNG](../assets/screenshots/bd-monitor.png) |
 | Image & PDF Viewer | [PNG](https://github.com/vesper-dynamics/bd-viewer/blob/a8bdde97f2696a937bb48c97eace57aff4ce87a5/assets/screenshots/main.png) | [PNG](../assets/screenshots/bd-viewer.png) |

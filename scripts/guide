@@ -16,9 +16,9 @@ PROJECTS = (
     "bd-viewer", "bd-settings", "bd-notes", "bd-greeter", "bd-lock", "bd-portal", "bd-polkit",
     "vesper-setup", "bd-installer", "bd-video", "bd-convert",
 )
-# These new native terminal projects are independently versioned and pinned,
+# These additional independently versioned applications and components are pinned,
 # but not yet in the strict guided-project/documentation schema.
-REFERENCE_REVISIONS = ("bd-pty", "bd-terminal-view", "bd-ember")
+REFERENCE_REVISIONS = ("bd-pty", "bd-terminal-view", "bd-ember", "bd-player")
 TOPICS = (*PROJECTS, "applications", "evidence", "submission", "topology", "utility")
 
 

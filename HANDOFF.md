@@ -924,3 +924,15 @@ Strict GUI and desktop checks (17 and 50+7 tests), native private dark/light Spl
 
 ## 2026-12-30 · Split interaction polish
 The first live review found sticky notification-bell hover and Quick Settings remaining open after an outside click. The window-level hover correction and compositor layer-shell dismissal now match the actual pointer hit and preserve the underlying click. Private Split regression exercises hover-leave and inside/outside clicks.
+
+## 2026-12-30 · Content-first video and music
+
+The two media applications now demonstrate the shared original media island
+and action controls in bd-gui. Video uses contextual chrome in both windowed
+and fullscreen views; music keeps its library clear and places transport in
+three compact groups. Search and folder panels reveal on demand; an artist
+filter plays matching folder tracks. No playback engine replacement.
+Updated the owning repositories’ actual synthetic screenshots and refreshed
+the gallery from committed sources. Shared foundation, strict app checks and
+private native Wayland interaction regressions passed. Physical audio, native
+hardware playback and a complete daily-driver session remain separate tests.

@@ -124,7 +124,7 @@ Native text and source editing.
 <td width="50%" valign="top">
 <a href="https://github.com/vesper-dynamics/bd-player"><img src="assets/screenshots/bd-player.png" width="420" alt="Baby Dragon Player running with example data"></a><br>
 <strong><a href="https://github.com/vesper-dynamics/bd-player">Baby Dragon Player</a></strong><br>
-Your music, folders and queues.
+Your music, folders and queues, with contextual search and floating playback islands.
 </td>
 </tr>
 <tr>
@@ -136,7 +136,7 @@ Convert albums to LAME MP3 V0 with tags and artwork.
 <td width="50%" valign="top">
 <a href="https://github.com/vesper-dynamics/bd-video"><img src="assets/screenshots/bd-video.png" width="420" alt="Baby Dragon Video running with example data"></a><br>
 <strong><a href="https://github.com/vesper-dynamics/bd-video">Baby Dragon Video</a></strong><br>
-Watch local movies, with subtitles and playback controls.
+Picture-first local video with controls that disappear while watching.
 </td>
 </tr>
 <tr>
