@@ -7,7 +7,7 @@ shift 3
 if [ "${1:-}" = --help ] || [ "${1:-}" = -h ]; then
     printf '%s\n' 'Native Baby Dragon session (experimental, single output).' \
         'Options: --device /dev/dri/cardN --connector DP-3 | --output-id ID; --mode 3440x1440@144' \
-        '         --vrr on --xwayland on --screencopy on --shortcuts /absolute/file.json' \
+        '         --split on --vrr on --xwayland on --screencopy on --shortcuts /absolute/file.json' \
         '         --input-profile /absolute/file.json' \
         '         --audio-controls on (deliberately enable session volume/mute effects)' \
         'Run only from a separately logged-in active text VT.' \
@@ -24,6 +24,7 @@ remaining=$#
 shortcut_override=
 input_profile_override=
 audio_controls=
+split=
 [ $((remaining % 2)) -eq 0 ] || { echo "Missing native option value" >&2; exit 2; }
 while [ "$remaining" -gt 0 ]; do
     case "$1" in
@@ -36,6 +37,12 @@ while [ "$remaining" -gt 0 ]; do
             [ -z "$input_profile_override" ] || { echo "Duplicate input profile option" >&2; exit 2; }
             case "$2" in /*) ;; *) echo "Input profile path must be absolute" >&2; exit 2;; esac
             input_profile_override=1;;
+        --split)
+            [ -z "$split" ] && [ "$2" = on ] || { echo "Specify --split on once" >&2; exit 2; }
+            split=on
+            shift 2
+            remaining=$((remaining-2))
+            continue ;;
         --audio-controls)
             [ -z "$audio_controls" ] && [ "$2" = on ] || { echo "Specify --audio-controls on once" >&2; exit 2; }
             audio_controls=on
@@ -65,14 +72,22 @@ fi
 [ -x "$desktop" ] && [ -x "$compositor" ] && [ -x "$bus" ] || {
     echo "Build or install the Baby Dragon session first." >&2; exit 2;
 }
-command -v foot >/dev/null || { echo "foot is required for this session launcher." >&2; exit 2; }
+# Prefer Baby Dragon's native terminal; Foot remains a dependable recovery tool.
+if command -v bd-ember >/dev/null; then
+    terminal=bd-ember
+elif command -v foot >/dev/null; then
+    terminal=foot
+else
+    echo "Install Ember or Foot before starting the session." >&2; exit 2
+fi
 set -- "$@" --media-keys on --shell-program "$desktop"
 [ -z "$audio_controls" ] || set -- "$@" --shell-arg --audio-controls
+[ -z "$split" ] || set -- "$@" --shell-arg --split
 XDG_CURRENT_DESKTOP=BabyDragon XDG_SESSION_DESKTOP=baby-dragon \
 exec "$bus" "$compositor" --drm "$@" \
     --shell-arg --panel --shell-arg --panel-default-reserve --shell-arg --live-tasks \
     --shell-arg --background --shell-arg --notifications --shell-arg --tray \
     --shell-arg --panel-default-edge --shell-arg bottom --shell-arg --system-status --shell-arg --media-controls \
-    --shell-arg --terminal-program --shell-arg foot \
+    --shell-arg --terminal-program --shell-arg "$terminal" \
     --launcher-program "$desktop" --launcher-arg --launcher \
-    --launcher-arg --terminal-program --launcher-arg foot --terminal-program foot
+    --launcher-arg --terminal-program --launcher-arg "$terminal" --terminal-program "$terminal"

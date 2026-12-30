@@ -936,3 +936,16 @@ Updated the owning repositories’ actual synthetic screenshots and refreshed
 the gallery from committed sources. Shared foundation, strict app checks and
 private native Wayland interaction regressions passed. Physical audio, native
 hardware playback and a complete daily-driver session remain separate tests.
+
+## 2026-12-30 · First native desktop packaging
+
+The minimal first-use set is the native session, compositor, shell, Settings,
+Files, Vesper Edit and Ember. Session/compositor/shell share a coordinated
+exact version; the shell requires Settings but Settings can update on its own.
+Apps can build and version separately from exact pinned source dependency
+closures. Shared GUI/theme/editor libraries are compiled into their consumers.
+The launcher prefers Ember when installed, with Foot as a fallback; the
+explicit `--split on` option selects the new presentation. No greeter or
+system settings are changed. Fix duplicate player pin, add missing Ember
+archive checks and preserve old release snapshot support. The first-session
+packaging instructions are in docs/arch-packages.md.

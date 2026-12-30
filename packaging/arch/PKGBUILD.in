@@ -2,7 +2,7 @@
 pkgbase=baby-dragon
 pkgname=(baby-dragon-session bd-compositor bd-desktop weft synweft spool bd-player bd-mp3diags bd-files bd-ember bd-monitor bd-fetch bd-viewer bd-settings bd-notes bd-edit bd-video bd-convert)
 pkgver=@VERSION@
-pkgrel=6
+pkgrel=7
 pkgdesc='Baby Dragon native Linux desktop and independent Rust applications'
 arch=('x86_64')
 url='https://github.com/vesper-dynamics/baby-dragon'
@@ -108,6 +108,7 @@ package_baby-dragon-session() {
     pkgdesc='Explicit native Baby Dragon text-VT session launcher'
     depends=("bd-compositor=$pkgver-$pkgrel" "bd-desktop=$pkgver-$pkgrel" 'sh' 'dbus' 'foot' 'coreutils')
     optdepends=('xorg-xwayland: X11 app compatibility with --xwayland on'
+                'bd-ember: native terminal emulator (preferred when installed)'
                 'weft: interactive shell' 'wireplumber: audio status and controls'
                 'networkmanager: network status' 'upower: battery status'
                 'ttf-dejavu: baseline fonts')
@@ -127,7 +128,7 @@ package_bd-compositor() {
 }
 package_bd-desktop() {
     pkgdesc='Baby Dragon desktop shell and launcher'
-    depends=("${_gui_depends[@]}" 'dbus')
+    depends=("${_gui_depends[@]}" 'dbus' 'bd-settings')
     _stage_app bd-desktop org.babydragon.launcher.window bd-desktop
     _stage_app bd-desktop org.babydragon.activity bd-desktop
 }

@@ -10,6 +10,7 @@ EXPECTED = {
     "baby-dragon-session": ("baby-dragon-session",),
     "bd-compositor": ("bd-compositor",),
     "bd-desktop": ("bd-desktop",),
+    "bd-ember": ("bd-ember",),
     "weft": ("weft",),
     "synweft": ("synweft",),
     "spool": ("spool",),
@@ -26,6 +27,7 @@ EXPECTED = {
     "bd-edit": ("bd-edit",),
 }
 DESKTOPS = {
+    "bd-ember": "org.babydragon.ember",
     "bd-desktop": "org.babydragon.launcher.window", "weft": "org.babydragon.weft",
     "synweft": "org.babydragon.synweft", "bd-player": "org.babydragon.player", "bd-video": "org.babydragon.video", "bd-convert": "org.babydragon.convert",
     "bd-mp3diags": "org.babydragon.mp3diags",
@@ -34,7 +36,10 @@ DESKTOPS = {
     "bd-notes": "org.babydragon.notes", "bd-edit": "org.babydragon.edit",
 }
 RELEASE_APPS = {"bd-player", "bd-mp3diags", "bd-files", "bd-monitor", "bd-fetch"}
-PRE_CONVERT_GROUP = set(EXPECTED) - {"bd-convert"}
+INDEPENDENT_APPS = RELEASE_APPS | {"bd-settings", "bd-edit", "bd-ember", "bd-video", "bd-convert", "bd-notes", "bd-viewer"}
+SESSION_PACKAGES = {"baby-dragon-session", "bd-compositor", "bd-desktop"}
+PRE_EMBER_GROUP = set(EXPECTED) - {"bd-ember"}
+PRE_CONVERT_GROUP = PRE_EMBER_GROUP - {"bd-convert"}
 PRE_VIDEO_GROUP = PRE_CONVERT_GROUP - {"bd-video"}
 PRE_EDIT_GROUP = PRE_VIDEO_GROUP - {"bd-edit"}
 LEGACY_GROUP = PRE_EDIT_GROUP - {"bd-viewer", "bd-settings", "bd-notes"}
@@ -145,6 +150,8 @@ def check(directory, expected=None):
     for dep in ("bd-compositor", "bd-desktop") if "baby-dragon-session" in found else ():
         if f"{dep}={version}" not in found["baby-dragon-session"].get("depend", []):
             raise ValueError(f"Session does not pin {dep}={version}")
+    if expected == SESSION_PACKAGES and "bd-settings" not in found["bd-desktop"].get("depend", []):
+        raise ValueError("Shell must require independently versioned Settings")
     print(f"PASS {len(found)} Baby Dragon packages {version}: "
           f"{len(owned)} distinct files, matching group, licenses, binaries and icons.")
 
@@ -153,10 +160,11 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("directory", type=Path)
     group = parser.add_mutually_exclusive_group()
-    group.add_argument("--app", choices=sorted(RELEASE_APPS))
+    group.add_argument("--app", choices=sorted(INDEPENDENT_APPS))
     group.add_argument("--release-apps", action="store_true")
+    group.add_argument("--session", action="store_true")
     args = parser.parse_args()
     try:
-        check(args.directory.resolve(), {args.app} if args.app else RELEASE_APPS if args.release_apps else None)
+        check(args.directory.resolve(), {args.app} if args.app else RELEASE_APPS if args.release_apps else SESSION_PACKAGES if args.session else None)
     except (OSError, ValueError, KeyError, subprocess.CalledProcessError, tarfile.TarError) as error:
         parser.exit(1, f"Package check failed: {error}\n")

@@ -47,9 +47,30 @@ class ArchPackage(unittest.TestCase):
             finally:
                 MODULE.ROOT = old_root
 
+    def test_independent_scopes_resolve_pinned_sources(self):
+        pins = MODULE.pins()
+        self.assertIn("bd-player", pins)
+        core = MODULE.dependency_pins(pins, MODULE.SESSION_PACKAGES[1:])
+        files = MODULE.dependency_pins(pins, ["bd-files"])
+        settings = MODULE.dependency_pins(pins, ["bd-settings"])
+        ember = MODULE.dependency_pins(pins, ["bd-ember"])
+        self.assertTrue({"bd-compositor", "bd-desktop", "bd-gui"} <= core.keys())
+        self.assertNotIn("bd-settings", core)
+        self.assertTrue({"bd-desktop", "bd-settings", "bd-gui"} <= settings.keys())
+        self.assertTrue({"bd-files", "bd-gui", "bd-editor"} <= files.keys())
+        self.assertTrue({"bd-ember", "bd-pty", "bd-terminal-view", "bd-gui"} <= ember.keys())
+        self.assertNotIn("bd-player", files)
+        self.assertNotIn("bd-compositor", files)
+        self.assertNotIn("bd-files", ember)
+        self.assertNotIn("bd-ember", core)
+        altered = {**pins, "bd-player": "0" * 40}
+        self.assertEqual(files, MODULE.dependency_pins(altered, ["bd-files"]))
+        with self.assertRaisesRegex(ValueError, "Unpinned"):
+            MODULE.dependency_pins({k:v for k,v in pins.items() if k != "bd-gui"}, ["bd-files"])
+
     def test_split_staging_owns_only_its_files(self):
         packages = ("baby-dragon-session", "bd-compositor", "bd-desktop", "weft",
-                    "synweft", "spool", "bd-player", "bd-mp3diags", "bd-files", "bd-monitor", "bd-viewer", "bd-settings", "bd-notes", "bd-edit", "bd-video", "bd-convert", "bd-fetch")
+                    "synweft", "spool", "bd-player", "bd-mp3diags", "bd-files", "bd-monitor", "bd-viewer", "bd-settings", "bd-notes", "bd-edit", "bd-video", "bd-convert", "bd-ember", "bd-fetch")
         with tempfile.TemporaryDirectory() as tmp:
             directory = Path(tmp)
             source = directory / "source"

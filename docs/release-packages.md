@@ -13,7 +13,7 @@ rest of the desktop:
 (cd target/fetch-release && sha256sum --strict -c SHA256SUMS.txt)
 ```
 
-Substitute any of the five named apps. Choose fresh output directories.
+Substitute any of the five named apps. Scoped package generation also supports Settings, Edit, Ember, Video, Convert, Notes and Viewer; the standalone release archive exporter is still limited to the five release apps. Choose fresh output directories.
 The generated recipe includes the pinned source archive for local Rust
 dependencies but builds only the selected app. Nothing is installed.
 Every new package embeds the revision manifest alongside its license and
@@ -38,7 +38,7 @@ A whole verified package snapshot can also produce all five archives at once:
 ```
 
 The generator accepts the prior complete eleven-package development snapshot
-or the expanded complete suite. It never silently combines mixed versions.
+or the expanded complete suite, including the earlier snapshot before Ember. It never silently combines mixed versions.
 All archives contain a top-level named directory, Linux x86-64 executables in
 `bin/`, any desktop entries and icons in `share/`, local license notices,
 a revision manifest, and a README identifying required runtime packages.

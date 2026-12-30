@@ -8,7 +8,45 @@ standalone applications from the exact sibling Git revisions in
 Sibling source archives exclude working-tree edits, untracked files and local
 configuration. Only the map's explicitly listed launcher/license files are
 added to the archive. A SHA-256-pinned source bundle and revision manifest are generated
-before building. Packages share the `baby-dragon` group and version.
+before building. Packages share the `baby-dragon` group. A complete snapshot shares one
+version; independent builds use only the selected app's pinned Cargo source
+dependency closure. The session, compositor and shell remain a matched set.
+
+## First installed desktop: independent versioning
+
+Keep Plasma, its login manager, and the current system unchanged while
+building. The minimal set comprises seven packages: baby-dragon-session,
+bd-compositor, bd-desktop, bd-settings, bd-files, bd-edit and bd-ember.
+Settings is an ordinary required dependency of bd-desktop, **not** pinned to
+the shell's exact package version. Shared Rust libraries such as bd-gui,
+bd-theme and bd-editor are linked into each consumer; their exact source
+revisions travel in that consumer's manifest. A shared library change means
+rebuilding affected apps, not installing a separate runtime GUI library.
+
+From this checkout, generate a fresh scoped build directory for each:
+
+```sh
+./scripts/package-arch --session target/first-session
+for app in bd-settings bd-files bd-edit bd-ember; do
+    ./scripts/package-arch --app "$app" "target/first-$app"
+done
+(cd target/first-session && makepkg)
+./scripts/check-arch-packages --session target/first-session
+for app in bd-settings bd-files bd-edit bd-ember; do
+    (cd "target/first-$app" && makepkg)
+    ./scripts/check-arch-packages --app "$app" "target/first-$app"
+done
+```
+
+Keep the app directories separate. The package version is the development
+baseline `0.5.0.dev.<newest-relevant-commit-time>` plus the packaging revision;
+an unrelated app commit does not bump that source closure. Actual crate
+versions remain independently managed; future stable releases can use
+reviewed per-project semantic tags. This does not change source API versions.
+The first snapshot should not be advertised as stable. Use the private
+n-local repository for reviewed signed packages, and keep older archives
+available for a deliberate rollback. Do not silently sync or install system
+packages during the build.
 
 ## Build without installing
 
@@ -57,11 +95,11 @@ does not register a session or install anything on the host. Do not add
 | bd-viewer | Image and PDF viewer (optional Poppler) |
 | bd-settings | Control Center and reviewed service controls |
 | bd-notes | Plain Markdown notebook using the shared editor |
+| bd-ember | Native GPU-rendered terminal emulator |
 
 Each binary and desktop asset is owned by its respective package. Cargo dependency license declarations and available bundled notice texts are included with each app; review upstream notices before public binary redistribution. No install
 hooks enable a service, edit the login manager, set a default application,
-touch music, or overwrite a user configuration. The default desktop session
-uses Foot; XWayland needs `xorg-xwayland` if you request it. Optional system
+touch music, or overwrite a user configuration. The desktop session prefers Ember when installed; Foot remains a recovery fallback; XWayland needs `xorg-xwayland` if you request it. Optional system
 status integrations use the already-running services on the machine when
 available. The session bus remains isolated.
 
@@ -75,12 +113,13 @@ sudo pacman -U ./*.pkg.tar.zst
 ```
 
 For only the native desktop, select the session, shell and compositor packages
-from the **same** snapshot. The session package pins both dependencies to its
-own version. For a local package repository, optionally generate a database
+from the **same** session snapshot, plus independently built Settings. The session
+package pins the two core dependencies to its own version; bd-desktop requires
+bd-settings without an exact-version pin. For a local package repository, optionally generate a database
 with `repo-add baby-dragon.db.tar.zst ./*.pkg.tar.zst`; this creates files only,
-not a pacman configuration. Package version reflects the newest source commit
-timestamp, with a packaging revision for recipe-only updates. Rebuild from a
-new snapshot for upgrades; never mix compositor and shell package versions.
+not a pacman configuration. Package version reflects the newest relevant source commit timestamp, with a
+packaging revision for recipe-only updates. Rebuild the affected scoped package
+for upgrades; never mix the compositor and shell from different session snapshots.
 
 For the five independent app PKGBUILDs and GitHub Release-ready tarballs, see
 [release packages](release-packages.md). The lock client and greeter remain
@@ -100,7 +139,7 @@ Plasma Login or greetd entry: native rendering/input and safe VT recovery
 still need deliberate physical validation before integrating a greeter.
 
 1. Switch to a spare VT (e.g. Ctrl+Alt+F3), log in normally.
-2. Run `baby-dragon-session`, or explicitly request advertised hardware options:
+2. Run `baby-dragon-session --split on` for the new floating-island layout, or explicitly request advertised hardware options:
    `baby-dragon-session --connector DP-3 --mode 3440x1440@144 --xwayland on`.
 3. Use Ctrl+Alt+Esc to exit; Ctrl+Alt+F2 to return to the existing Plasma session.
    Adaptive sync is explicitly opt-in with `--vrr on` on supported hardware.
@@ -114,11 +153,11 @@ does not promise Steam, Proton, or every X11 protocol is ready.
 
 ## Removal
 
-If you have installed the complete seventeen-package development set and want to remove them, exit the
+If you have installed the complete eighteen-package development set and want to remove them, exit the
 native session before running:
 
 ```sh
-sudo pacman -R baby-dragon-session bd-compositor bd-desktop weft synweft spool bd-player bd-mp3diags bd-files bd-monitor bd-fetch bd-viewer bd-settings bd-notes bd-edit bd-video bd-convert
+sudo pacman -R baby-dragon-session bd-compositor bd-desktop weft synweft spool bd-player bd-mp3diags bd-files bd-monitor bd-fetch bd-viewer bd-settings bd-notes bd-edit bd-video bd-convert bd-ember
 ```
 
 Omit any package you did not install or want to keep. This removes only

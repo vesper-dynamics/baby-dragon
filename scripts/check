@@ -32,7 +32,7 @@ for name in sorted(revisions):
     print(name)
 PY
 )
-        for repo in $projects $standalone; do
+        for repo in $projects bd-player bd-ember $standalone; do
             run_check "$repo" sh -c 'cd "../$1" && ./scripts/check' sh "$repo"
         done
         run_check downstream python3 scripts/downstream-test.py

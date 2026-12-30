@@ -5,6 +5,7 @@ import gzip
 import hashlib
 import io
 from pathlib import Path
+import posixpath
 import re
 import subprocess
 import tarfile
@@ -14,6 +15,8 @@ HOME = Path(__file__).resolve().parents[1]
 ROOT = HOME.parent
 PACKAGING = HOME / "packaging/arch"
 RELEASE_APPS = ("bd-player", "bd-mp3diags", "bd-files", "bd-monitor", "bd-fetch")
+INDEPENDENT_APPS = (*RELEASE_APPS, "bd-settings", "bd-edit", "bd-ember", "bd-video", "bd-convert", "bd-notes", "bd-viewer")
+SESSION_PACKAGES = ("baby-dragon-session", "bd-compositor", "bd-desktop")
 EXTRA = (
     "LICENSE", "scripts/private-bus", "scripts/run-native-session",
     "packaging/arch/baby-dragon-session", "packaging/arch/notices.py",
@@ -37,6 +40,50 @@ def pins():
                     raise ValueError(f"Missing exact commit: {name} {pin}")
                 result[name] = pin
     return dict(sorted(result.items()))
+
+
+def dependency_pins(revisions, roots):
+    """Collect exact local Cargo dependencies from pinned source manifests.
+
+    Include optional/development/workspace members: Cargo still resolves their
+    paths at build time. Internal workspace members stay in their own archive.
+    Refuse unpinned siblings rather than silently packaging an unrelated checkout.
+    """
+    selected = {}
+
+    def paths(value):
+        if isinstance(value, dict):
+            for key, item in value.items():
+                if key == "path" and isinstance(item, str):
+                    yield item
+                else:
+                    yield from paths(item)
+        elif isinstance(value, list):
+            for item in value:
+                yield from paths(item)
+
+    def visit(repo):
+        if repo in selected:
+            return
+        if repo not in revisions:
+            raise ValueError(f"Unpinned source dependency: {repo}")
+        pin = revisions[repo]
+        selected[repo] = pin
+        manifests = git(ROOT / repo, "ls-tree", "-r", "--name-only", pin).decode().splitlines()
+        for filename in manifests:
+            if posixpath.basename(filename) != "Cargo.toml":
+                continue
+            data = tomllib.loads(git(ROOT / repo, "show", f"{pin}:{filename}").decode())
+            for path in paths(data):
+                if posixpath.isabs(path):
+                    raise ValueError(f"Absolute source dependency: {repo}/{filename}: {path}")
+                resolved = posixpath.normpath(posixpath.join(repo, posixpath.dirname(filename), path))
+                dependency = resolved.split("/", 1)[0]
+                if dependency != repo:
+                    visit(dependency)
+    for root in roots:
+        visit(root)
+    return dict(sorted(selected.items()))
 
 
 def add_bytes(archive, name, data, mode, epoch):
@@ -72,12 +119,18 @@ def archive_sources(destination, revisions, epoch):
         add_bytes(archive, "source/REVISIONS", revision_text.encode(), 0o644, epoch)
 
 
-def prepare(destination, app=None, release_apps=False):
-    if app and release_apps:
-        raise ValueError("Choose one app or the five-app release group")
-    if app is not None and app not in RELEASE_APPS:
+def prepare(destination, app=None, release_apps=False, session=False):
+    if sum((app is not None, release_apps, session)) > 1:
+        raise ValueError("Choose an app, the session, or the release-app group")
+    if app is not None and app not in INDEPENDENT_APPS:
         raise ValueError(f"Unsupported standalone package: {app}")
     revisions = pins()
+    if app:
+        revisions = dependency_pins(revisions, (app,))
+    elif session:
+        revisions = dependency_pins(revisions, SESSION_PACKAGES[1:])
+    elif release_apps:
+        revisions = dependency_pins(revisions, RELEASE_APPS)
     epoch = max(int(git(ROOT / name, "show", "-s", "--format=%ct", pin))
                 for name, pin in revisions.items())
     # Arch version is monotonically increasing with source revisions; packaging
@@ -89,12 +142,14 @@ def prepare(destination, app=None, release_apps=False):
     with archive.open("rb") as stream:
         checksum = hashlib.file_digest(stream, "sha256").hexdigest()
     template = (PACKAGING / "PKGBUILD.in").read_text()
-    if app or release_apps:
-        scope = app if app else " ".join(RELEASE_APPS)
-        base = app if app else "baby-dragon-apps"
+    if app or release_apps or session:
+        names = (app,) if app else SESSION_PACKAGES if session else RELEASE_APPS
+        scope = " ".join(names)
+        build_scope = " ".join(name for name in names if name != "baby-dragon-session")
+        base = app if app else "baby-dragon-session" if session else "baby-dragon-apps"
         template = re.sub(r"^pkgbase=.*$", f"pkgbase={base}", template, flags=re.M)
         template = re.sub(r"^pkgname=\(.*\)$", f"pkgname=({scope})", template, flags=re.M)
-        template = re.sub(r"^_build_repos=\(.*\)$", f"_build_repos=({scope})", template, flags=re.M)
+        template = re.sub(r"^_build_repos=\(.*\)$", f"_build_repos=({build_scope})", template, flags=re.M)
         if app:
             template = re.sub(r"^url=.*$", f"url='https://github.com/vesper-dynamics/{app}'", template, flags=re.M)
     (destination / "PKGBUILD").write_text(
@@ -109,11 +164,12 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("destination", type=Path, help="new output directory")
     group = parser.add_mutually_exclusive_group()
-    group.add_argument("--app", choices=RELEASE_APPS, help="build one standalone app, not the split suite")
+    group.add_argument("--app", choices=INDEPENDENT_APPS, help="build one standalone app, not the split suite")
     group.add_argument("--release-apps", action="store_true", help="build only the five release applications")
+    group.add_argument("--session", action="store_true", help="build the matched session, compositor and shell")
     args = parser.parse_args()
     try:
-        prepare(args.destination.resolve(), args.app, args.release_apps)
+        prepare(args.destination.resolve(), args.app, args.release_apps, args.session)
     except (OSError, ValueError, RuntimeError, subprocess.CalledProcessError) as error:
         parser.exit(1, f"Package preparation failed: {error}\n")
 
