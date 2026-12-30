@@ -1,0 +1,56 @@
+#!/usr/bin/env bash
+# Test the exact first-session package payloads without installing or using the host session.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+[[ $# = 1 ]] || { echo "Usage: smoke-first-session PACKAGE_BUILD_DIRECTORY" >&2; exit 2; }
+base=$(realpath "$1")
+./scripts/check-arch-packages --session "$base/session"
+for app in bd-settings bd-files bd-edit bd-ember; do
+    ./scripts/check-arch-packages --app "$app" "$base/$app"
+done
+tmp=$(mktemp -d /tmp/bd-first-packages.XXXXXX)
+trap 'rm -rf -- "$tmp"' EXIT
+mkdir -m700 "$tmp"/{stage,home,config,data,cache,state,run,fixtures}
+for scope in session bd-settings bd-files bd-edit bd-ember; do
+    for package in "$base/$scope/"*.pkg.tar.zst; do
+        bsdtar -xf "$package" -C "$tmp/stage"
+    done
+done
+stage="$tmp/stage"
+clean_env=(env -i PATH="$stage/usr/bin:/usr/bin:/bin" HOME="$tmp/home"
+    XDG_CONFIG_HOME="$tmp/config" XDG_DATA_HOME="$tmp/data" XDG_CACHE_HOME="$tmp/cache"
+    XDG_STATE_HOME="$tmp/state" XDG_RUNTIME_DIR="$tmp/run"
+    XDG_CONFIG_DIRS="$tmp/config" XDG_DATA_DIRS="$stage/usr/share"
+    DBUS_SESSION_BUS_ADDRESS="unix:path=$tmp/no-session-bus"
+    DBUS_SYSTEM_BUS_ADDRESS="unix:path=$tmp/no-system-bus" LIBGL_ALWAYS_SOFTWARE=1)
+run() { local program=$1; shift; "${clean_env[@]}" timeout 30s "$stage/usr/bin/$program" "$@"; }
+run bd-compositor --describe-shortcuts >/dev/null
+run bd-compositor --describe-input-profile >/dev/null
+run bd-desktop --help >/dev/null
+"${clean_env[@]}" "$stage/usr/lib/baby-dragon/run-native-session" \
+    "$stage/usr/bin/bd-compositor" "$stage/usr/bin/bd-desktop" \
+    "$stage/usr/lib/baby-dragon/private-bus" --help | grep -F -- '--split on'
+for page in appearance taskbar bundles wallpaper display input audio connectivity shortcuts; do
+    run bd-settings --headless-check "$page"
+done
+test -r "$stage/usr/share/baby-dragon/bundles/vesper-dusk/appearance.json"
+"${clean_env[@]}" BD_SETTINGS_BUNDLE_CHECK=private BD_SETTINGS_BUNDLE_DIR="$stage/usr/share/baby-dragon/bundles"     timeout 30s "$stage/usr/bin/bd-settings" --bundle-flow-check
+mkdir "$tmp/fixtures/Documents"
+printf 'Synthetic file browser fixture\n' >"$tmp/fixtures/README.md"
+run bd-files --headless-check "$tmp/fixtures"
+printf 'fn fixture() {\n    println!("hi");\n}\n' >"$tmp/fixtures/main.rs"
+printf 'a second fixture\n' >"$tmp/fixtures/other.txt"
+cp "$tmp/fixtures/main.rs" "$tmp/original"
+run bd-edit --headless-check "$tmp/fixtures" "$tmp/fixtures/other.txt" "$tmp/fixtures/main.rs"
+cmp "$tmp/fixtures/main.rs" "$tmp/original"
+run bd-ember --headless-check
+if command -v gio >/dev/null && command -v update-desktop-database >/dev/null; then
+    update-desktop-database "$stage/usr/share/applications"
+    for mime in text/plain text/rust; do
+        "${clean_env[@]}" XDG_CURRENT_DESKTOP=BabyDragon gio mime "$mime" |
+            grep -F 'Default application' | grep -F 'org.babydragon.edit.desktop'
+    done
+    test ! -e "$tmp/config/mimeapps.list"
+fi
+test ! -e "$tmp/config/baby-dragon/settings.json"
+echo 'PASS the seven exact first-session packages, installed payloads and isolated app entrypoints (no installation).'

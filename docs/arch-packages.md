@@ -26,23 +26,28 @@ rebuilding affected apps, not installing a separate runtime GUI library.
 From this checkout, generate a fresh scoped build directory for each:
 
 ```sh
-./scripts/package-arch --session target/first-session
+base=target/first-session-$(date +%s)
+mkdir -p "$base"
+./scripts/package-arch --session "$base/session"
 for app in bd-settings bd-files bd-edit bd-ember; do
-    ./scripts/package-arch --app "$app" "target/first-$app"
+    ./scripts/package-arch --app "$app" "$base/$app"
 done
-(cd target/first-session && makepkg)
-./scripts/check-arch-packages --session target/first-session
+(cd "$base/session" && makepkg)
 for app in bd-settings bd-files bd-edit bd-ember; do
-    (cd "target/first-$app" && makepkg)
-    ./scripts/check-arch-packages --app "$app" "target/first-$app"
+    (cd "$base/$app" && makepkg)
 done
+./scripts/smoke-first-session "$base"
 ```
+
+The smoke checks package ownership and metadata, then exercises the exact
+payloads in private XDG directories, before installing.
 
 Keep the app directories separate. The package version is the development
 baseline `0.5.0.dev.<newest-relevant-commit-time>` plus the packaging revision;
 an unrelated app commit does not bump that source closure. Actual crate
 versions remain independently managed; future stable releases can use
-reviewed per-project semantic tags. This does not change source API versions.
+reviewed per-project semantic tags. Coordinate any incompatible shared settings
+schema changes, but do not require lockstep Settings package versions. This does not change source API versions.
 The first snapshot should not be advertised as stable. Use the private
 n-local repository for reviewed signed packages, and keep older archives
 available for a deliberate rollback. Do not silently sync or install system

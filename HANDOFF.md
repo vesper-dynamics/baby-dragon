@@ -949,3 +949,14 @@ explicit `--split on` option selects the new presentation. No greeter or
 system settings are changed. Fix duplicate player pin, add missing Ember
 archive checks and preserve old release snapshot support. The first-session
 packaging instructions are in docs/arch-packages.md.
+
+Built and verified all seven x86-64 package archives from their independent
+scopes, version `0.5.0.dev.1798650833-7`. Native compositor feature checks,
+Settings, Files, Vesper Edit and Ember checks passed, plus 32 map tests.
+The new `scripts/smoke-first-session` extracted the actual archives only
+into a private staging area and verified their payloads: nine Settings
+views and the bundle flow, Files fixture, Edit fixture and Baby Dragon MIME
+defaults, Ember PTY smoke, compositor schemas and launcher help. No host
+installation, physical VT or actual lock/authentication was attempted.
+DP-3 is detected by the native output inventory at 3440×1440. The local
+signed repository still needs a signing key and explicit trust setup.
