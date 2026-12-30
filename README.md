@@ -9,7 +9,7 @@ A configurable workspace, familiar tools, and optional AI collaboration, all
 built on the same visual foundations. Your files stay ordinary files; your
 tools work without an account or a model.
 
-[Explore the apps](#applications) · [Try the desktop](#desktop-foundations) · [Contribute](CONTRIBUTING.md) · [Current checkpoint](HANDOFF.md) · [Roadmap](ROADMAP.md) · [Distribution design](docs/distribution.md)
+[Explore the apps](#applications) · [Try the desktop](#desktop-foundations) · [UX design direction](docs/ux-design-direction.md) · [Contribute](CONTRIBUTING.md) · [Current checkpoint](HANDOFF.md) · [Roadmap](ROADMAP.md) · [Distribution design](docs/distribution.md)
 
 <!-- desktop-hero:start -->
 <a href="https://github.com/vesper-dynamics/bd-desktop"><img src="assets/screenshots/desktop.png" width="960" alt="Actual nested Baby Dragon desktop with Vesper Dusk wallpaper."></a>

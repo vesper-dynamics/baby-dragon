@@ -18,7 +18,7 @@
     {
       "repo": "bd-ember",
       "source": "assets/screenshots/main.png",
-      "commit": "f5a4970f453b797920b400d03439ff9468b6fba7",
+      "commit": "98fc8ed675688a16d1025f9abbcf09f9f699d182",
       "title": "Ember",
       "caption": "Native GPU-rendered terminal emulator backed by libghostty-vt.",
       "output": "bd-ember.png",

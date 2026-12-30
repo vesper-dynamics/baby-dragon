@@ -31,3 +31,9 @@ menu for secondary commands. Use the familiar three-line Menu icon for
 secondary actions, with a tooltip and accessible name, rather than a
 permanent More label. Do not introduce a permanent bar just because
 a capability exists.
+
+See [UX design direction](ux-design-direction.md) for the shared Material Design
+foundation: Material Symbols Rounded (`bd-gui`), the `Shape` and `Density`
+scales, the three-way state rule (hover lift, accent selection, 2px keyboard
+focus ring), default neutral `Dark`/`Light` palettes alongside personal Vesper
+identities, and the inline header menu pattern (`HeaderMenuState`).

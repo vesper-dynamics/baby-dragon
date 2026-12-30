@@ -29,7 +29,7 @@ while [ "$#" -gt 0 ]; do
         *) echo "Unknown option: $option" >&2; exit 2 ;;
     esac
 done
-case "$theme" in shared|vesper|obsidian|dawn|aurora|ember|matrix|ocean|forest|rose|solar|arctic|midnight) ;; *) echo "Unknown theme" >&2; exit 2;; esac
+case "$theme" in shared|dark|light|vesper|obsidian|dawn|aurora|ember|matrix|ocean|forest|rose|solar|arctic|midnight) ;; *) echo "Unknown theme" >&2; exit 2;; esac
 command -v foot >/dev/null || { echo "Install foot or use the explicit compositor options for another terminal" >&2; exit 2; }
 if [ -n "$xwayland" ]; then
     (cd "$root/bd-compositor" && CARGO_TARGET_DIR="$root/bd-compositor/target" cargo build --locked --features xwayland)
