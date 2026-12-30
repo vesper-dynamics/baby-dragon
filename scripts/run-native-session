@@ -10,21 +10,22 @@ if [ "${1:-}" = --help ] || [ "${1:-}" = -h ]; then
         '         --split on --vrr on --xwayland on --screencopy on --shortcuts /absolute/file.json' \
         '         --input-profile /absolute/file.json' \
         '         --audio-controls on|off (default on; off for read-only audio)' \
-        'Run only from a separately logged-in active text VT.' \
+        '         --managed-session on (verified login-manager session only)' \
+        'Run only from a separately logged-in active VT or the Baby Dragon login entry.' \
         'Ctrl+Alt+Esc exits; Ctrl+Alt+Fn switches VTs.'
     exit 0
 fi
 # bd-compositor independently validates controlling tty, foreground and seat.
-[ -t 0 ] && [ -z "${DISPLAY:-}${WAYLAND_DISPLAY:-}${WAYLAND_SOCKET:-}" ] || {
-    echo "Run only in a spare foreground text VT, not Plasma or SSH." >&2; exit 2;
+[ -z "${DISPLAY:-}${WAYLAND_DISPLAY:-}${WAYLAND_SOCKET:-}" ] || {
+    echo "Run only in a spare foreground text VT or the selected login session, not an existing desktop." >&2; exit 2;
 }
-case "$(tty)" in /dev/tty[1-9]|/dev/tty[1-5][0-9]|/dev/tty6[0-3]) ;; *) echo "A real Linux text VT is required." >&2; exit 2;; esac
 # Only native selectors/explicit opt-ins; never arbitrary launch programs.
 remaining=$#
 shortcut_override=
 input_profile_override=
 audio_controls=on
 audio_override=
+managed=
 split=
 [ $((remaining % 2)) -eq 0 ] || { echo "Missing native option value" >&2; exit 2; }
 while [ "$remaining" -gt 0 ]; do
@@ -51,6 +52,9 @@ while [ "$remaining" -gt 0 ]; do
             shift 2
             remaining=$((remaining-2))
             continue ;;
+        --managed-session)
+            [ -z "$managed" ] && [ "$2" = on ] || { echo "Specify --managed-session on once" >&2; exit 2; }
+            managed=on;;
         --screencopy|--vrr|--xwayland)
             [ "$2" = on ] || { echo "Use $1 on to explicitly enable it." >&2; exit 2; };;
         *) echo "Unknown native option: $1" >&2; exit 2;;
@@ -60,6 +64,10 @@ while [ "$remaining" -gt 0 ]; do
     shift 2
     remaining=$((remaining-2))
 done
+if [ -z "$managed" ]; then
+    [ -t 0 ] || { echo "Run only in a spare foreground text VT, not Plasma or SSH." >&2; exit 2; }
+    case "$(tty)" in /dev/tty[1-9]|/dev/tty[1-5][0-9]|/dev/tty6[0-3]) ;; *) echo "A real Linux text VT is required." >&2; exit 2;; esac
+fi
 if [ -z "$shortcut_override" ]; then
     config=${XDG_CONFIG_HOME:-}
     case "$config" in
@@ -82,7 +90,7 @@ elif command -v foot >/dev/null; then
 else
     echo "Install Ember or Foot before starting the session." >&2; exit 2
 fi
-set -- "$@" --media-keys on --shell-program "$desktop"
+set -- "$@" --media-keys on --polkit-agent on --shell-program "$desktop"
 [ "$audio_controls" = off ] || set -- "$@" --shell-arg --audio-controls
 [ -z "$split" ] || set -- "$@" --shell-arg --split
 XDG_CURRENT_DESKTOP=BabyDragon XDG_SESSION_DESKTOP=baby-dragon \

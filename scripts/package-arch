@@ -19,7 +19,7 @@ INDEPENDENT_APPS = (*RELEASE_APPS, "bd-settings", "bd-edit", "bd-ember", "bd-vid
 SESSION_PACKAGES = ("baby-dragon-session", "bd-compositor", "bd-desktop")
 EXTRA = (
     "LICENSE", "scripts/private-bus", "scripts/run-native-session",
-    "packaging/arch/baby-dragon-session", "packaging/arch/notices.py",
+    "packaging/arch/baby-dragon-session", "packaging/arch/org.babydragon.session.desktop", "packaging/arch/notices.py",
 )
 
 

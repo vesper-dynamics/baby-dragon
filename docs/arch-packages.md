@@ -15,7 +15,8 @@ dependency closure. The session, compositor and shell remain a matched set.
 ## First installed desktop: independent versioning
 
 Keep Plasma, its login manager, and the current system unchanged while
-building. The minimal set comprises seven packages: baby-dragon-session,
+building. The separately selectable experimental session entry is owned by
+baby-dragon-session; it never changes the default login session. The minimal set comprises seven packages: baby-dragon-session,
 bd-compositor, bd-desktop, bd-settings, bd-files, bd-edit and bd-ember.
 Settings is an ordinary required dependency of bd-desktop, **not** pinned to
 the shell's exact package version. Shared Rust libraries such as bd-gui,
@@ -83,7 +84,7 @@ does not register a session or install anything on the host. Do not add
 
 | Package | Purpose |
 | --- | --- |
-| baby-dragon-session | Explicit native text-VT launcher and private session bus |
+| baby-dragon-session | Native text-VT and experimental login entry, private session bus |
 | bd-compositor | Nested + DRM/KMS compositor with optional XWayland |
 | bd-desktop | Desktop shell, panel, notifications and launcher |
 | weft | Interactive shell |
@@ -141,9 +142,14 @@ For a disposable live image instead of an installed session, see the
 ## Run safely
 
 The installed command is `baby-dragon-session`. It refuses to run in a Plasma
-terminal, SSH, or a non-foreground text VT. It does **not** install an SDDM,
-Plasma Login or greetd entry: native rendering/input and safe VT recovery
-still need deliberate physical validation before integrating a greeter.
+terminal, SSH, or a non-foreground text VT. The installed package offers an
+additional **Baby Dragon (experimental)** Wayland choice in the existing
+login manager; selecting it does not replace Plasma or change its files.
+Managed mode validates the actual caller's local active logind session and
+VT before acquiring a seat. The first managed login still requires a
+deliberate physical test. The existing Polkit KDE agent is reused when
+installed; bd-polkit and bd-lock remain development fixtures, and the
+session must not be left unattended until secure locking is verified.
 
 1. Switch to a spare VT (e.g. Ctrl+Alt+F3), log in normally.
 2. Run `baby-dragon-session --split on` for the new floating-island layout, or explicitly request advertised hardware options:
@@ -151,6 +157,13 @@ still need deliberate physical validation before integrating a greeter.
 3. Use Ctrl+Alt+Esc to exit; Ctrl+Alt+F2 to return to the existing Plasma session.
    Adaptive sync is explicitly opt-in with `--vrr on` on supported hardware.
    Screenshots remain opt-in with `--screencopy on`.
+
+In the native Quick Settings session area, Log out requests normal window
+close and waits for application responses before exiting; a blocked logout
+can be cancelled. Restart and Shut down use normal logind policy after an
+explicit confirmation. No actual power or authentication was exercised in
+automated checks. A secure lock is not advertised until the native locking
+boundary and trusted locker pass validation.
 
 The checkout `./scripts/native-desktop --run` uses the same launcher path.
 Display options are startup choices, not persistent host settings. The

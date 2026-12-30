@@ -140,8 +140,14 @@ def check(directory, expected=None):
             if len(names) != len(set(names)) or (name != "baby-dragon-session" and name not in names):
                 raise ValueError(f"Missing or duplicate pinned source: {name}")
             manifests.add(manifest)
-        if any(item.startswith("usr/share/wayland-sessions/") for item in files):
+        session_entries = {item for item in files if item.startswith("usr/share/wayland-sessions/")}
+        allowed_session="usr/share/wayland-sessions/org.babydragon.session.desktop"
+        if session_entries and (name!="baby-dragon-session" or session_entries!={allowed_session}):
             raise ValueError(f"Unexpected greeter entry: {name}")
+        if allowed_session in files:
+            entry = read(package, allowed_session).decode()
+            if "Exec=/usr/bin/baby-dragon-session --managed-session on --split on" not in entry.splitlines():
+                raise ValueError("Managed login entry does not use the guarded session launcher")
     if set(found) != expected or len(versions) != 1:
         raise ValueError("Incomplete or mixed-version package group")
     if expected != LEGACY_GROUP and len(manifests) != 1:

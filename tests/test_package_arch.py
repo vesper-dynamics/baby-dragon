@@ -124,7 +124,8 @@ class ArchPackage(unittest.TestCase):
             self.assertIn(Path("usr/bin/bd-mp3diags-cli"), paths)
             self.assertIn(Path("usr/bin/bdfetch"), paths)
             self.assertIn(Path("usr/share/licenses/bd-fetch/LICENSE-fastfetch.txt"), paths)
-            self.assertFalse(any("wayland-sessions" in str(path) for path in paths))
+            self.assertEqual({path for path in paths if "wayland-sessions" in str(path)},
+                             {Path("usr/share/wayland-sessions/org.babydragon.session.desktop")})
 
     def test_non_tty_is_refused_without_launching(self):
         result = subprocess.run([HOME / "scripts/native-desktop", "--run", "--xwayland", "on"],

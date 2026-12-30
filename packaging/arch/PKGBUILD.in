@@ -105,16 +105,18 @@ _stage_app() {
     _stage_license "$repo"
 }
 package_baby-dragon-session() {
-    pkgdesc='Explicit native Baby Dragon text-VT session launcher'
-    depends=("bd-compositor=$pkgver-$pkgrel" "bd-desktop=$pkgver-$pkgrel" 'sh' 'dbus' 'foot' 'coreutils')
+    pkgdesc='Native Baby Dragon session and experimental login choice'
+    depends=("bd-compositor=$pkgver-$pkgrel" "bd-desktop=$pkgver-$pkgrel" 'sh' 'dbus' 'foot' 'coreutils' 'systemd')
     optdepends=('xorg-xwayland: X11 app compatibility with --xwayland on'
                 'bd-ember: native terminal emulator (preferred when installed)'
                 'weft: interactive shell' 'wireplumber: audio status and controls'
                 'networkmanager: network status' 'upower: battery status'
+                'polkit-kde-agent: transitional system authentication prompts'
                 'ttf-dejavu: baseline fonts')
     install -Dm755 "$srcdir/source/baby-dragon/packaging/arch/baby-dragon-session" "$pkgdir/usr/bin/baby-dragon-session"
     install -Dm755 "$srcdir/source/baby-dragon/scripts/private-bus" "$pkgdir/usr/lib/baby-dragon/private-bus"
     install -Dm755 "$srcdir/source/baby-dragon/scripts/run-native-session" "$pkgdir/usr/lib/baby-dragon/run-native-session"
+    install -Dm644 "$srcdir/source/baby-dragon/packaging/arch/org.babydragon.session.desktop" "$pkgdir/usr/share/wayland-sessions/org.babydragon.session.desktop"
     _stage_license baby-dragon
     install -Dm644 "$srcdir/source/REVISIONS" "$pkgdir/usr/share/doc/baby-dragon-session/REVISIONS"
 }

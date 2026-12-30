@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Baby Dragon (experimental)
+Comment=Native Baby Dragon desktop session
+Exec=/usr/bin/baby-dragon-session --managed-session on --split on
+TryExec=/usr/bin/baby-dragon-session
