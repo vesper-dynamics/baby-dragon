@@ -114,7 +114,10 @@ untrusted code.
 ## Desktop and hardware
 
 Wayland first: bd-compositor and bd-desktop, native applications, a familiar
-bottom taskbar as the target default, optional configurability. XWayland
+bottom taskbar as the target default, with optional dock and islands. The
+[shared UX direction](ux-design-direction.md) governs the native apps and
+shell: Material-first, familiar icons, content-first and on-demand controls.
+XWayland
 remains the compatibility path for applications and games that need X11;
 it is not a full legacy X11 desktop session. AMD graphics first: kernel
 amdgpu, Mesa/RADV, AMD firmware and microcode, tested VRR and high-refresh

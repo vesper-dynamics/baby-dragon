@@ -10,6 +10,11 @@ For custom chrome, check `client_window`, `resize_grips` and `panel_widths`. Syn
 
 For new apps or a future desktop shell start with the [foundation contract](../../bd-gui/docs/foundation.md). The headless check exercises real GPUI layout, native-input callbacks and deliberate keyboard actions; desktop layers are explicit requests, not a compositor.
 
+Material Symbols Rounded, shared Shape/Density and hover/selection/focus
+state rules live here. HeaderMenuState supports the left inline hamburger;
+keep a draggable header and adjacent sidebar/menu control. Use the design
+contract and verify a real consumer before changing component geometry.
+
 Shared action registry, virtual list, modal scope, local drag intents and
 scrollbar live in bd-gui. The optional document feature wraps bd-editor's
 bounded native session. Run the private gallery via

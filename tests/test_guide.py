@@ -22,6 +22,11 @@ class Guide(unittest.TestCase):
         })
         self.assertEqual(subprocess.check_output([GUIDE, "--deps", "bd-compositor"], text=True).splitlines(), ["bd-compositor"])
 
+    def test_files_internal_archive_adapter_is_not_a_sibling(self):
+        deps = subprocess.check_output([GUIDE, "--deps", "bd-files"], text=True).splitlines()
+        self.assertEqual(deps[-1], "bd-files")
+        self.assertNotIn("libarchive-ffi", deps)
+
     def test_independent_utility(self):
         result = subprocess.check_output([GUIDE, "--deps", "bd-process"], text=True)
         self.assertEqual(result.splitlines(), [

@@ -16,6 +16,9 @@ PROJECTS = (
     "bd-viewer", "bd-settings", "bd-notes", "bd-greeter", "bd-lock", "bd-portal", "bd-polkit",
     "vesper-setup", "bd-installer", "bd-video", "bd-convert",
 )
+# These new native terminal projects are independently versioned and pinned,
+# but not yet in the strict guided-project/documentation schema.
+REFERENCE_REVISIONS = ("bd-pty", "bd-terminal-view", "bd-ember")
 TOPICS = (*PROJECTS, "applications", "evidence", "submission", "topology", "utility")
 
 
@@ -53,6 +56,16 @@ def dependencies(name, active=()):
     for dep, spec in declared.items():
         if isinstance(spec, dict) and "path" in spec:
             if dep == name and spec["path"] == ".":
+                continue
+            # Files owns the narrow system libarchive adapter inside its
+            # checkout. It isn't another independent sibling repository.
+            if name == "bd-files" and dep == "libarchive-ffi" and spec["path"] == dep:
+                internal = ROOT / name / dep / "Cargo.toml"
+                if internal.resolve() != internal or not internal.is_file():
+                    raise ValueError("unexpected libarchive adapter path")
+                with internal.open("rb") as stream:
+                    if tomllib.load(stream)["package"]["name"] != dep:
+                        raise ValueError("libarchive adapter package mismatch")
                 continue
             if spec["path"] != f"../{dep}":
                 raise ValueError(f"review path dependency: {name} -> {dep}")
@@ -93,10 +106,10 @@ def revisions():
     """Compare sibling Git heads with the recorded integration checkpoint."""
     with (HOME / "revisions.toml").open("rb") as stream:
         pins = tomllib.load(stream)["revisions"]
-    if set(pins) != set(PROJECTS):
+    if set(pins) != set((*PROJECTS, *REFERENCE_REVISIONS)):
         raise ValueError("incomplete revision set")
     changed = []
-    for name in PROJECTS:
+    for name in (*PROJECTS, *REFERENCE_REVISIONS):
         git = ["git", "-C", str(ROOT / name)]
         head = subprocess.check_output([*git, "rev-parse", "HEAD"], text=True).strip()
         dirty = subprocess.check_output([*git, "status", "--porcelain"])

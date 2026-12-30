@@ -35,7 +35,7 @@ workspace's layout. Floating remains the default.
 
 
 The shell's versioned `panel.json` in the Baby Dragon configuration
-directory owns presentation (panel or dock), edge, reservation, named
+directory owns presentation (panel, dock or islands), edge, reservation, named
 item order, workspace count and pinned catalog IDs. Open Settings → Taskbar
 to draft, reorder, pin, reset or save explicitly. Default is one workspace;
 only enabled or actually used additional workspaces appear. Theme and layout
@@ -43,4 +43,6 @@ settings are not exposed as permanent panel buttons. Fallback launch flags prese
 `--panel-edge` is a temporary override. Use the compositor's actual mapped
 layer and logical work-area projection; the shell never owns client
 placement. The shared icon theme selects installed XDG icons, with the
-existing hicolor fallback.
+existing hicolor fallback. Follow the shared UX direction for the launcher grid,
+activity pill and exclusive anchored popovers; live thumbnails and true blur
+remain compositor work.

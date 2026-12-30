@@ -2,6 +2,36 @@
 
 **Development only.** [revisions.toml](revisions.toml) pins the sibling repositories.
 
+## 2026-12-30 · Shared UX and visual integration checkpoint
+
+The shared design direction is integrated into the root README, contributor
+and agent guidance, coding standards, shell composition decision, distribution
+design, roadmap and focused topics. Material-first, content-first, familiar
+iconography, spatially anchored controls, dependable window dragging and
+independent appearance/layout are product contracts, not only a design note.
+
+The actual optional islands shell was captured in both neutral Dark and Light,
+with the Apps grid, focus timer, calendar and private notifications. The
+current native app binaries were rebuilt and captured on a single isolated
+virtual Wayland output: Files, Edit, Player, Video, Convert, Monitor, Viewer,
+Notes, Settings, Synweft and MP3 Diags. Ember's own private fixture captured
+its terminal, splits and settings. All images show real application pixels
+with disposable files, silent metadata fixtures and the approved wallpaper.
+The gallery retains genuine terminal captures from the unchanged terminal apps;
+the shell source and native captures are committed in the owning repositories.
+
+The new gallery fixture tiles one window at a time to avoid clipped controls.
+The checkpoint records 35 guided projects plus the three independent native
+terminal references (bd-pty, bd-terminal-view and bd-ember).
+Existing visual regression probes sometimes failed to map concurrent virtual
+displays; the sequential capture fixture succeeded. These screenshots prove
+rendering, not full interaction or native hardware readiness. Previous full
+integration checks are preserved below as historical results. Do not treat
+this visual checkpoint as a new package release, physical login/lock test or
+production installation. Super+Space unification, true blur, live window
+previews, per-display/vertical islands and complete accessibility remain
+development work.
+
 ## 2026-12-29 · Stability checkpoint before new graphics features
 
 All 39 sibling/local repositories were compared directly with their GitHub

@@ -5,7 +5,7 @@
 Baby Dragon's shell is a replaceable presentation of compositor-owned
 windows and services. Keep the shell's layout declarative: named applets,
 their order, application IDs, edge, reservation and presentation. The
-panel and dock are alternative presentations of the same projection.
+panel, dock and modular islands are alternative presentations of the same projection.
 They do not own process state, media state, network state or compositor
 geometry. A fixed entry to configure the layout must survive removing any
 optional applet. Applet visibility does not authorize its service to take
@@ -31,6 +31,22 @@ make the wallpaper portable, without relocating the user's source.
 Unavailable icon themes fall back to the existing lookup path. Named
 font-family switching is a separate typography contract; font scaling
 already works across the suite.
+
+## Spatial and visual contract
+
+Follow the [shared UX design](../ux-design-direction.md): group related applets,
+keep optional controls out of the way, and open surfaces toward available
+screen space from the exact invoking control. Only one related shell popover
+is open at a time; opening one must not rearrange unrelated targets. The
+launcher supports focused search, an app grid and pinned favorites.
+Super and Super+Space are intended entry modes of one shared search surface;
+the bindings and direct-command breadth are still to be validated.
+
+Use neutral Dark/Light semantic roles and Material Symbols across shell and apps.
+The rounded/translucent island presentation exists as an option; true compositor
+backdrop blur, per-display/vertical islands, dodge-windows and live draggable
+window previews remain separate capabilities. Do not advertise a thumbnail
+where only window metadata is present.
 
 ## Verification
 

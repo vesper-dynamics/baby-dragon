@@ -1,5 +1,31 @@
 # Development priorities
 
+## Current direction: usable first, coherent everywhere
+
+The [shared UX direction](docs/ux-design-direction.md) is the desktop and
+app contract. The Dec 30 changes introduce Material Dark/Light roles,
+Material Symbols Rounded, shared shape/density and three-way state rules,
+inline header menu primitives, floating island composition, a focused
+launcher grid and optional contextual focus/media pill. Files, Edit,
+Player and Video received the first live-review corrections. These are
+development surfaces, not a claim that every UX proposal works.
+
+1. Verify common chrome in real daily use: left hamburger, adjacent menu
+   and sidebar, usable drag region, stable navigation, responsive sizing,
+   keyboard focus, accessibility and light/dark contrast. Finish Files
+   everyday behavior and Player artist/title filtering before expanding apps.
+2. Unify launch/search/action behavior and validate Super, Super+Space,
+   Alt+Tab and layout switching conflicts. Extend optional islands,
+   keyboard/touch interactions and quick controls against actual needs.
+3. Keep compositor dependencies explicit: live thumbnails and drag previews,
+   dodge-windows, per-display/vertical placement and real backdrop blur
+   are not prerequisites for solid surfaces. Design glass later as a complete
+   optional layer rather than isolated effects.
+4. Verify bd-lock and a working session Polkit agent before daily native
+   sessions; leave existing greeter intact. Audit XDG paths and package
+   boundaries before installing; apps should update independently and user
+   files survive upgrades/uninstall.
+
 ## Synweft
 
 Exercise Wayland title bar controls, physical typing, IMEs, clipboard, accessibility and save dialogs using [the Synweft guide](../synweft/docs/interface.md). Next, preserve the activity through restart and resolve external edits before offering in-place saves. Use the [ownership decision](docs/decisions/0003-synweft.md) to keep collaboration storage, document authority, Git and presentation independently testable. Broader observation, persistent attention indexes and a shared service remain future experiments.
@@ -132,7 +158,7 @@ multi-monitor and animated workspace previews remain separate followups.
 ## Changeable shell and appearance
 
 See [shell composition architecture](docs/decisions/0005-shell-composition.md).
-Keep applet ordering and panel/dock geometry separate from compositor
+Keep applet ordering and panel/dock/island geometry separate from compositor
 mechanics and service permissions. Portable reviewed appearance is separate
 from the layout. New applets and presentations should reuse the existing
 registry and projection; arbitrary executable extensions, installation of

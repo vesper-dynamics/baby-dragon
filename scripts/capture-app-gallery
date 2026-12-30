@@ -1,0 +1,35 @@
+#!/usr/bin/env bash
+# Capture real app windows in one disposable virtual seat, never the host.
+set -euo pipefail
+root=$(cd "$(dirname "$0")/.." && pwd)
+if [[ "${1:-}" != --isolated ]]; then
+    apps=(bd-files bd-edit bd-player bd-video bd-convert bd-monitor bd-viewer bd-notes bd-settings synweft bd-mp3diags)
+    for app in "${apps[@]}"; do
+        (cd "$root/../$app" && cargo build --locked --bin "$app")
+    done
+    (cd "$root/../bd-compositor" && cargo build --locked)
+    (cd "$root/../bd-desktop" && cargo build --locked --example appearance-capture)
+    mkdir -p "$root/target"
+    logs=$(mktemp -d "$root/target/app-gallery.XXXXXX")
+    echo "Private app gallery: $logs"
+    exec unshare --user --map-root-user --mount --net --pid --fork --kill-child --mount-proc --propagation private bash -c '
+        set -e
+        mount -t tmpfs -o mode=1777,size=512M tmpfs /tmp
+        mkdir -m1777 /tmp/.X11-unix
+        exec "$1/scripts/capture-app-gallery" --isolated "$2"
+    ' bash "$root" "$logs"
+fi
+test "$$" = 1 && test "$(id -u)" = 0
+test "$(stat -f -c %T /tmp)" = tmpfs && test ! -e /tmp/.X0-lock
+logs=$2
+tmp=$(mktemp -d /tmp/bd-daily-driver-smoke.XXXXXX)
+mkdir -p "$tmp"/{home,run,config/baby-dragon,cache,data}
+chmod 700 "$tmp/run"
+printf '{"theme":"dark"}\n' > "$tmp/config/baby-dragon/settings.json"
+env -i PATH=/usr/bin:/bin USER=fixture HOME="$tmp/home" XDG_RUNTIME_DIR="$tmp/run" \
+    XDG_CONFIG_HOME="$tmp/config" XDG_CACHE_HOME="$tmp/cache" XDG_DATA_HOME="$tmp/data" \
+    DBUS_SYSTEM_BUS_ADDRESS="unix:path=$tmp/no-system-bus" LIBGL_ALWAYS_SOFTWARE=1 \
+    VK_DRIVER_FILES=/usr/share/vulkan/icd.d/lvp_icd.json QT_QPA_PLATFORM=offscreen \
+    BD_DAILY_SMOKE=private BD_APPEARANCE_CAPTURE=private BD_VIDEO_TEST=private \
+    ROOT="$root" TMPROOT="$tmp" LOGS="$logs" timeout -k 5s 240s \
+    "$root/scripts/private-bus" python3 "$root/scripts/capture-app-gallery.py"

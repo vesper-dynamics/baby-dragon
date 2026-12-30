@@ -8,6 +8,22 @@ The [AI-led development approach](README.md#designed-for-ai-led-development) app
 
 Reproduce the behavior with a focused check, then read the public interface and its callers. Keep edits in the owning crate and exercise a real consumer when a shared contract changes. Record the commands and observed results so the person reviewing the change or the next agent can reproduce them.
 
+## Review how it feels, not just how it builds
+
+Read the [UX direction](docs/ux-design-direction.md) and
+[interface review standard](docs/style.md#interfaces-are-for-use-not-demonstration)
+before changing a visible behavior. Use the same bd-theme roles, bd-gui
+components and familiar input conventions across apps. Controls must open
+their related surfaces in place; do not hide unrelated navigation or consume
+the user's drag region. Exercise a real populated window as well as the
+empty state, and record actual keyboard/pointer behavior. Keep optional glass
+and compositor-dependent enhancements separate from the solid baseline.
+
+After review, capture the owning app on a disposable nested display with
+synthetic data, commit its screenshot, then refresh the main
+[gallery](docs/screenshots.md). Never capture the host display, actual
+documents or personal media.
+
 ## Narrow checkout
 
 `./scripts/guide --deps bd-process` prints the manifests needed in this layout, dependencies first. Full validation requires all siblings. The utility can be built without Weft, and Weft needs neither the utility nor its CLI framework. The development crates resolve their Baby Dragon dependencies through sibling checkouts.

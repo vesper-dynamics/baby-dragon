@@ -185,10 +185,16 @@ The visual language is a reusable design system across Baby Dragon, not a collec
 ### Application window anatomy
 
 - **Compact header:** a single restrained 42px header contains only useful app or document context, the familiar hamburger (`Icon::Menu`) control, and standard window controls. Routine toolbar actions may share the header where it stays clear; do not insert redundant titles or permanent rows.
-- **Contextual menus:** a hamburger expands familiar named menu groups (`File`, `Edit`, `View`, `Go`, etc.) inline in the existing header space, temporarily replacing ordinary context (`HeaderMenuState` in `bd-gui`). Menus open adjacent to their own labels, and dismissal restores the normal header and focus. For a small command set, a simple anchored `header_menu_dropdown()` is preferred.
+- **Contextual menus:** place the hamburger on the left by default; exceptions must reflect the layout, not convenience. Put sidebar controls on the side of the actual sidebar. A hamburger expands familiar named menu groups (`File`, `Edit`, `View`, `Go`, etc.) inline in the existing header space, temporarily replacing only its own header region, without hiding unrelated navigation (`HeaderMenuState` in `bd-gui`). Menus open adjacent to their own labels, and dismissal restores the normal header and focus. Preserve dependable empty titlebar drag space. For a small command set, a simple anchored `header_menu_dropdown()` is preferred.
 - **Navigation:** optional, resizable or collapsible sidebars are appropriate for Settings, Files, and other applications with meaningful hierarchy.
 - **Density:** offer comfortable and compact density as a common preference; preserve recognizable arrangements and accessible targets at either density.
 - **Window geometry:** use deliberately related outer and inner corner treatments. Outer rounding/clipping belongs to the window boundary, not individual content layers.
+
+### Everyday application behavior
+
+- Files: visible Back, Up and current location; Enter navigates. Omit redundant Go and Refresh controls. Ctrl+F reveals an on-demand filter. Places uses familiar icons alongside meaningful names; menu state cannot remove path/navigation. Preserve essential file workflows, including keyboard access, safe mutations, archives and removable storage.
+- Player: search actual artist and song title first; album metadata and filename fallback are secondary, not an opaque primary filter. An artist search should make playing that artist easy.
+- Video: menu rows use concise labels, current values and familiar selection/chevron affordances rather than repeating “Change.”
 
 ### Implementation boundaries
 

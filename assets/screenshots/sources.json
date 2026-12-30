@@ -4,26 +4,82 @@
     {
       "repo": "bd-desktop",
       "source": "assets/screenshots/desktop.png",
-      "commit": "b2b5fbee3255fe4e627fd109495f7b6cc8bddf62",
-      "title": "Vesper Linux desktop",
-      "caption": "Actual nested Baby Dragon desktop with Vesper Dusk wallpaper.",
+      "commit": "0cdc20e43a66d3b2b2b6a1ae0f64ab85d7ddf5c4",
+      "title": "Baby Dragon desktop",
+      "caption": "Actual nested Baby Dragon desktop: dark islands and Apps grid.",
       "output": "desktop.png",
-      "source_sha256": "ed1c15795de3529612634b06726e5e0cda800e1b7aa6f91f6d159e8d40b647ec",
-      "gallery_sha256": "ed1c15795de3529612634b06726e5e0cda800e1b7aa6f91f6d159e8d40b647ec",
+      "source_sha256": "a7ac641bbf792736e9bb222668fc1a9e89dbfc75fc952499b3a7044faee9dae7",
+      "gallery_sha256": "ceb93badcc501498e6eec94dbd32be94a31cf3710bf9611dae345e6a6f16c581",
       "dimensions": [
         1280,
         800
       ]
     },
     {
+      "repo": "bd-desktop",
+      "source": "assets/screenshots/desktop-light.png",
+      "commit": "0cdc20e43a66d3b2b2b6a1ae0f64ab85d7ddf5c4",
+      "title": "Light mode",
+      "caption": "The same island bar and launcher in Material Light.",
+      "output": "shell-desktop-light.png",
+      "source_sha256": "f0c03e96e9a3c50c34c47f341935602b6813fdde72611d3a6aa8aa143610cfa6",
+      "gallery_sha256": "7d02b80bd6ae247d7380bec433a373a76d8d3ee98cffac1eaf7668a121bb1fc6",
+      "dimensions": [
+        720,
+        450
+      ]
+    },
+    {
+      "repo": "bd-desktop",
+      "source": "assets/screenshots/activity.png",
+      "commit": "0cdc20e43a66d3b2b2b6a1ae0f64ab85d7ddf5c4",
+      "title": "Activity",
+      "caption": "The optional focus timer opens beside its island.",
+      "output": "shell-activity.png",
+      "source_sha256": "e9acd75ffb5e95ed6c26ba8597415f126d349b51b39a019b4410d14e11808583",
+      "gallery_sha256": "d06cfaca4a6962655070138c89da437fc5a47df84c1897315f311d6de3cfd1e5",
+      "dimensions": [
+        720,
+        450
+      ]
+    },
+    {
+      "repo": "bd-desktop",
+      "source": "assets/screenshots/calendar.png",
+      "commit": "0cdc20e43a66d3b2b2b6a1ae0f64ab85d7ddf5c4",
+      "title": "Calendar",
+      "caption": "The calendar opens beside the clock.",
+      "output": "shell-calendar.png",
+      "source_sha256": "6a038f3cf7113b97052878293174ee59e13276473651185cf0f3572fdabc71b1",
+      "gallery_sha256": "c43028bc6bc22fd5dde465783ef3ee90edccc7f6131815911aa6eea7a913c7e3",
+      "dimensions": [
+        720,
+        450
+      ]
+    },
+    {
+      "repo": "bd-desktop",
+      "source": "assets/screenshots/notifications.png",
+      "commit": "0cdc20e43a66d3b2b2b6a1ae0f64ab85d7ddf5c4",
+      "title": "Notifications",
+      "caption": "A real private notification center with example messages.",
+      "output": "shell-notifications.png",
+      "source_sha256": "e68942b4685ca071a1c39ec07d10e4ea11c0820450dc733d4a02d9a880bb56dc",
+      "gallery_sha256": "4402814f18a5c4d5f07bcc4e22438a2054685c423f9378add31ec84d9a03d8d6",
+      "dimensions": [
+        720,
+        450
+      ]
+    },
+    {
       "repo": "bd-ember",
       "source": "assets/screenshots/main.png",
-      "commit": "98fc8ed675688a16d1025f9abbcf09f9f699d182",
+      "commit": "72f73d795c7551519d1b3df8bacb230d71e7587c",
       "title": "Ember",
       "caption": "Native GPU-rendered terminal emulator backed by libghostty-vt.",
       "output": "bd-ember.png",
-      "source_sha256": "341cce80099ae01f7c9c34c5f556380c002792df3acc5779d7810f96ad7d6980",
-      "gallery_sha256": "3c34c02f57bab7fdca69d37bc21bd977206dff05446a5d8c170ed63041a7ac5b",
+      "source_sha256": "2ea70db16164cef6ca5e1f38c26cb3af03fa262ada0e3c433fa75f73ec6d979c",
+      "gallery_sha256": "6300141e0791508d8e8984d205b31f2769aead5d9f96959ead979c3b828f4054",
       "dimensions": [
         720,
         430
@@ -32,12 +88,12 @@
     {
       "repo": "bd-files",
       "source": "assets/screenshots/main.png",
-      "commit": "6444c01052bbf723bbed79d56847c41ca01197af",
+      "commit": "59fb22dd38b58d5f2de59f00f9c548dad51f6c42",
       "title": "Baby Dragon Files",
       "caption": "Folder-first file management with built-in archives.",
       "output": "bd-files.png",
-      "source_sha256": "dfee0f11e7adf84dbae389ae25c524226ab05e4113bd1fefa76de9fcc9dc58d9",
-      "gallery_sha256": "fe5621a73d9879c6e97f028937588c798fdee55f95f6783de323b7495655316b",
+      "source_sha256": "113ef54b2e249fdd3911c0268196fe628fba60267eebba61e2b7a3c0f2705429",
+      "gallery_sha256": "5f161f12e9b0efe5b574260e3bc3350832aacd2d650ce4afe2a60e295c9e6fba",
       "dimensions": [
         720,
         450
@@ -46,12 +102,12 @@
     {
       "repo": "bd-edit",
       "source": "assets/screenshots/main.png",
-      "commit": "b7359ddc786a266a2665b89be1ff290b21f77f84",
+      "commit": "0df2a916f50e26841fc449af4bb87ca3327ca377",
       "title": "Vesper Edit",
       "caption": "Native text and source editing.",
       "output": "bd-edit.png",
-      "source_sha256": "adb02f20b9afe4385712810c506fdd1c07408be9aa75f82bec832f476049ae9e",
-      "gallery_sha256": "40f394ae71acaa0bb65ce3c32f80c2a323d87ac7ce979316f6f69038fd8eaba1",
+      "source_sha256": "28a84fdbcb16048de866571c0f38cbbfc81a7f9cb55bd26105d77726e0d4851f",
+      "gallery_sha256": "dcb86dc5e820cde3030c0a378563e512c5b504018087cfdd20a29288fc088cb1",
       "dimensions": [
         720,
         450
@@ -60,12 +116,12 @@
     {
       "repo": "bd-player",
       "source": "assets/screenshots/main.png",
-      "commit": "ba349b23e658f54a788a1fbda1958d5a6ab72c9c",
+      "commit": "5d20df3683c9e62bbabd12845d68bc2f012cf9a3",
       "title": "Baby Dragon Player",
       "caption": "Your music, folders and queues.",
       "output": "bd-player.png",
-      "source_sha256": "484adebf6fae21fd23b0be94a3cb619f2bab63db9deaf564544e15b8af15bf92",
-      "gallery_sha256": "cc8756967523b5240612d421bffe6361293e0030f9f4fbfa0ac36f45cbdc18bb",
+      "source_sha256": "053e3b6c2ec7d5859c33c346d6ed1dd8c48094966845568539066907804256bb",
+      "gallery_sha256": "b36b8d3ad4c219a21dcaedd782dd5de03a44f88ff07dcc447930e48c239bced0",
       "dimensions": [
         720,
         450
@@ -74,12 +130,12 @@
     {
       "repo": "bd-convert",
       "source": "assets/screenshots/main.png",
-      "commit": "9323163380f1daf5c99f108a215b6b4567d17248",
+      "commit": "541a534605ba147b941e586018d3ac84ae3f4867",
       "title": "Baby Dragon Convert",
       "caption": "Convert albums to LAME MP3 V0 with tags and artwork.",
       "output": "bd-convert.png",
-      "source_sha256": "463b15abb4b28366dfdf1f4844c713e239204a0b9dc070103882a84a3302cb80",
-      "gallery_sha256": "6756e107a452d41b0c277f18d25b9a69f4eae650b879df0da7390c221a1ffebb",
+      "source_sha256": "29a315e98ee96f11e3b835efc7824af7e788d02291120c03716dbaf7138d3977",
+      "gallery_sha256": "ee298aad10d46a3b31245a50d98f8b931aeb71efc4ef2ccd0903b9f4127ffa87",
       "dimensions": [
         720,
         450
@@ -88,12 +144,12 @@
     {
       "repo": "bd-video",
       "source": "assets/screenshots/main.png",
-      "commit": "f612b4885f79125da9d35206f3bc97ddf692d45b",
+      "commit": "d94c6c9bd28048e4fb4061f0e9339720fb85ca9c",
       "title": "Baby Dragon Video",
       "caption": "Watch local movies, with subtitles and playback controls.",
       "output": "bd-video.png",
-      "source_sha256": "227cbbb995d818e74d6e13cbfcc76fb507f06ca2cb4ac99c84111d8acaf5193e",
-      "gallery_sha256": "f354f97bd0bf1919902d9e20e9715d01097c0b43e67d1bdfced328bc5c5ffc1c",
+      "source_sha256": "b4ef2a130ef4192d4cab55e02491ddd1ebc9c59f51b0032feb3c0a1f503f386e",
+      "gallery_sha256": "e689570b641ba91751d26ccacc0402eedfe91b32adb55253f8a8d4f56b0f3bcc",
       "dimensions": [
         720,
         450
@@ -102,26 +158,26 @@
     {
       "repo": "synweft",
       "source": "assets/screenshots/main.png",
-      "commit": "fafcc85841d755e5b887c1e9545a8d5fe722588e",
+      "commit": "585b2b06679fd0eb90ad38ded16dba1a09b10239",
       "title": "Synweft",
       "caption": "A native workspace for human\u2013AI collaboration.",
       "output": "synweft.png",
-      "source_sha256": "556e3df0237fcc72846d0eedf39629a2a27e1661aa0e3d40ab8a2e24a7e77064",
-      "gallery_sha256": "cbae11cfaa7f17bc661e84be160549d869cc4f192b90f73e07213ad0206b5330",
+      "source_sha256": "ae28994b2091a4b7ae1afa632c1efb344a674920c28ba9338f6e0cdbbade5b6d",
+      "gallery_sha256": "b3bda16098cc0a85cbea215de90b484a97833473fbe6a5cf390389f2a6b41609",
       "dimensions": [
         720,
-        441
+        450
       ]
     },
     {
       "repo": "bd-monitor",
       "source": "assets/screenshots/main.png",
-      "commit": "309f1cae95204a31c23c2a2b2161332f4bffc538",
+      "commit": "ba6ecc92e4f239d6f308d8fceb04c1cded41c6ad",
       "title": "Baby Dragon Monitor",
       "caption": "CPU, memory, GPU and process inspection.",
       "output": "bd-monitor.png",
-      "source_sha256": "075bc860dece799002d1f3fba239c0e1801ab264d47efdf048bcdc233baba512",
-      "gallery_sha256": "15fbc68d18dd9fb7c7408156d5ad51647a53295c3f1bb8a4120236ccfa2fd08e",
+      "source_sha256": "0755512dd7a789e16f3e03dc91a88fbb355bfc42b3577ce775df4bcd9a4620e8",
+      "gallery_sha256": "ca62cbd14dc02dfc74c51a10d9cd1620648738a7fdf3327335ee4fcd03b230d6",
       "dimensions": [
         720,
         450
@@ -130,12 +186,12 @@
     {
       "repo": "bd-viewer",
       "source": "assets/screenshots/main.png",
-      "commit": "09eac172bd0ab149565b359ec9b35447562eea9c",
+      "commit": "a8bdde97f2696a937bb48c97eace57aff4ce87a5",
       "title": "Image & PDF Viewer",
       "caption": "Browse local images and PDF documents.",
       "output": "bd-viewer.png",
-      "source_sha256": "2f8729487d9cfd26400f7c40e4bd422768c90621a4a2ce6e6a37bc83edf8fc6a",
-      "gallery_sha256": "0fce3c319843a3cca23a8a20380ab97f39119f4e6085a128d93dd30089abc585",
+      "source_sha256": "fbedc8a1ddd7ed54155bc3924167b9946ef1192ccacd3e1120214859e9621ece",
+      "gallery_sha256": "614e5b60647ce7c6e3c14bac0182d055f78107183dcbf1f4dd8590934e61c3c2",
       "dimensions": [
         720,
         450
@@ -144,12 +200,12 @@
     {
       "repo": "bd-notes",
       "source": "assets/screenshots/main.png",
-      "commit": "4508e726a328af312f56230003a7e7bddf9a854d",
+      "commit": "ae9df146f4c06d880b5dc3405ec74faa8e380d1d",
       "title": "Baby Dragon Notes",
       "caption": "Plain Markdown, searchable folders and backlinks.",
       "output": "bd-notes.png",
-      "source_sha256": "770badcac8469585c9923e6e1d6388a38483f601f29474142294cdd787b5f856",
-      "gallery_sha256": "c04c0053cad6a8ec8905a63e1d79356d8f79ec92502ea4624d437303662c1ce7",
+      "source_sha256": "0e751101d56b350e6ebc91ae4dab10cc9fb98ca2319cb7d59d84bdec53e42538",
+      "gallery_sha256": "70399de3d3e9fd020a35c5c44af75e6b9cb03316015542c85663c52e87b8126f",
       "dimensions": [
         720,
         450
@@ -158,12 +214,12 @@
     {
       "repo": "bd-settings",
       "source": "assets/screenshots/main.png",
-      "commit": "c8940ea4cf7316ff7f3e9c8cadb2731d7f5c5dd9",
+      "commit": "59b4bb2bb8aaa77a6c89104ff4597060ccd254f2",
       "title": "Control Center",
       "caption": "Shared appearance and deliberate system controls.",
       "output": "bd-settings.png",
-      "source_sha256": "3183f15c5e3fdc36b20c03c5fd7304afbd17c009feb181182e16fda5aac9f29d",
-      "gallery_sha256": "99ae22b3e652784a326929e714f8674670bbbcd45f5965202903b4c90fc9534b",
+      "source_sha256": "0816d4a1aa1fa5e7895a471f69f01c559d23936a450348b9480801af558e2346",
+      "gallery_sha256": "2cc59b0940d68d962f561bc72b62ae9f4c3c541f868316dc123b327ff4314f03",
       "dimensions": [
         720,
         450
@@ -172,12 +228,12 @@
     {
       "repo": "bd-mp3diags",
       "source": "assets/screenshots/main.png",
-      "commit": "3b5f75ee78f1cb67b74e6c3bcb7f562ebe595b43",
+      "commit": "a9dfb590f1f73566a79c2d357da669c24cfac25b",
       "title": "MP3 Diags",
       "caption": "Diagnose MP3 files before explicitly repairing them.",
       "output": "bd-mp3diags.png",
-      "source_sha256": "00e77faa7dcaaf608189ca14154574c4f4607d9440f1bcf7a0ba4b69b9c5fc54",
-      "gallery_sha256": "e8303059f763c3be2a42cb77ce03b9b88795eab961c83685ab1d6491fa61b659",
+      "source_sha256": "c73a565c47697a186a3181d82d82e8bf81d51077af5510a054a4a50584cf8839",
+      "gallery_sha256": "0d48a2d21fcb661e742d73b4b559281f5b500dcf8d98d3849a503914dcce2337",
       "dimensions": [
         720,
         450

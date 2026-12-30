@@ -5,16 +5,16 @@
 **A desktop that gets out of your way.**
 
 Baby Dragon is the native Rust desktop and application suite for **Vesper Linux**.
-A configurable workspace, familiar tools, and optional AI collaboration, all
-built on the same visual foundations. Your files stay ordinary files; your
-tools work without an account or a model.
+A content-first workspace with a quiet, configurable bar, familiar native
+applications and optional AI collaboration. Your files stay ordinary files;
+your tools work without an account or a model.
 
 [Explore the apps](#applications) · [Try the desktop](#desktop-foundations) · [UX design direction](docs/ux-design-direction.md) · [Contribute](CONTRIBUTING.md) · [Current checkpoint](HANDOFF.md) · [Roadmap](ROADMAP.md) · [Distribution design](docs/distribution.md)
 
 <!-- desktop-hero:start -->
-<a href="https://github.com/vesper-dynamics/bd-desktop"><img src="assets/screenshots/desktop.png" width="960" alt="Actual nested Baby Dragon desktop with Vesper Dusk wallpaper."></a>
+<a href="https://github.com/vesper-dynamics/bd-desktop"><img src="assets/screenshots/desktop.png" width="960" alt="Actual nested Baby Dragon desktop: dark islands and Apps grid."></a>
 
-<sub>Real nested desktop capture · Vesper Dusk · development preview</sub>
+<sub>Real nested desktop capture · Material Dark · optional floating islands · Vesper Dusk wallpaper</sub>
 <!-- desktop-hero:end -->
 
 **Development preview · Linux · Rust / Wayland / GPUI · [MIT](LICENSE)**
@@ -23,6 +23,59 @@ The real nested desktop is runnable today. Native hardware and login remain
 experimental; Vesper Linux is not yet a verified daily-driver distribution.
 You can try the nested shell without replacing your current desktop or
 installing a login session.
+
+## One experience, from the bar to every app
+
+> The computer should feel like a place where you do things, not a machine you have to operate. The interface stays out of the way, while everything you need remains within reach.
+
+- **Familiar, not cluttered.** Apps, a clock, running windows and relevant
+  status are within reach. Use a conventional bar, dock or floating islands;
+  the launcher, calendar and contextual panels open beside their controls.
+  The new launcher offers a grid and focused search; the optional activity
+  island brings media and a focus timer to the bar.
+- **One design language.** Neutral Material Dark and Light palettes, rounded
+  Material Symbols, consistent shape, spacing and focus states. Personal
+  Vesper themes are an independent preference. Solid, readable surfaces come
+  first; a coherent optional glass treatment is the longer-term direction.
+- **Content gets the space.** Compact headers, familiar left-side hamburger
+  and adjacent sidebar controls, reliable window drag space, and secondary
+  commands revealed only when needed. Files, Edit and Player prioritize
+  everyday tasks rather than filling the window with controls.
+
+This is the shared direction, not a separate skin. The
+[design direction](docs/ux-design-direction.md) defines the behavior;
+[implementation standards](docs/style.md) and the [roadmap](ROADMAP.md)
+distinguish foundations from work still to do. The current nested implementation
+is a development preview: not all proposed shortcuts, islands, thumbnails or
+display behavior are implemented.
+
+<!-- shell-gallery:start -->
+Real shell surfaces, anchored to the controls that opened them.
+<table>
+<tr>
+<td width="50%" valign="top">
+<img src="assets/screenshots/shell-desktop-light.png" width="420" alt="Light mode"><br>
+<strong>Light mode</strong><br>The same island bar and launcher in Material Light.
+</td>
+<td width="50%" valign="top">
+<img src="assets/screenshots/shell-activity.png" width="420" alt="Activity"><br>
+<strong>Activity</strong><br>The optional focus timer opens beside its island.
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<img src="assets/screenshots/shell-calendar.png" width="420" alt="Calendar"><br>
+<strong>Calendar</strong><br>The calendar opens beside the clock.
+</td>
+<td width="50%" valign="top">
+<img src="assets/screenshots/shell-notifications.png" width="420" alt="Notifications"><br>
+<strong>Notifications</strong><br>A real private notification center with example messages.
+</td>
+</tr>
+</table>
+
+[More captures and reproducible sources](docs/screenshots.md).
+<!-- shell-gallery:end -->
 
 ## Applications
 
@@ -150,9 +203,9 @@ install Vesper Linux on physical hardware. See [installer boundaries and VM gate
 
 ## What makes it different?
 
-- **Your desktop, your way.** Floating or grid-tiling workspaces, a visual
-  overview, configurable panel or dock, and portable appearance bundles with
-  shared colors, icons, wallpaper and typography scale.
+- **Your desktop, your way.** Configurable panel, dock or islands, optional
+  workspaces and floating or grid-tiling layouts. Appearance bundles remain
+  independent of layout.
 - **Useful without AI.** Edit documents, work in a terminal, manage files,
   browse images, listen to music, and inspect your computer using native
   applications. Collaboration is an optional capability, not a prerequisite.
@@ -172,7 +225,7 @@ Each repository gives contributors a narrow starting point in `AGENTS.md`, expli
 
 ## Desktop foundations
 
-[bd-desktop](https://github.com/vesper-dynamics/bd-desktop) provides the shell and a synthetic attention prototype. [bd-compositor](https://github.com/vesper-dynamics/bd-compositor) supplies both isolated nested Wayland rendering and an experimental opt-in native DRM/KMS/session backend; no native greeter session is installed. Both develop independently.
+[bd-desktop](https://github.com/vesper-dynamics/bd-desktop) owns the bar, islands, launcher and anchored panels, with an optional contextual activity surface and a separate synthetic attention prototype. [bd-compositor](https://github.com/vesper-dynamics/bd-compositor) supplies both isolated nested Wayland rendering and an experimental opt-in native DRM/KMS/session backend; no native greeter session is installed. Both develop independently.
 
 ### First look: nested desktop
 
@@ -228,7 +281,7 @@ Existing player and MP3 Diags mascot artwork stays unchanged. See [visual identi
 | Terminal application | [`bd-ui` framework guide](https://github.com/vesper-dynamics/bd-ui/blob/main/docs/framework.md) for Ratatui layouts, widgets, typed input, and incremental rendering. [`bd-terminal`](https://github.com/vesper-dynamics/bd-terminal) handles terminal I/O and screen lifecycle. | [Spool](https://github.com/vesper-dynamics/spool) for Git and inline diffs. [bd-showcase](https://github.com/vesper-dynamics/bd-showcase) for reusable widgets. |
 | Native graphical application | [`bd-gui` framework guide](https://github.com/vesper-dynamics/bd-gui#build-a-native-application) for GPUI window setup, labeled controls, panel layout, and semantic colors. The application owns focus, actions, and transitions. | [Synweft](https://github.com/vesper-dynamics/synweft) for editor, conversation, and Git views. |
 
-Both frameworks use the visual roles in [`bd-theme`](https://github.com/vesper-dynamics/bd-theme). Keep editing, Git, and collaboration logic in their domain crates so a terminal and a graphical app can use the same operations. Spool and Synweft both use [`bd-git`](https://github.com/vesper-dynamics/bd-git) for Git and in-place diffs.
+Both frameworks use the visual roles in [`bd-theme`](https://github.com/vesper-dynamics/bd-theme). Native windows share Material Symbols Rounded, shape and density tokens, accessible focus, and header/menu primitives in bd-gui. Follow the [UX contract](docs/ux-design-direction.md#11-one-product-wide-design-system) and [review standard](docs/style.md) before adding app-specific controls. Keep editing, Git, and collaboration logic in their domain crates so a terminal and a graphical app can use the same operations. Spool and Synweft both use [`bd-git`](https://github.com/vesper-dynamics/bd-git) for Git and in-place diffs.
 
 ## Try Synweft
 

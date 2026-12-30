@@ -19,8 +19,14 @@ OUT = HOME / "assets/screenshots"
 MANIFEST = OUT / "sources.json"
 MAX_SOURCE = 8 * 1024 * 1024
 MAX_THUMB = 2 * 1024 * 1024
-HERO = ("bd-desktop", "assets/screenshots/desktop.png", "Vesper Linux desktop",
-        "Actual nested Baby Dragon desktop with Vesper Dusk wallpaper.")
+HERO = ("bd-desktop", "assets/screenshots/desktop.png", "Baby Dragon desktop",
+        "Actual nested Baby Dragon desktop: dark islands and Apps grid.")
+SHELL_DETAILS = (
+    ("desktop-light.png", "Light mode", "The same island bar and launcher in Material Light."),
+    ("activity.png", "Activity", "The optional focus timer opens beside its island."),
+    ("calendar.png", "Calendar", "The calendar opens beside the clock."),
+    ("notifications.png", "Notifications", "A real private notification center with example messages."),
+)
 APPS = (
     ("bd-ember", "Ember", "Native GPU-rendered terminal emulator backed by libghostty-vt."),
     ("bd-files", "Baby Dragon Files", "Folder-first file management with built-in archives."),
@@ -44,6 +50,8 @@ APPS = (
 
 def entries():
     yield (*HERO, "desktop.png", True)
+    for filename, title, caption in SHELL_DETAILS:
+        yield "bd-desktop", f"assets/screenshots/{filename}", title, caption, f"shell-{filename}", False
     for repo, title, caption in APPS:
         yield repo, "assets/screenshots/main.png", title, caption, f"{repo}.png", False
 
@@ -105,7 +113,7 @@ def hero_markdown(item):
     return (
         f'<a href="https://github.com/vesper-dynamics/{item["repo"]}">'
         f'<img src="assets/screenshots/{item["output"]}" width="960" alt="{item["caption"]}"></a>\n\n'
-        '<sub>Real nested desktop capture · Vesper Dusk · development preview</sub>'
+        '<sub>Real nested desktop capture · Material Dark · optional floating islands · Vesper Dusk wallpaper</sub>'
     )
 
 
@@ -118,20 +126,37 @@ def replace_section(body, marker, value):
     return left + start + "\n" + value + "\n" + end + right
 
 
+def shell_cards(items):
+    lines = ["Real shell surfaces, anchored to the controls that opened them.", "<table>"]
+    for index in range(0, len(items), 2):
+        lines.append("<tr>")
+        for item in items[index:index + 2]:
+            title, caption, output = (item[k] for k in ("title", "caption", "output"))
+            lines.extend([
+                '<td width="50%" valign="top">',
+                f'<img src="assets/screenshots/{output}" width="420" alt="{title}"><br>',
+                f'<strong>{title}</strong><br>{caption}',
+                '</td>',
+            ])
+        lines.append("</tr>")
+    lines.extend(["</table>", "", "[More captures and reproducible sources](docs/screenshots.md)."])
+    return "\n".join(lines)
+
+
 def render_readme(body, records):
-    return replace_section(
-        replace_section(body, "desktop-hero", hero_markdown(records[0])),
-        "application-gallery", app_cards(records[1:])
-    )
+    count = len(SHELL_DETAILS) + 1
+    body = replace_section(body, "desktop-hero", hero_markdown(records[0]))
+    body = replace_section(body, "shell-gallery", shell_cards(records[1:count]))
+    return replace_section(body, "application-gallery", app_cards(records[count:]))
+
 
 
 def render_credits(records):
     lines = [
         "# Screenshot gallery", "",
         "These are genuine application captures from isolated nested or terminal",
-        "fixtures with example data. They are",
-        "not design mockups or demonstrations",
-        "of verified native hardware operation. Gallery copies are resized only",
+        "fixtures with example data, not design mockups or demonstrations of",
+        "verified native hardware operation. Gallery copies are resized only",
         "to keep page loading quick; the original images and README context remain",
         "in each owning repository. No user documents, music, shell history,",
         "credentials, or physical desktop content is intentionally captured.", "",
@@ -141,7 +166,16 @@ def render_credits(records):
     for row in records:
         link = f"https://github.com/vesper-dynamics/{row['repo']}/blob/{row['commit']}/{row['source']}"
         lines.append(f"| {row['title']} | [PNG]({link}) | [PNG](../assets/screenshots/{row['output']}) |")
-    lines += ["", "Maintain the gallery after a reviewed screenshot update:", "",
+    lines += ["", "The dark and light shell previews use the optional islands presentation.",
+              "Native app captures use the shared dark appearance in a single private",
+              "virtual output, with synthetic folders, documents and silent media.",
+              "The terminal captures retain their own verified terminal identities.",
+              "", "Capture updated native surfaces from sibling checkouts:", "",
+              "```sh", "(cd ../bd-desktop && ./scripts/daily-driver-smoke --gallery-dark)",
+              "(cd ../bd-desktop && ./scripts/daily-driver-smoke --gallery-light)",
+              "./scripts/capture-app-gallery", "(cd ../bd-ember && ./scripts/visual-smoke)", "```", "",
+              "Inspect the resulting real frames before copying them into their owners",
+              "and committing. Maintain the gallery after a reviewed screenshot update:", "",
               "```sh", "# Requires Pillow for thumbnail resampling; no display access.",
               "./scripts/gallery --refresh", "./scripts/gallery --check", "```", "",
               "Check verifies the exact source and gallery hashes and README section.",
