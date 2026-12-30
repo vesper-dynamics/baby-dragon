@@ -46,3 +46,5 @@ activity pill and exclusive anchored popovers; live thumbnails and true blur
 remain compositor work.
 
 **Split:** try `scripts/nested-desktop shared saved --split` or save Style → Split. Spaces left, date/notices centre, system controls right, apps and independent media mini below. Bottom-input palette sizes to results; Super+Space uses the same view. Disposable isolation and further command/system providers are future work.
+
+**Native follow-up:** Settings reuses existing windows and suppresses duplicate starts. Bell extent and opacity share one motion sample. See bd-desktop HANDOFF and Split smoke.
