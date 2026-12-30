@@ -18,7 +18,7 @@ case "${1:-}" in
         exit 0 ;;
     --run) shift ;;
     ""|--help|-h)
-        printf '%s\n' 'Usage: native-desktop --build' '       native-desktop --run [--device /dev/dri/cardN --connector DP-3 | --output-id ID] [--mode 3440x1440@144] [--split on] [--vrr on] [--xwayland on] [--screencopy on] [--shortcuts /absolute/file.json] [--input-profile /absolute/file.json] [--audio-controls on]' 'Build in Plasma; run only in a separately logged-in active text VT.' 'Ctrl+Alt+Esc exits; Ctrl+Alt+Fn switches VTs.'
+        printf '%s\n' 'Usage: native-desktop --build' '       native-desktop --run [--device /dev/dri/cardN --connector DP-3 | --output-id ID] [--mode 3440x1440@144] [--split on] [--vrr on] [--xwayland on] [--screencopy on] [--shortcuts /absolute/file.json] [--input-profile /absolute/file.json] [--audio-controls on|off]' 'Build in Plasma; run only in a separately logged-in active text VT.' 'Ctrl+Alt+Esc exits; Ctrl+Alt+Fn switches VTs.'
         exit 0 ;;
     *) echo "Unknown option; see --help" >&2; exit 2 ;;
 esac

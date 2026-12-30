@@ -2,7 +2,7 @@
 pkgbase=baby-dragon
 pkgname=(baby-dragon-session bd-compositor bd-desktop weft synweft spool bd-player bd-mp3diags bd-files bd-ember bd-monitor bd-fetch bd-viewer bd-settings bd-notes bd-edit bd-video bd-convert)
 pkgver=@VERSION@
-pkgrel=7
+pkgrel=8
 pkgdesc='Baby Dragon native Linux desktop and independent Rust applications'
 arch=('x86_64')
 url='https://github.com/vesper-dynamics/baby-dragon'

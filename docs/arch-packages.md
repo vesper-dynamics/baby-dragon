@@ -106,7 +106,9 @@ Each binary and desktop asset is owned by its respective package. Cargo dependen
 hooks enable a service, edit the login manager, set a default application,
 touch music, or overwrite a user configuration. The desktop session prefers Ember when installed; Foot remains a recovery fallback; XWayland needs `xorg-xwayland` if you request it. Optional system
 status integrations use the already-running services on the machine when
-available. The session bus remains isolated.
+available. Native Quick Settings volume/mute and media volume keys are enabled
+by default, with an explicit `--audio-controls off` read-only mode. The nested
+preview still requires separate opt-in. The session bus remains isolated.
 
 ## Deliberate install or upgrade
 

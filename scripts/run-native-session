@@ -9,7 +9,7 @@ if [ "${1:-}" = --help ] || [ "${1:-}" = -h ]; then
         'Options: --device /dev/dri/cardN --connector DP-3 | --output-id ID; --mode 3440x1440@144' \
         '         --split on --vrr on --xwayland on --screencopy on --shortcuts /absolute/file.json' \
         '         --input-profile /absolute/file.json' \
-        '         --audio-controls on (deliberately enable session volume/mute effects)' \
+        '         --audio-controls on|off (default on; off for read-only audio)' \
         'Run only from a separately logged-in active text VT.' \
         'Ctrl+Alt+Esc exits; Ctrl+Alt+Fn switches VTs.'
     exit 0
@@ -23,7 +23,8 @@ case "$(tty)" in /dev/tty[1-9]|/dev/tty[1-5][0-9]|/dev/tty6[0-3]) ;; *) echo "A 
 remaining=$#
 shortcut_override=
 input_profile_override=
-audio_controls=
+audio_controls=on
+audio_override=
 split=
 [ $((remaining % 2)) -eq 0 ] || { echo "Missing native option value" >&2; exit 2; }
 while [ "$remaining" -gt 0 ]; do
@@ -44,8 +45,9 @@ while [ "$remaining" -gt 0 ]; do
             remaining=$((remaining-2))
             continue ;;
         --audio-controls)
-            [ -z "$audio_controls" ] && [ "$2" = on ] || { echo "Specify --audio-controls on once" >&2; exit 2; }
-            audio_controls=on
+            [ -z "$audio_override" ] || { echo "Duplicate audio-controls option" >&2; exit 2; }
+            case "$2" in on|off) audio_controls=$2;; *) echo "Use --audio-controls on or off" >&2; exit 2;; esac
+            audio_override=1
             shift 2
             remaining=$((remaining-2))
             continue ;;
@@ -81,7 +83,7 @@ else
     echo "Install Ember or Foot before starting the session." >&2; exit 2
 fi
 set -- "$@" --media-keys on --shell-program "$desktop"
-[ -z "$audio_controls" ] || set -- "$@" --shell-arg --audio-controls
+[ "$audio_controls" = off ] || set -- "$@" --shell-arg --audio-controls
 [ -z "$split" ] || set -- "$@" --shell-arg --split
 XDG_CURRENT_DESKTOP=BabyDragon XDG_SESSION_DESKTOP=baby-dragon \
 exec "$bus" "$compositor" --drm "$@" \

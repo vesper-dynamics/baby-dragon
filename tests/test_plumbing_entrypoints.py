@@ -23,6 +23,16 @@ class PlumbingEntrypoints(unittest.TestCase):
             result = subprocess.run([script, "shared", "bottom", *options], capture_output=True)
             self.assertEqual(result.returncode, 2)
 
+    def test_native_audio_help_and_headless_guard(self):
+        script = HOME / "scripts/run-native-session"
+        result = subprocess.run([script, "/no/compositor", "/no/desktop", "/no/bus", "--help"],
+                                capture_output=True, check=True)
+        self.assertIn(b"--audio-controls on|off (default on", result.stdout)
+        result = subprocess.run([script, "/no/compositor", "/no/desktop", "/no/bus"],
+                                stdin=subprocess.DEVNULL, capture_output=True)
+        self.assertEqual(result.returncode, 2)
+        self.assertIn(b"spare foreground text VT", result.stderr)
+
     def test_portal_shell_rejects_unmarked_bus(self):
         with tempfile.TemporaryDirectory() as tmp:
             environment = dict(os.environ, XDG_RUNTIME_DIR=tmp, DBUS_SESSION_BUS_ADDRESS="unix:path=/no/host")
