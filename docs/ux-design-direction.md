@@ -211,7 +211,7 @@ The visual language is a reusable design system across Baby Dragon, not a collec
 
 ## 12. Practical polish and recovery
 
-- **Preserve context:** dismissing a panel returns keyboard focus to its source; closing a menu returns the user to the previous task.
+- **Preserve context:** dismissing a panel returns keyboard focus to its source; closing a menu returns the user to the previous task. A click outside a transient shell popover dismisses it without swallowing the ordinary target click. Hover-only controls retract when the pointer leaves their island, including when it leaves the entire layer.
 - **Make outcomes visible:** every action has a clear result. Provide immediate feedback, meaningful progress for slow work, cancellation when possible, and a concise, actionable error when something fails.
 - **Don't steal attention:** background updates, notifications and animations must not move keyboard focus, unexpectedly rearrange controls, or interrupt typing.
 - **Progressive disclosure:** keep routine tasks prominent and secondary/advanced controls discoverable through predictable menus or Settings.
