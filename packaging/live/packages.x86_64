@@ -84,6 +84,8 @@ bd-video
 bd-convert
 bd-mp3diags
 bd-files
+bd-ember
+libghostty-vt
 bd-monitor
 bd-fetch
 bd-viewer

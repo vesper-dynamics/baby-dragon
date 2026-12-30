@@ -16,11 +16,25 @@
       ]
     },
     {
+      "repo": "bd-ember",
+      "source": "assets/screenshots/main.png",
+      "commit": "f5a4970f453b797920b400d03439ff9468b6fba7",
+      "title": "Ember",
+      "caption": "Native GPU-rendered terminal emulator backed by libghostty-vt.",
+      "output": "bd-ember.png",
+      "source_sha256": "341cce80099ae01f7c9c34c5f556380c002792df3acc5779d7810f96ad7d6980",
+      "gallery_sha256": "3c34c02f57bab7fdca69d37bc21bd977206dff05446a5d8c170ed63041a7ac5b",
+      "dimensions": [
+        720,
+        430
+      ]
+    },
+    {
       "repo": "bd-files",
       "source": "assets/screenshots/main.png",
-      "commit": "78a4dae640ccf756bddac399b5f1291b38c1cf5e",
+      "commit": "6444c01052bbf723bbed79d56847c41ca01197af",
       "title": "Baby Dragon Files",
-      "caption": "Folder-first file management.",
+      "caption": "Folder-first file management with built-in archives.",
       "output": "bd-files.png",
       "source_sha256": "dfee0f11e7adf84dbae389ae25c524226ab05e4113bd1fefa76de9fcc9dc58d9",
       "gallery_sha256": "fe5621a73d9879c6e97f028937588c798fdee55f95f6783de323b7495655316b",

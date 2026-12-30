@@ -31,99 +31,107 @@ Real screenshots of the running applications, using disposable example data.
 <table>
 <tr>
 <td width="50%" valign="top">
+<a href="https://github.com/vesper-dynamics/bd-ember"><img src="assets/screenshots/bd-ember.png" width="420" alt="Ember running with example data"></a><br>
+<strong><a href="https://github.com/vesper-dynamics/bd-ember">Ember</a></strong><br>
+Native GPU-rendered terminal emulator backed by libghostty-vt.
+</td>
+<td width="50%" valign="top">
 <a href="https://github.com/vesper-dynamics/bd-files"><img src="assets/screenshots/bd-files.png" width="420" alt="Baby Dragon Files running with example data"></a><br>
 <strong><a href="https://github.com/vesper-dynamics/bd-files">Baby Dragon Files</a></strong><br>
-Folder-first file management.
+Folder-first file management with built-in archives.
 </td>
+</tr>
+<tr>
 <td width="50%" valign="top">
 <a href="https://github.com/vesper-dynamics/bd-edit"><img src="assets/screenshots/bd-edit.png" width="420" alt="Vesper Edit running with example data"></a><br>
 <strong><a href="https://github.com/vesper-dynamics/bd-edit">Vesper Edit</a></strong><br>
 Native text and source editing.
 </td>
-</tr>
-<tr>
 <td width="50%" valign="top">
 <a href="https://github.com/vesper-dynamics/bd-player"><img src="assets/screenshots/bd-player.png" width="420" alt="Baby Dragon Player running with example data"></a><br>
 <strong><a href="https://github.com/vesper-dynamics/bd-player">Baby Dragon Player</a></strong><br>
 Your music, folders and queues.
 </td>
+</tr>
+<tr>
 <td width="50%" valign="top">
 <a href="https://github.com/vesper-dynamics/bd-convert"><img src="assets/screenshots/bd-convert.png" width="420" alt="Baby Dragon Convert running with example data"></a><br>
 <strong><a href="https://github.com/vesper-dynamics/bd-convert">Baby Dragon Convert</a></strong><br>
 Convert albums to LAME MP3 V0 with tags and artwork.
 </td>
-</tr>
-<tr>
 <td width="50%" valign="top">
 <a href="https://github.com/vesper-dynamics/bd-video"><img src="assets/screenshots/bd-video.png" width="420" alt="Baby Dragon Video running with example data"></a><br>
 <strong><a href="https://github.com/vesper-dynamics/bd-video">Baby Dragon Video</a></strong><br>
 Watch local movies, with subtitles and playback controls.
 </td>
+</tr>
+<tr>
 <td width="50%" valign="top">
 <a href="https://github.com/vesper-dynamics/synweft"><img src="assets/screenshots/synweft.png" width="420" alt="Synweft running with example data"></a><br>
 <strong><a href="https://github.com/vesper-dynamics/synweft">Synweft</a></strong><br>
 A native workspace for human–AI collaboration.
 </td>
-</tr>
-<tr>
 <td width="50%" valign="top">
 <a href="https://github.com/vesper-dynamics/bd-monitor"><img src="assets/screenshots/bd-monitor.png" width="420" alt="Baby Dragon Monitor running with example data"></a><br>
 <strong><a href="https://github.com/vesper-dynamics/bd-monitor">Baby Dragon Monitor</a></strong><br>
 CPU, memory, GPU and process inspection.
 </td>
+</tr>
+<tr>
 <td width="50%" valign="top">
 <a href="https://github.com/vesper-dynamics/bd-viewer"><img src="assets/screenshots/bd-viewer.png" width="420" alt="Image &amp; PDF Viewer running with example data"></a><br>
 <strong><a href="https://github.com/vesper-dynamics/bd-viewer">Image &amp; PDF Viewer</a></strong><br>
 Browse local images and PDF documents.
 </td>
-</tr>
-<tr>
 <td width="50%" valign="top">
 <a href="https://github.com/vesper-dynamics/bd-notes"><img src="assets/screenshots/bd-notes.png" width="420" alt="Baby Dragon Notes running with example data"></a><br>
 <strong><a href="https://github.com/vesper-dynamics/bd-notes">Baby Dragon Notes</a></strong><br>
 Plain Markdown, searchable folders and backlinks.
 </td>
+</tr>
+<tr>
 <td width="50%" valign="top">
 <a href="https://github.com/vesper-dynamics/bd-settings"><img src="assets/screenshots/bd-settings.png" width="420" alt="Control Center running with example data"></a><br>
 <strong><a href="https://github.com/vesper-dynamics/bd-settings">Control Center</a></strong><br>
 Shared appearance and deliberate system controls.
 </td>
-</tr>
-<tr>
 <td width="50%" valign="top">
 <a href="https://github.com/vesper-dynamics/bd-mp3diags"><img src="assets/screenshots/bd-mp3diags.png" width="420" alt="MP3 Diags running with example data"></a><br>
 <strong><a href="https://github.com/vesper-dynamics/bd-mp3diags">MP3 Diags</a></strong><br>
 Diagnose MP3 files before explicitly repairing them.
 </td>
+</tr>
+<tr>
 <td width="50%" valign="top">
 <a href="https://github.com/vesper-dynamics/weft"><img src="assets/screenshots/weft.png" width="420" alt="Weft running with example data"></a><br>
 <strong><a href="https://github.com/vesper-dynamics/weft">Weft</a></strong><br>
 A persistent shell with optional collaboration.
 </td>
-</tr>
-<tr>
 <td width="50%" valign="top">
 <a href="https://github.com/vesper-dynamics/spool"><img src="assets/screenshots/spool.png" width="420" alt="Spool running with example data"></a><br>
 <strong><a href="https://github.com/vesper-dynamics/spool">Spool</a></strong><br>
 Terminal Git with inline diffs.
 </td>
+</tr>
+<tr>
 <td width="50%" valign="top">
 <a href="https://github.com/vesper-dynamics/bd-fetch"><img src="assets/screenshots/bd-fetch.png" width="420" alt="bd-fetch running with example data"></a><br>
 <strong><a href="https://github.com/vesper-dynamics/bd-fetch">bd-fetch</a></strong><br>
 Fast Linux hardware and system summaries.
 </td>
-</tr>
-<tr>
 <td width="50%" valign="top">
 <a href="https://github.com/vesper-dynamics/bd-process"><img src="assets/screenshots/bd-process.png" width="420" alt="bd-process running with example data"></a><br>
 <strong><a href="https://github.com/vesper-dynamics/bd-process">bd-process</a></strong><br>
 Live process inspection and structured output.
 </td>
+</tr>
+<tr>
 <td width="50%" valign="top">
 <a href="https://github.com/vesper-dynamics/bd-showcase"><img src="assets/screenshots/bd-showcase.png" width="420" alt="Showcase running with example data"></a><br>
 <strong><a href="https://github.com/vesper-dynamics/bd-showcase">Showcase</a></strong><br>
 Explore reusable native desktop and terminal controls.
 </td>
+<td width="50%" valign="top"><strong>Build your own</strong><br><a href="#interface-frameworks">Explore the shared frameworks</a> and create another native Baby Dragon application.</td>
 </tr>
 </table>
 

@@ -1,6 +1,6 @@
 # Generated with scripts/package-arch. Build only; makepkg does not install.
 pkgbase=baby-dragon
-pkgname=(baby-dragon-session bd-compositor bd-desktop weft synweft spool bd-player bd-mp3diags bd-files bd-monitor bd-fetch bd-viewer bd-settings bd-notes bd-edit bd-video bd-convert)
+pkgname=(baby-dragon-session bd-compositor bd-desktop weft synweft spool bd-player bd-mp3diags bd-files bd-ember bd-monitor bd-fetch bd-viewer bd-settings bd-notes bd-edit bd-video bd-convert)
 pkgver=@VERSION@
 pkgrel=6
 pkgdesc='Baby Dragon native Linux desktop and independent Rust applications'
@@ -10,14 +10,14 @@ license=('MIT')
 groups=('baby-dragon')
 makedepends=('rustup' 'python' 'pkgconf' 'clang' 'cmake' 'desktop-file-utils' 'alsa-lib' 'libinput' 'seatd'
              'libdrm' 'mesa' 'libglvnd' 'systemd-libs' 'wayland' 'libxkbcommon'
-             'libxkbcommon-x11' 'libxcb' 'fontconfig' 'freetype2' 'vulkan-icd-loader' 'mpv')
+             'libxkbcommon-x11' 'libxcb' 'fontconfig' 'freetype2' 'vulkan-icd-loader' 'mpv' 'libarchive' 'libghostty-vt')
 source=('baby-dragon-source.tar.gz')
 sha256sums=('@SHA256@')
 # Use the pinned Cargo release profile rather than workstation-specific -march=native.
 options=('!buildflags' '!lto' '!debug')
 
 # All local sibling dependencies and lockfiles are in the verified archive.
-_build_repos=(bd-compositor bd-desktop weft synweft spool bd-player bd-mp3diags bd-files bd-monitor bd-fetch bd-viewer bd-settings bd-notes bd-edit bd-video bd-convert)
+_build_repos=(bd-compositor bd-desktop weft synweft spool bd-player bd-mp3diags bd-files bd-ember bd-monitor bd-fetch bd-viewer bd-settings bd-notes bd-edit bd-video bd-convert)
 _gui_depends=('glibc' 'gcc-libs' 'libxcb' 'libxkbcommon' 'libxkbcommon-x11' 'wayland'
               'fontconfig' 'freetype2' 'vulkan-icd-loader' 'vulkan-driver' 'ttf-font' 'hicolor-icon-theme')
 prepare() {
@@ -58,7 +58,7 @@ check() {
             *) commands+=("$repo");;
         esac
         case "$repo" in
-            bd-desktop|weft|synweft|bd-player|bd-mp3diags|bd-files|bd-monitor|bd-viewer|bd-settings|bd-notes|bd-edit|bd-video|bd-convert)
+            bd-desktop|weft|synweft|bd-player|bd-mp3diags|bd-files|bd-ember|bd-monitor|bd-viewer|bd-settings|bd-notes|bd-edit|bd-video|bd-convert)
                 for file in "$srcdir/source/$repo/assets/"*.desktop; do
                     desktop-file-validate "$file"
                 done;;
@@ -222,4 +222,10 @@ package_bd-convert() {
     pkgdesc='Native local LAME MP3 batch audio converter'
     depends=("${_gui_depends[@]}" 'ffmpeg')
     _stage_app bd-convert org.babydragon.convert bd-convert
+}
+
+package_bd-ember() {
+    pkgdesc='Native GPU-rendered terminal emulator backed by libghostty-vt'
+    depends=("${_gui_depends[@]}" 'libghostty-vt')
+    _stage_app bd-ember org.babydragon.ember bd-ember
 }

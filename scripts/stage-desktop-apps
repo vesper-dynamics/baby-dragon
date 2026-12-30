@@ -17,6 +17,7 @@ APPS = {
     "bd-convert": "org.babydragon.convert",
     "bd-mp3diags": "org.babydragon.mp3diags",
     "bd-files": "org.babydragon.files",
+    "bd-ember": "org.babydragon.ember",
     "bd-monitor": "org.babydragon.monitor",
     "bd-viewer": "org.babydragon.viewer",
     "bd-settings": "org.babydragon.settings",

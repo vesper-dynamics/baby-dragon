@@ -22,7 +22,8 @@ MAX_THUMB = 2 * 1024 * 1024
 HERO = ("bd-desktop", "assets/screenshots/desktop.png", "Vesper Linux desktop",
         "Actual nested Baby Dragon desktop with Vesper Dusk wallpaper.")
 APPS = (
-    ("bd-files", "Baby Dragon Files", "Folder-first file management."),
+    ("bd-ember", "Ember", "Native GPU-rendered terminal emulator backed by libghostty-vt."),
+    ("bd-files", "Baby Dragon Files", "Folder-first file management with built-in archives."),
     ("bd-edit", "Vesper Edit", "Native text and source editing."),
     ("bd-player", "Baby Dragon Player", "Your music, folders and queues."),
     ("bd-convert", "Baby Dragon Convert", "Convert albums to LAME MP3 V0 with tags and artwork."),

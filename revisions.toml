@@ -1,7 +1,7 @@
 # Local integration checkpoint. See HANDOFF.md for release limitations.
 [revisions]
 bd-monitor = "309f1cae95204a31c23c2a2b2161332f4bffc538"
-bd-files = "78a4dae640ccf756bddac399b5f1291b38c1cf5e"
+bd-files = "6444c01052bbf723bbed79d56847c41ca01197af"
 bd-fetch = "1511fd7ef1b34c18ddac44f04e58abeaaa34dad4"
 bd-collaboration = "6e4efc4841e1161c5da82e833dfdc356aea9b03a"
 bd-git = "6002ece924f6c617e4670cb6a7d832821e1e1bc6"
@@ -35,3 +35,6 @@ vesper-setup = "0e955a315e11fce558a141fda5bca5e9f945a166"
 bd-installer = "7f3512dc40b828238459e02714fdfaa2b5d8f858"
 bd-video = "f612b4885f79125da9d35206f3bc97ddf692d45b"
 bd-convert = "9323163380f1daf5c99f108a215b6b4567d17248"
+bd-pty = "af662eb424afbb49957283b654dd4dcdc62749ea"
+bd-terminal-view = "eea7ddb41fa7b4b7b423c983f0ccf3e2f034a10d"
+bd-ember = "f5a4970f453b797920b400d03439ff9468b6fba7"
