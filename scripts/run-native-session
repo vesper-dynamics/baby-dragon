@@ -10,6 +10,7 @@ if [ "${1:-}" = --help ] || [ "${1:-}" = -h ]; then
         '         --split on --vrr on --xwayland on --screencopy on --shortcuts /absolute/file.json' \
         '         --input-profile /absolute/file.json' \
         '         --audio-controls on|off (default on; off for read-only audio)' \
+        '         --secure-lock on (opt-in native PAM locker test)' \
         '         --managed-session on (verified login-manager session only)' \
         'Run only from a separately logged-in active VT or the Baby Dragon login entry.' \
         'Ctrl+Alt+Esc exits; Ctrl+Alt+Fn switches VTs.'
@@ -55,7 +56,7 @@ while [ "$remaining" -gt 0 ]; do
         --managed-session)
             [ -z "$managed" ] && [ "$2" = on ] || { echo "Specify --managed-session on once" >&2; exit 2; }
             managed=on;;
-        --screencopy|--vrr|--xwayland)
+        --screencopy|--vrr|--xwayland|--secure-lock)
             [ "$2" = on ] || { echo "Use $1 on to explicitly enable it." >&2; exit 2; };;
         *) echo "Unknown native option: $1" >&2; exit 2;;
     esac

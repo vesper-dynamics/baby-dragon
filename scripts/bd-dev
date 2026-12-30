@@ -1,0 +1,178 @@
+#!/usr/bin/env bash
+# User-owned development overlay. Never writes /usr or the pacman repository.
+set -euo pipefail
+root=$(cd "$(dirname "$(realpath "$0")")/../.." && pwd)
+map="$root/baby-dragon"
+overlay="$map/target/dev-session"
+build="$map/target/dev-build"
+help() {
+    cat <<'HELP'
+bd-dev seed                         copy installed fallback app binaries into the overlay
+bd-dev update NAME [--debug]        build and atomically deploy one executable
+bd-dev update core [--debug]        build compositor + desktop together
+bd-dev stage NAME BUILT_EXECUTABLE  deploy an exact existing local build
+bd-dev rollback NAME                swap back to the previous overlay executable
+bd-dev status                      list staged executables
+bd-dev session [native arguments]  launch the overlay from the active spare VT
+bd-dev reload                       reload the desktop shell (development session only)
+The overlay is separate from packages. Running applications keep their old
+executable until reopened. The compositor itself needs a session restart.
+HELP
+}
+repo_for() {
+    case "$1" in
+        bd-compositor|bd-desktop|bd-settings|bd-files|bd-edit|bd-ember|bd-player|bd-video|bd-notes|bd-viewer|bd-convert|bd-monitor|bd-mp3diags|synweft|spool) printf '%s\n' "$1";;
+        bdfetch) printf '%s\n' bd-fetch;;
+        weft) printf '%s\n' weft;;
+        *) echo "Unknown development executable: $1" >&2; return 2;;
+    esac
+}
+prepare() {
+    # Only this ignored checkout-local directory is used for overlay state.
+    mkdir -p "$overlay/bin" "$overlay/rollback"
+    test ! -L "$overlay" && test ! -L "$overlay/bin" && test ! -L "$overlay/rollback"
+}
+deploy() {
+    local name=$1 source=$2 dest backup tmp oldtmp
+    repo_for "$name" >/dev/null
+    [[ -f "$source" && -x "$source" ]] || { echo "Missing executable: $source" >&2; return 2; }
+    readelf -h "$source" >/dev/null 2>&1 || { echo "Not an ELF executable: $source" >&2; return 2; }
+    prepare
+    dest="$overlay/bin/$name"; backup="$overlay/rollback/$name"
+    test ! -L "$dest" && test ! -L "$backup"
+    (
+        flock -x 9
+        tmp=$(mktemp "$overlay/bin/.$name.XXXXXXXX")
+        oldtmp=
+        trap 'rm -f -- "$tmp" "${oldtmp:-}"' EXIT
+        install -m755 "$source" "$tmp"
+        if [[ -f "$dest" ]]; then
+            oldtmp=$(mktemp "$overlay/rollback/.$name.XXXXXXXX")
+            cp -p -- "$dest" "$oldtmp"
+            mv -T -- "$oldtmp" "$backup"
+        fi
+        # Never truncate an inode that may be mapped by a running process.
+        mv -T -- "$tmp" "$dest"
+    ) 9>"$overlay/deploy.lock"
+    printf 'Staged %s.\n' "$name"
+}
+build_one() {
+    local name=$1 profile=$2 repo flags=()
+    repo=$(repo_for "$name")
+    [[ "$profile" != release ]] || flags+=(--release)
+    [[ "$name" != bd-compositor ]] || flags+=(--features drm,xwayland)
+    [[ "$name" != weft ]] || flags+=(-p weft-shell)
+    (cd "$root/$repo" && CARGO_TARGET_DIR="$build" cargo build --locked "${flags[@]}" --bin "$name")
+}
+reload_shell() {
+    python3 - "$overlay/bin/bd-compositor" <<'PYTHON'
+import os, pathlib, signal, sys
+exe = sys.argv[1]
+runtime = pathlib.Path(os.environ.get("XDG_RUNTIME_DIR", f"/run/user/{os.getuid()}"))
+matches = []
+for marker in runtime.glob("bd-dev-shell-*.pid"):
+    fd = None
+    try:
+        if marker.is_symlink() or marker.stat().st_uid != os.getuid():
+            continue
+        pid_s, start = marker.read_text().split()
+        pid = int(pid_s)
+        if pid <= 0:
+            continue
+        fd = os.pidfd_open(pid)
+        proc = pathlib.Path(f"/proc/{pid}")
+        if proc.stat().st_uid != os.getuid():
+            continue
+        fields = (proc/"stat").read_text().rsplit(")", 1)[1].split()
+        if len(fields) < 20 or fields[19] != start:
+            continue
+        # A changed compositor must be restarted, not mixed with a new shell.
+        if os.readlink(proc/"exe") != exe:
+            continue
+        matches.append(fd)
+        fd = None
+    except (OSError, ValueError):
+        continue
+    finally:
+        if fd is not None:
+            os.close(fd)
+try:
+    if len(matches) != 1:
+        sys.exit("No unique matching development compositor. Restart the session if its binary changed.")
+    signal.pidfd_send_signal(matches[0], signal.SIGUSR1)
+finally:
+    for fd in matches:
+        os.close(fd)
+PYTHON
+}
+
+case "${1:-}" in
+    ""|-h|--help) help;;
+    seed)
+        [[ "$#" == 1 ]] || exit 2
+        prepare
+        for name in bd-compositor bd-desktop bd-settings bd-files bd-edit bd-ember; do
+            [[ -x "/usr/bin/$name" ]] || { echo "Not installed: $name" >&2; continue; }
+            [[ -e "$overlay/bin/$name" ]] || deploy "$name" "/usr/bin/$name"
+        done
+        ;;
+    stage)
+        [[ "$#" == 3 ]] || { help; exit 2; }
+        source=$(realpath "$3")
+        case "$source" in "$root"/*) ;; *) echo "Stage must use an existing local project build" >&2; exit 2;; esac
+        deploy "$2" "$source"
+        ;;
+    update)
+        [[ "$#" == 2 || "$#" == 3 && "$3" == --debug ]] || { help; exit 2; }
+        profile=release; [[ "${3:-}" != --debug ]] || profile=debug
+        if [[ "$2" == core ]]; then
+            build_one bd-compositor "$profile"
+            build_one bd-desktop "$profile"
+            deploy bd-compositor "$build/$profile/bd-compositor"
+            deploy bd-desktop "$build/$profile/bd-desktop"
+            echo "Core staged together. Restart the development session to use the new compositor."
+        else
+            build_one "$2" "$profile"
+            deploy "$2" "$build/$profile/$2"
+            if [[ "$2" == bd-desktop ]]; then
+                echo "Run ~/bd-dev reload to restart only the running development shell."
+            elif [[ "$2" == bd-compositor ]]; then
+                echo "Restart the development session for the new compositor."
+            else
+                echo "Close and reopen the application for the new code."
+            fi
+        fi
+        ;;
+    rollback)
+        [[ "$#" == 2 ]] || exit 2
+        repo_for "$2" >/dev/null
+        # deploy() backs up the current version and safely copies the old one first.
+        deploy "$2" "$overlay/rollback/$2"
+        echo "Previous version restored; restart the affected app."
+        ;;
+    status)
+        [[ "$#" == 1 ]] || exit 2
+        printf 'Development overlay: %s\n' "$overlay/bin"
+        if [[ -d "$overlay/bin" ]]; then
+            find "$overlay/bin" -maxdepth 1 -type f ! -name '.*' -printf '%f  %TY-%Tm-%Td %TH:%TM\n' | sort
+        fi
+        ;;
+    session)
+        shift
+        for name in bd-compositor bd-desktop; do
+            [[ -x "$overlay/bin/$name" ]] || { echo "Run bd-dev update core first." >&2; exit 2; }
+        done
+        # Default to the user's preferred Split profile, without duplicate flags.
+        split=0
+        for arg in "$@"; do [[ "$arg" != --split ]] || split=1; done
+        [[ "$split" == 1 ]] || set -- "$@" --split on
+        export PATH="$overlay/bin:$PATH" BD_DEV_SESSION_ROOT="$overlay"
+        exec "$map/scripts/run-native-session" "$overlay/bin/bd-compositor" "$overlay/bin/bd-desktop" "$map/scripts/private-bus" "$@"
+        ;;
+    reload)
+        [[ "$#" == 1 ]] || exit 2
+        reload_shell
+        echo "Requested a development shell restart. Applications stay running."
+        ;;
+    *) help; exit 2;;
+esac

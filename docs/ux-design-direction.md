@@ -236,3 +236,18 @@ The visual language is a reusable design system across Baby Dragon, not a collec
 - [Smooth](https://smoothapp.dev/) and its [project documentation](https://github.com/fursonek/smooth) (inspiration for modular shell interactions; original Baby Dragon implementation, no GPL code adopted).
 - [Material Design color roles](https://m3.material.io/styles/color/the-color-system) and [Material Symbols](https://developers.google.com/fonts/docs/material_symbols) (Apache 2.0).
 - [W3C text contrast guidance](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html) and [non-text contrast guidance](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html).
+
+## First native-use decisions (2026-12-30)
+
+- Floating windows are the everyday default; edge snapping is an explicit
+  alternative to automatic tiling. Drag to a side for a half, a corner for
+  a quarter, or the top edge to maximize. Show the exact usable-area preview
+  before release; dragging out restores the prior floating dimensions.
+- The shell is replaceable while ordinary apps stay open. Develop against a
+  user-local binary overlay, restart an affected app, and keep signed repo
+  packages as deliberate checkpoints. Compositor renderer-reset recovery is
+  a separate reliability responsibility.
+- The implementation should fit together like LEGO: isolate layout rules,
+  rendering, service adapters, presentation components, and process
+  lifecycles. Adopt other interfaces' good ideas as bounded behaviors;
+  don't import a monolithic architecture simply to reproduce their style.
