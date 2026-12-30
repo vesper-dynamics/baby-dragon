@@ -19,13 +19,17 @@ OUT = HOME / "assets/screenshots"
 MANIFEST = OUT / "sources.json"
 MAX_SOURCE = 8 * 1024 * 1024
 MAX_THUMB = 2 * 1024 * 1024
-HERO = ("bd-desktop", "assets/screenshots/desktop.png", "Baby Dragon desktop",
-        "Actual nested Baby Dragon desktop: dark islands and Apps grid.")
+HERO = ("bd-desktop", "assets/screenshots/split-apps.png", "Baby Dragon desktop",
+        "Actual nested Baby Dragon Split desktop: four quiet regions and the Apps grid with bottom input.")
 SHELL_DETAILS = (
-    ("desktop-light.png", "Light mode", "The same island bar and launcher in Material Light."),
-    ("activity.png", "Activity", "The optional focus timer opens beside its island."),
-    ("calendar.png", "Calendar", "The calendar opens beside the clock."),
-    ("notifications.png", "Notifications", "A real private notification center with example messages."),
+    ("split-apps-light.png", "Light mode", "The same Split palette in Material Light."),
+    ("split-media.png", "Interactive media", "The active media mini appears beside the centred app dock."),
+    ("split-search.png", "Search", "The palette shrinks to matching apps above the input."),
+    ("split-notice.png", "Information island", "The clock briefly expands for a notification."),
+    ("split-calendar.png", "Calendar", "The calendar opens directly below the information island."),
+    ("split-history.png", "Notification history", "Notices remain available after the temporary pulse."),
+    ("split-settings.png", "Quick settings", "System controls only; unavailable devices stay unavailable."),
+    ("split-rest.png", "At rest", "The four distinct areas leave the desktop clear."),
 )
 APPS = (
     ("bd-ember", "Ember", "Native GPU-rendered terminal emulator backed by libghostty-vt."),
@@ -113,7 +117,7 @@ def hero_markdown(item):
     return (
         f'<a href="https://github.com/vesper-dynamics/{item["repo"]}">'
         f'<img src="assets/screenshots/{item["output"]}" width="960" alt="{item["caption"]}"></a>\n\n'
-        '<sub>Real nested desktop capture · Material Dark · optional floating islands · Vesper Dusk wallpaper</sub>'
+        '<sub>Real nested desktop capture · Material Dark · Split preview · Vesper Dusk wallpaper</sub>'
     )
 
 
@@ -166,13 +170,13 @@ def render_credits(records):
     for row in records:
         link = f"https://github.com/vesper-dynamics/{row['repo']}/blob/{row['commit']}/{row['source']}"
         lines.append(f"| {row['title']} | [PNG]({link}) | [PNG](../assets/screenshots/{row['output']}) |")
-    lines += ["", "The dark and light shell previews use the optional islands presentation.",
+    lines += ["", "The dark and light shell previews use the selectable Split presentation.",
               "Native app captures use the shared dark appearance in a single private",
               "virtual output, with synthetic folders, documents and silent media.",
               "The terminal captures retain their own verified terminal identities.",
               "", "Capture updated native surfaces from sibling checkouts:", "",
-              "```sh", "(cd ../bd-desktop && ./scripts/daily-driver-smoke --gallery-dark)",
-              "(cd ../bd-desktop && ./scripts/daily-driver-smoke --gallery-light)",
+              "```sh", "(cd ../bd-desktop && ./scripts/daily-driver-smoke --split)",
+              "(cd ../bd-desktop && ./scripts/daily-driver-smoke --split-light)",
               "./scripts/capture-app-gallery", "(cd ../bd-ember && ./scripts/visual-smoke)", "```", "",
               "Inspect the resulting real frames before copying them into their owners",
               "and committing. Maintain the gallery after a reviewed screenshot update:", "",

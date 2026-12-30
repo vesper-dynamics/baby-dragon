@@ -12,9 +12,9 @@ your tools work without an account or a model.
 [Explore the apps](#applications) · [Try the desktop](#desktop-foundations) · [UX design direction](docs/ux-design-direction.md) · [Contribute](CONTRIBUTING.md) · [Current checkpoint](HANDOFF.md) · [Roadmap](ROADMAP.md) · [Distribution design](docs/distribution.md)
 
 <!-- desktop-hero:start -->
-<a href="https://github.com/vesper-dynamics/bd-desktop"><img src="assets/screenshots/desktop.png" width="960" alt="Actual nested Baby Dragon desktop: dark islands and Apps grid."></a>
+<a href="https://github.com/vesper-dynamics/bd-desktop"><img src="assets/screenshots/desktop.png" width="960" alt="Actual nested Baby Dragon Split desktop: four quiet regions and the Apps grid with bottom input."></a>
 
-<sub>Real nested desktop capture · Material Dark · optional floating islands · Vesper Dusk wallpaper</sub>
+<sub>Real nested desktop capture · Material Dark · Split preview · Vesper Dusk wallpaper</sub>
 <!-- desktop-hero:end -->
 
 **Development preview · Linux · Rust / Wayland / GPUI · [MIT](LICENSE)**
@@ -28,11 +28,12 @@ installing a login session.
 
 > The computer should feel like a place where you do things, not a machine you have to operate. The interface stays out of the way, while everything you need remains within reach.
 
-- **Familiar, not cluttered.** Apps, a clock, running windows and relevant
-  status are within reach. Use a conventional bar, dock or floating islands;
-  the launcher, calendar and contextual panels open beside their controls.
-  The new launcher offers a grid and focused search; the optional activity
-  island brings media and a focus timer to the bar.
+- **Familiar, not cluttered.** The new Split presentation puts Spaces at the
+  upper left, date and notices at the top centre, system controls at the upper
+  right and a centred app dock at the bottom. A separate media mini appears
+  only while needed. The adaptive launcher offers a phone-like grid and focused
+  search with the input at the bottom. Conventional bar, dock and islands remain
+  alternatives.
 - **One design language.** Neutral Material Dark and Light palettes, rounded
   Material Symbols, consistent shape, spacing and focus states. Personal
   Vesper themes are an independent preference. Solid, readable surfaces come
@@ -54,22 +55,42 @@ Real shell surfaces, anchored to the controls that opened them.
 <table>
 <tr>
 <td width="50%" valign="top">
-<img src="assets/screenshots/shell-desktop-light.png" width="420" alt="Light mode"><br>
-<strong>Light mode</strong><br>The same island bar and launcher in Material Light.
+<img src="assets/screenshots/shell-split-apps-light.png" width="420" alt="Light mode"><br>
+<strong>Light mode</strong><br>The same Split palette in Material Light.
 </td>
 <td width="50%" valign="top">
-<img src="assets/screenshots/shell-activity.png" width="420" alt="Activity"><br>
-<strong>Activity</strong><br>The optional focus timer opens beside its island.
+<img src="assets/screenshots/shell-split-media.png" width="420" alt="Interactive media"><br>
+<strong>Interactive media</strong><br>The active media mini appears beside the centred app dock.
 </td>
 </tr>
 <tr>
 <td width="50%" valign="top">
-<img src="assets/screenshots/shell-calendar.png" width="420" alt="Calendar"><br>
-<strong>Calendar</strong><br>The calendar opens beside the clock.
+<img src="assets/screenshots/shell-split-search.png" width="420" alt="Search"><br>
+<strong>Search</strong><br>The palette shrinks to matching apps above the input.
 </td>
 <td width="50%" valign="top">
-<img src="assets/screenshots/shell-notifications.png" width="420" alt="Notifications"><br>
-<strong>Notifications</strong><br>A real private notification center with example messages.
+<img src="assets/screenshots/shell-split-notice.png" width="420" alt="Information island"><br>
+<strong>Information island</strong><br>The clock briefly expands for a notification.
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<img src="assets/screenshots/shell-split-calendar.png" width="420" alt="Calendar"><br>
+<strong>Calendar</strong><br>The calendar opens directly below the information island.
+</td>
+<td width="50%" valign="top">
+<img src="assets/screenshots/shell-split-history.png" width="420" alt="Notification history"><br>
+<strong>Notification history</strong><br>Notices remain available after the temporary pulse.
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<img src="assets/screenshots/shell-split-settings.png" width="420" alt="Quick settings"><br>
+<strong>Quick settings</strong><br>System controls only; unavailable devices stay unavailable.
+</td>
+<td width="50%" valign="top">
+<img src="assets/screenshots/shell-split-rest.png" width="420" alt="At rest"><br>
+<strong>At rest</strong><br>The four distinct areas leave the desktop clear.
 </td>
 </tr>
 </table>

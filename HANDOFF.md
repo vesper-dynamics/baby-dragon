@@ -915,3 +915,9 @@ No distribution, remote repositories, background monitoring or system installati
 ## Clean checkout verification at the initial extraction
 
 Cloned all twelve committed projects into a fresh temporary parent and used a fresh build directory with the offline registry cache. Every bd project passed its independent check again. Both default and standalone Weft built and executed a simple command. The standalone help identified the correct profile. The process binary returned the discovery schema. The source index, dependency graph and contributor tests passed. The clean checkout exercise did not rerun the interactive release suite.
+
+## 2026-12-30 · Split shell visual checkpoint
+
+Published the four-area selectable Split profile and shared original motion primitive. The main gallery now shows real Split captures, including light/dark app browsing, bottom-input search, information pulse/history and independent media mini. `./scripts/nested-desktop shared saved --split` provides a temporary preview; existing saved preferences are not rewritten by invocation. The old presentation options remain available.
+
+Strict GUI and desktop checks (17 and 50+7 tests), native private dark/light Split smokes, typed search/keyboard dismissal, actual synthetic MPRIS Pause, and live return to the old Panel all passed. No host install or authentication changes. This verifies the current source checkpoint, not an Arch-package or installed-session release; package pins remain to be refreshed and tested deliberately. File/math/command providers, disposable isolation, unsupported quick settings, compositor-driven motion and physical input remain follow-up work.

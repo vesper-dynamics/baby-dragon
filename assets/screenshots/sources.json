@@ -3,13 +3,13 @@
   "captures": [
     {
       "repo": "bd-desktop",
-      "source": "assets/screenshots/desktop.png",
-      "commit": "0cdc20e43a66d3b2b2b6a1ae0f64ab85d7ddf5c4",
+      "source": "assets/screenshots/split-apps.png",
+      "commit": "0365e43d67f9e0bfee71271a40950c3152d709f0",
       "title": "Baby Dragon desktop",
-      "caption": "Actual nested Baby Dragon desktop: dark islands and Apps grid.",
+      "caption": "Actual nested Baby Dragon Split desktop: four quiet regions and the Apps grid with bottom input.",
       "output": "desktop.png",
-      "source_sha256": "a7ac641bbf792736e9bb222668fc1a9e89dbfc75fc952499b3a7044faee9dae7",
-      "gallery_sha256": "ceb93badcc501498e6eec94dbd32be94a31cf3710bf9611dae345e6a6f16c581",
+      "source_sha256": "a4d3fb61d28fdb5da24ecd5c7ee9a0978c0a7d840c98742f0967cac96750bc24",
+      "gallery_sha256": "1ef26d3ae436ffc742b187b814340a217b567383172aee65e7270ff8d775f867",
       "dimensions": [
         1280,
         800
@@ -17,13 +17,13 @@
     },
     {
       "repo": "bd-desktop",
-      "source": "assets/screenshots/desktop-light.png",
-      "commit": "0cdc20e43a66d3b2b2b6a1ae0f64ab85d7ddf5c4",
+      "source": "assets/screenshots/split-apps-light.png",
+      "commit": "0365e43d67f9e0bfee71271a40950c3152d709f0",
       "title": "Light mode",
-      "caption": "The same island bar and launcher in Material Light.",
-      "output": "shell-desktop-light.png",
-      "source_sha256": "f0c03e96e9a3c50c34c47f341935602b6813fdde72611d3a6aa8aa143610cfa6",
-      "gallery_sha256": "7d02b80bd6ae247d7380bec433a373a76d8d3ee98cffac1eaf7668a121bb1fc6",
+      "caption": "The same Split palette in Material Light.",
+      "output": "shell-split-apps-light.png",
+      "source_sha256": "0e0038a79afddad160f43c0b56938bfcb04268cb3f16a8628f2d191cac324e20",
+      "gallery_sha256": "156502830d47e9dd321cc534334583573af475c91bad42771a452b037193c7ae",
       "dimensions": [
         720,
         450
@@ -31,13 +31,13 @@
     },
     {
       "repo": "bd-desktop",
-      "source": "assets/screenshots/activity.png",
-      "commit": "0cdc20e43a66d3b2b2b6a1ae0f64ab85d7ddf5c4",
-      "title": "Activity",
-      "caption": "The optional focus timer opens beside its island.",
-      "output": "shell-activity.png",
-      "source_sha256": "e9acd75ffb5e95ed6c26ba8597415f126d349b51b39a019b4410d14e11808583",
-      "gallery_sha256": "d06cfaca4a6962655070138c89da437fc5a47df84c1897315f311d6de3cfd1e5",
+      "source": "assets/screenshots/split-media.png",
+      "commit": "0365e43d67f9e0bfee71271a40950c3152d709f0",
+      "title": "Interactive media",
+      "caption": "The active media mini appears beside the centred app dock.",
+      "output": "shell-split-media.png",
+      "source_sha256": "8d8ace07b38ef4036e0e01bf5dfb390e20a39936b41856c0cd7674259b4f00a7",
+      "gallery_sha256": "3409176f281d347ccc0e89021d7065aad05b8945815f980e52e3ad3c18cc6839",
       "dimensions": [
         720,
         450
@@ -45,13 +45,41 @@
     },
     {
       "repo": "bd-desktop",
-      "source": "assets/screenshots/calendar.png",
-      "commit": "0cdc20e43a66d3b2b2b6a1ae0f64ab85d7ddf5c4",
+      "source": "assets/screenshots/split-search.png",
+      "commit": "0365e43d67f9e0bfee71271a40950c3152d709f0",
+      "title": "Search",
+      "caption": "The palette shrinks to matching apps above the input.",
+      "output": "shell-split-search.png",
+      "source_sha256": "e660694aa0b3b3eed6870740f6b4214ddb7c98f86f8361decdb1d1097c93cec0",
+      "gallery_sha256": "e648afd4c4c61a747fc148327b0cb053b96911a870ebdb2668888d327d6e91d6",
+      "dimensions": [
+        720,
+        450
+      ]
+    },
+    {
+      "repo": "bd-desktop",
+      "source": "assets/screenshots/split-notice.png",
+      "commit": "0365e43d67f9e0bfee71271a40950c3152d709f0",
+      "title": "Information island",
+      "caption": "The clock briefly expands for a notification.",
+      "output": "shell-split-notice.png",
+      "source_sha256": "8440d3f5af5d390055cad98a68dc6cf662249f3fe6f455f57cda88888797e8f5",
+      "gallery_sha256": "d0f78909dc3814ef2cab4b014827a66204a5308464dc8c334f471241d416f99d",
+      "dimensions": [
+        720,
+        450
+      ]
+    },
+    {
+      "repo": "bd-desktop",
+      "source": "assets/screenshots/split-calendar.png",
+      "commit": "0365e43d67f9e0bfee71271a40950c3152d709f0",
       "title": "Calendar",
-      "caption": "The calendar opens beside the clock.",
-      "output": "shell-calendar.png",
-      "source_sha256": "6a038f3cf7113b97052878293174ee59e13276473651185cf0f3572fdabc71b1",
-      "gallery_sha256": "c43028bc6bc22fd5dde465783ef3ee90edccc7f6131815911aa6eea7a913c7e3",
+      "caption": "The calendar opens directly below the information island.",
+      "output": "shell-split-calendar.png",
+      "source_sha256": "c5690caf3301996507e1a355af638ac2b2e56fbb1462ec6419a02f3f8abe36a6",
+      "gallery_sha256": "ac25807108470d1adbf31deae767e1c88a586a86905df0163a81ab63a8e14e29",
       "dimensions": [
         720,
         450
@@ -59,13 +87,41 @@
     },
     {
       "repo": "bd-desktop",
-      "source": "assets/screenshots/notifications.png",
-      "commit": "0cdc20e43a66d3b2b2b6a1ae0f64ab85d7ddf5c4",
-      "title": "Notifications",
-      "caption": "A real private notification center with example messages.",
-      "output": "shell-notifications.png",
-      "source_sha256": "e68942b4685ca071a1c39ec07d10e4ea11c0820450dc733d4a02d9a880bb56dc",
-      "gallery_sha256": "4402814f18a5c4d5f07bcc4e22438a2054685c423f9378add31ec84d9a03d8d6",
+      "source": "assets/screenshots/split-history.png",
+      "commit": "0365e43d67f9e0bfee71271a40950c3152d709f0",
+      "title": "Notification history",
+      "caption": "Notices remain available after the temporary pulse.",
+      "output": "shell-split-history.png",
+      "source_sha256": "2be31dbc789558821a760b2bd8a9c7600ade4545cee085a5ab8033e3a92c7b2b",
+      "gallery_sha256": "f1d64128baf5c30f87ea420f3aa11d54de5dafadb0ac4c8adee87b768b99d94e",
+      "dimensions": [
+        720,
+        450
+      ]
+    },
+    {
+      "repo": "bd-desktop",
+      "source": "assets/screenshots/split-settings.png",
+      "commit": "0365e43d67f9e0bfee71271a40950c3152d709f0",
+      "title": "Quick settings",
+      "caption": "System controls only; unavailable devices stay unavailable.",
+      "output": "shell-split-settings.png",
+      "source_sha256": "2779104fb139abf3484bee925b6478566f215d68c6c6c922d0565fa60f18f20b",
+      "gallery_sha256": "8adab810bdb1c06630f52af05b6098bab5ad6dfb816dc5fa7051a53dfdc7bf8a",
+      "dimensions": [
+        720,
+        450
+      ]
+    },
+    {
+      "repo": "bd-desktop",
+      "source": "assets/screenshots/split-rest.png",
+      "commit": "0365e43d67f9e0bfee71271a40950c3152d709f0",
+      "title": "At rest",
+      "caption": "The four distinct areas leave the desktop clear.",
+      "output": "shell-split-rest.png",
+      "source_sha256": "49faa2cac8966e7a41f283ba9e2ce9a17bb58c49b3fabdf746943da1f46ee48e",
+      "gallery_sha256": "ca95e82df68e1e434dcd719eaafabe2ed5f7ccf0152f1a681ed2ca873cd1b4c0",
       "dimensions": [
         720,
         450

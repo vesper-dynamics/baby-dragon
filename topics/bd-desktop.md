@@ -1,6 +1,6 @@
 # Baby Dragon desktop shell
 
-Start at [bd-desktop](../../bd-desktop/README.md). Run its checks or its ordinary synthetic attention window with cargo run --locked -- --attention-preview. The shell owns presentation and explicitly requested effects; collaboration owns rolling activity windows and context owns compaction. A real layer-shell panel and launcher are available as separate opt-in modes. Actual application focus feeds and native session services remain to be connected.
+Start at [bd-desktop](../../bd-desktop/README.md), its checks and `cargo run --locked -- --attention-preview`. The shell owns presentation and explicit effects; collaboration owns activity windows and context owns compaction.
 
 Opt in to nested live tasks with --panel --live-tasks on the compositor socket. The manually launched task list is read-only; an explicitly compositor-launched cooperating shell receives an opt-in private control capability for task and workspace buttons. Launcher now accepts keyboard selection, configured terminal wrapping and local icon themes.
 
@@ -34,9 +34,7 @@ Super+Shift+W; Escape closes it. Super+Shift+T toggles the current
 workspace's layout. Floating remains the default.
 
 
-The shell's versioned `panel.json` in the Baby Dragon configuration
-directory owns presentation (panel, dock or islands), edge, reservation, named
-item order, workspace count and pinned catalog IDs. Open Settings → Taskbar
+Versioned `panel.json` owns presentation (panel, dock, islands or Split), edge, reservation, items, workspace count and pins. Open Settings → Taskbar
 to draft, reorder, pin, reset or save explicitly. Default is one workspace;
 only enabled or actually used additional workspaces appear. Theme and layout
 settings are not exposed as permanent panel buttons. Fallback launch flags preserve settings;
@@ -46,3 +44,5 @@ placement. The shared icon theme selects installed XDG icons, with the
 existing hicolor fallback. Follow the shared UX direction for the launcher grid,
 activity pill and exclusive anchored popovers; live thumbnails and true blur
 remain compositor work.
+
+**Split:** try `scripts/nested-desktop shared saved --split` or save Style → Split. Spaces left, date/notices centre, system controls right, apps and independent media mini below. Bottom-input palette sizes to results; Super+Space uses the same view. Disposable isolation and further command/system providers are future work.

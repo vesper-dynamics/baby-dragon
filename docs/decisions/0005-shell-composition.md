@@ -5,7 +5,7 @@
 Baby Dragon's shell is a replaceable presentation of compositor-owned
 windows and services. Keep the shell's layout declarative: named applets,
 their order, application IDs, edge, reservation and presentation. The
-panel, dock and modular islands are alternative presentations of the same projection.
+panel, dock, modular islands and Split are alternative presentations of the same projection.
 They do not own process state, media state, network state or compositor
 geometry. A fixed entry to configure the layout must survive removing any
 optional applet. Applet visibility does not authorize its service to take
@@ -39,8 +39,7 @@ keep optional controls out of the way, and open surfaces toward available
 screen space from the exact invoking control. Only one related shell popover
 is open at a time; opening one must not rearrange unrelated targets. The
 launcher supports focused search, an app grid and pinned favorites.
-Super and Super+Space are intended entry modes of one shared search surface;
-the bindings and direct-command breadth are still to be validated.
+Split separates Spaces, information, system controls and the app dock with independent live minis. The input remains at the bottom, and results resize above it. Super+Space uses the same view; bare Super and additional command providers remain to be implemented. Motion uses shared timing and interruptible values; never wait for decorative movement.
 
 Use neutral Dark/Light semantic roles and Material Symbols across shell and apps.
 The rounded/translucent island presentation exists as an option; true compositor

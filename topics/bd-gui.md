@@ -27,3 +27,5 @@ accessibility remain to verify. Run `./scripts/accessibility-smoke` in bd-gui.
 Shared palette and font-scale sync watches the settings file off the render thread and requests
 native repaint for every open window. The two-process private Wayland smoke
 test verifies automatic repaint after an explicit selection. Shared text and document geometry scale; application-specific fixed pixel labels and terminal fonts are not automatically scaled.
+
+Shared timing and interruptible scalar transitions live in `src/motion.rs`; consumers use display-frame requests only during motion, respect GPUI reduced motion, and do not delay keyboard actions. The Split shell uses this foundation for its information and media islands; other apps should adopt the same principles without inventing competing timing conventions.

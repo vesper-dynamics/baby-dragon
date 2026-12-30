@@ -29,7 +29,9 @@ The bar is a modular shell surface rather than one fixed strip. Each island is r
 
 ### Layout and customization
 
-- Proposed default: Apps and Settings to the left, pinned/running applications in the middle, system status and clock to the right. Start with a quiet, useful set; optional functions stay out of the way until wanted.
+- **Preferred split composition (agreed 2026-12-30):** four distinct areas, not a permanent full-width panel. Upper left: Spaces, including ordinary workspaces and eventually isolated and disposable spaces. Upper centre: date/time, calendar and notification information. Upper right: system controls and Settings only. Bottom centre: pinned and running applications in a compact dock; separate interactive minis (e.g. Now Playing) appear beside it only while relevant. A traditional single panel, dock or islands layout remains available.
+- The information island rests as date/time. Hover reveals a notification bell (keyboard/touch access must remain available); a new notification briefly expands it, then it returns to the clock. History remains accessible beneath the same island. Do Not Disturb is a system setting, not a second notification surface.
+- Spaces are not all virtual desktops: existing workspaces can switch directly; future compartment controls must distinguish persistent and disposable isolated spaces and their actual lifetimes. Do not claim isolation from visual grouping alone.
 - Islands size to their contents instead of reserving unused space. A user can add, remove, reorder and move them between positions. A continuous glass strip is an optional layout, not a different interaction model.
 - App icons can be dragged into a preferred order; grouping keeps running instances manageable. Pinned and running apps are immediately recognizable.
 - Treat the bar as useful with three islands or fifteen. Examples of optional islands: date/weather, CPU, memory, GPU, disks, network, battery/device status, AI usage limits, GitHub activity, screen time, and wallpaper controls. AI functions are not a required default.
@@ -51,12 +53,14 @@ Motion should connect cause and effect. All Baby Dragon apps should share a cons
 - Icons can gently enlarge near the pointer; tactile pressed states give clear feedback.
 - Opening an app gives a brief launch indication until the window arrives. Avoid endless or distracting bounce effects.
 - A menu or popover grows from the control that caused it and closes back naturally. A button can respond from the point of contact; island elevation can follow hover.
-- Motion must not obscure content, shift the target unexpectedly, or delay normal actions.
+- Motion must not obscure content, shift the target unexpectedly, or delay normal actions. A stable target/anchor stays put while a related island changes size. When the destination changes mid-motion, retarget from the currently drawn value and carry bounded velocity rather than restarting.
+- Starting timing tokens: controls 140 ms, enter 200 ms, leave 130 ms, morph 280 ms. These are a shared starting point, not mandatory durations for every interaction. Render at the display's frame cadence only as long as a surface is moving; don't run a permanent animation loop. Keyboard activation and typing never wait for decorative motion.
+- The original shared scalar motion foundation lives in `bd-gui::motion`; the first Split presentation uses it for the changing information width and media mini. Menus use the shared entry token. Further dock reordering, animated exit, window transforms, and physical-device visual polish are follow-up work.
 - Provide a calm styling option with no bounces and adjustable motion speed/intensity. Reduced or disabled animation must retain clear state feedback and the same behavior.
 
 ## 4. Contextual activity and temporary workspace
 
-A compact activity island can show what matters now, rather than permanently displaying every feature. A central location is a possible layout, not a requirement. Clicking expands its related panel in place. Its functions should remain independently configurable.
+Contextual activity does not need one overloaded home panel. In the Split composition, the upper information island owns calendar and notices; the bottom can have separate interactive minis for ongoing playback, tasks, timers, transfers or other live activity. Clicking expands the related surface from its origin. The main app dock does not move just because a mini appears. Additional attention and collaboration modules come after this basic shell is dependable.
 
 - Show relevant media playback (optionally a waveform), timer/focus countdown, next event, notification, volume change, microphone/camera use, or a temporary code when applicable. Active microphone/camera state must be clear and accurate.
 - The expanded surface can offer media seeking, player volume and optional lyrics when supplied; timer, stopwatch and focus controls; notifications, calendar, tasks and a temporary stash.
@@ -84,7 +88,9 @@ Apps and commands should be easy to discover without filling the screen with eve
 - **Super/Windows or Apps icon:** opens Apps mode, anchored to the Apps island, with pinned favorites and app discovery visible. Typing immediately enters the same search experience.
 - **Super+Space or search icon:** opens the same surface directly in search/command mode with the input focused; the centered presentation is the proposed keyboard default, while a clicked search icon anchors its panel to the source. Escape dismisses it, and an ordinary activation closes it.
 - Both entry shortcuts are remappable. Keyboard-layout switching is a separate action; detect or expose conflicting bindings rather than silently overriding one. The shared pattern also supports context-specific commands within individual applications without duplicating interface design.
-- Show pinned favorites first, with drag reordering and optional grouping into folders. All apps remain discoverable as a compact list or grid; users can choose the view.
+- Pin the handful of frequently used apps to the dock. Use a compact phone-like all-app grid to browse everything else. Search and browse are modes of one palette, not two permanent launchers.
+- **Input at the bottom:** keep the typing field at a stable lower edge, with results appearing above it. The panel sizes to the visible results, scrolls within a bound, and closes on Escape or normal activation. Keyboard invocation is centred; click invocation is attached to the Apps control.
+- Show pinned favorites first where meaningful, with drag reordering and optional grouping into folders. All apps remain discoverable as a compact list or grid; users can choose the view.
 - Start typing to find apps, games (including installed Steam games where available), settings, system tools and local files. Search tolerates ordinary typos and, where practical, keyboard-layout mismatches. Ranking can learn from the user's repeated selections for the same query.
 - Support calculations and date arithmetic, plus concise action shortcuts (for example timers, searches, or opening a known service). Show the action clearly before executing it. Ordinary launch or activation requires one deliberate selection, no second confirmation.
 - Web search uses the user's chosen engine or configured provider. Local file search and web results should remain clearly distinguishable.
@@ -112,9 +118,9 @@ Use an established interaction vocabulary across the shell and apps, not special
 
 ## 8. Quick Settings and system status
 
-Quick Settings is a compact, configurable surface for frequent, immediate actions. It is not a substitute for the full Settings app.
+Quick Settings is a compact, configurable surface for frequent, immediate system actions. It is not a substitute for the full Settings app, a media player, a tray of application shortcuts, or a notification center. System controls live at the upper-right island; media controls live in independent minis, notices and calendar in the upper-centre information island, and background-app icons optionally beside the app dock. DND remains a system control. Show only real supported operations; unavailable devices and controls must never look enabled.
 
-- Core controls can include Wi-Fi, Bluetooth, audio output, volume, per-application sound, brightness (including supported external monitors), power mode, night light, and system tray items. Bluetooth accessories can show battery status when available.
+- Core controls can include Wi-Fi, Bluetooth, audio output, volume, per-application sound, brightness (including supported external monitors), power mode and night light. Bluetooth accessories can show battery status when available.
 - Other optional tiles: dark mode, airplane mode, hotspot, VPN, battery saver, microphone mute, color picker, and display arrangement/mirroring (including a shortcut like Super+P).
 - Tiles can be added, removed and reordered in Settings. Show state clearly and keep terminology and icons familiar; a toggle acts immediately and reflects its real current state.
 - Connected removable storage (USB, cards, external disks) has a temporary entry to open or safely eject. It disappears when the device is removed.
@@ -216,6 +222,7 @@ The visual language is a reusable design system across Baby Dragon, not a collec
 
 - [Style guide](style.md) and [Visual identity](visual-identity.md)
 - [Roadmap](../ROADMAP.md) and [Screenshot gallery](screenshots.md)
+- [Hull](https://github.com/vyeos/hull) (MIT): reference for spatially separated shell regions, concise system tiles, adaptive on-demand search and motion; its [motion module](https://github.com/vyeos/hull/blob/main/src/ui/anim.rs) informed timing and interruptibility. Baby Dragon uses its own implementation and visual language.
 - [Smooth](https://smoothapp.dev/) and its [project documentation](https://github.com/fursonek/smooth) (inspiration for modular shell interactions; original Baby Dragon implementation, no GPL code adopted).
 - [Material Design color roles](https://m3.material.io/styles/color/the-color-system) and [Material Symbols](https://developers.google.com/fonts/docs/material_symbols) (Apache 2.0).
 - [W3C text contrast guidance](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html) and [non-text contrast guidance](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html).

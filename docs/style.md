@@ -55,3 +55,7 @@ focused states, and recovery after an error. Capture real isolated fixtures
 after review; never use mockups as implementation evidence. Use shared
 components before adding local styles. Record which behaviors are verified
 and which still need compositor support or hardware validation.
+
+### Motion and spatial composition
+
+Use shared `bd-gui::motion` timing tokens and monotonic, retargetable values for interactive size transitions. Prefer brief, directional entry and quick dismissal; keyboard action is immediate. Request display frames only while changing and honour reduced motion. The Split shell separates Spaces, information/notifications, system controls and applications/interactive minis. Do not duplicate media in Quick Settings or notifications in the status island. The on-demand palette keeps the input below the results. Keep application chrome compact and spatially attached.

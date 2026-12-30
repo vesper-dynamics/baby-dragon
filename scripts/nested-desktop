@@ -3,7 +3,7 @@
 set -eu
 root=$(cd "$(dirname "$0")/../.." && pwd)
 if [ "${1:-}" = "--help" ]; then
-    echo "Usage: nested-desktop [THEME] [saved|top|bottom] [--audio-controls] [--screencopy] [--xwayland] [--portal] [--scale FACTOR] [--input-profile /absolute/file.json]"
+    echo "Usage: nested-desktop [THEME] [saved|top|bottom] [--split] [--audio-controls] [--screencopy] [--xwayland] [--portal] [--scale FACTOR] [--input-profile /absolute/file.json]"
     exit 0
 fi
 theme=${1:-shared}
@@ -11,11 +11,12 @@ edge=${2:-saved}
 [ "$#" -eq 0 ] || shift
 [ "$#" -eq 0 ] || shift
 case "$edge" in saved|top|bottom) ;; *) echo "Panel edge must be saved, top or bottom" >&2; exit 2;; esac
-audio= capture= xwayland= portal= scale= input_profile=
+split= audio= capture= xwayland= portal= scale= input_profile=
 while [ "$#" -gt 0 ]; do
     option=$1
     shift
     case "$option" in
+        --split) [ -z "$split" ] || exit 2; split=$option ;;
         --audio-controls) [ -z "$audio" ] || exit 2; audio=$option ;;
         --screencopy) [ -z "$capture" ] || exit 2; capture=$option ;;
         --xwayland) [ -z "$xwayland" ] || exit 2; xwayland=$option ;;
@@ -50,6 +51,7 @@ if [ -n "$portal" ]; then
 fi
 [ "$theme" = shared ] || set -- "$@" --shell-arg --theme --shell-arg "$theme"
 [ "$edge" = saved ] || set -- "$@" --shell-arg --panel-edge --shell-arg "$edge"
+[ -z "$split" ] || set -- "$@" --shell-arg --split
 [ -z "$audio" ] || set -- "$@" --shell-arg --audio-controls
 [ -z "$capture" ] || set -- "$@" --screencopy on
 [ -z "$xwayland" ] || set -- "$@" --xwayland on

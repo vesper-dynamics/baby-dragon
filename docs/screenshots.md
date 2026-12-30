@@ -9,11 +9,15 @@ credentials, or physical desktop content is intentionally captured.
 
 | Application | Original capture (exact revision) | Gallery copy |
 | --- | --- | --- |
-| Baby Dragon desktop | [PNG](https://github.com/vesper-dynamics/bd-desktop/blob/0cdc20e43a66d3b2b2b6a1ae0f64ab85d7ddf5c4/assets/screenshots/desktop.png) | [PNG](../assets/screenshots/desktop.png) |
-| Light mode | [PNG](https://github.com/vesper-dynamics/bd-desktop/blob/0cdc20e43a66d3b2b2b6a1ae0f64ab85d7ddf5c4/assets/screenshots/desktop-light.png) | [PNG](../assets/screenshots/shell-desktop-light.png) |
-| Activity | [PNG](https://github.com/vesper-dynamics/bd-desktop/blob/0cdc20e43a66d3b2b2b6a1ae0f64ab85d7ddf5c4/assets/screenshots/activity.png) | [PNG](../assets/screenshots/shell-activity.png) |
-| Calendar | [PNG](https://github.com/vesper-dynamics/bd-desktop/blob/0cdc20e43a66d3b2b2b6a1ae0f64ab85d7ddf5c4/assets/screenshots/calendar.png) | [PNG](../assets/screenshots/shell-calendar.png) |
-| Notifications | [PNG](https://github.com/vesper-dynamics/bd-desktop/blob/0cdc20e43a66d3b2b2b6a1ae0f64ab85d7ddf5c4/assets/screenshots/notifications.png) | [PNG](../assets/screenshots/shell-notifications.png) |
+| Baby Dragon desktop | [PNG](https://github.com/vesper-dynamics/bd-desktop/blob/0365e43d67f9e0bfee71271a40950c3152d709f0/assets/screenshots/split-apps.png) | [PNG](../assets/screenshots/desktop.png) |
+| Light mode | [PNG](https://github.com/vesper-dynamics/bd-desktop/blob/0365e43d67f9e0bfee71271a40950c3152d709f0/assets/screenshots/split-apps-light.png) | [PNG](../assets/screenshots/shell-split-apps-light.png) |
+| Interactive media | [PNG](https://github.com/vesper-dynamics/bd-desktop/blob/0365e43d67f9e0bfee71271a40950c3152d709f0/assets/screenshots/split-media.png) | [PNG](../assets/screenshots/shell-split-media.png) |
+| Search | [PNG](https://github.com/vesper-dynamics/bd-desktop/blob/0365e43d67f9e0bfee71271a40950c3152d709f0/assets/screenshots/split-search.png) | [PNG](../assets/screenshots/shell-split-search.png) |
+| Information island | [PNG](https://github.com/vesper-dynamics/bd-desktop/blob/0365e43d67f9e0bfee71271a40950c3152d709f0/assets/screenshots/split-notice.png) | [PNG](../assets/screenshots/shell-split-notice.png) |
+| Calendar | [PNG](https://github.com/vesper-dynamics/bd-desktop/blob/0365e43d67f9e0bfee71271a40950c3152d709f0/assets/screenshots/split-calendar.png) | [PNG](../assets/screenshots/shell-split-calendar.png) |
+| Notification history | [PNG](https://github.com/vesper-dynamics/bd-desktop/blob/0365e43d67f9e0bfee71271a40950c3152d709f0/assets/screenshots/split-history.png) | [PNG](../assets/screenshots/shell-split-history.png) |
+| Quick settings | [PNG](https://github.com/vesper-dynamics/bd-desktop/blob/0365e43d67f9e0bfee71271a40950c3152d709f0/assets/screenshots/split-settings.png) | [PNG](../assets/screenshots/shell-split-settings.png) |
+| At rest | [PNG](https://github.com/vesper-dynamics/bd-desktop/blob/0365e43d67f9e0bfee71271a40950c3152d709f0/assets/screenshots/split-rest.png) | [PNG](../assets/screenshots/shell-split-rest.png) |
 | Ember | [PNG](https://github.com/vesper-dynamics/bd-ember/blob/72f73d795c7551519d1b3df8bacb230d71e7587c/assets/screenshots/main.png) | [PNG](../assets/screenshots/bd-ember.png) |
 | Baby Dragon Files | [PNG](https://github.com/vesper-dynamics/bd-files/blob/59fb22dd38b58d5f2de59f00f9c548dad51f6c42/assets/screenshots/main.png) | [PNG](../assets/screenshots/bd-files.png) |
 | Vesper Edit | [PNG](https://github.com/vesper-dynamics/bd-edit/blob/0df2a916f50e26841fc449af4bb87ca3327ca377/assets/screenshots/main.png) | [PNG](../assets/screenshots/bd-edit.png) |
@@ -32,7 +36,7 @@ credentials, or physical desktop content is intentionally captured.
 | bd-process | [PNG](https://github.com/vesper-dynamics/bd-process/blob/e8e924d42e4e0d3687a0941027359a17e1a8f427/assets/screenshots/main.png) | [PNG](../assets/screenshots/bd-process.png) |
 | Showcase | [PNG](https://github.com/vesper-dynamics/bd-showcase/blob/4ea1a47c3a50b48bc1c3a35e843ce242bc6de6e5/assets/screenshots/main.png) | [PNG](../assets/screenshots/bd-showcase.png) |
 
-The dark and light shell previews use the optional islands presentation.
+The dark and light shell previews use the selectable Split presentation.
 Native app captures use the shared dark appearance in a single private
 virtual output, with synthetic folders, documents and silent media.
 The terminal captures retain their own verified terminal identities.
@@ -40,8 +44,8 @@ The terminal captures retain their own verified terminal identities.
 Capture updated native surfaces from sibling checkouts:
 
 ```sh
-(cd ../bd-desktop && ./scripts/daily-driver-smoke --gallery-dark)
-(cd ../bd-desktop && ./scripts/daily-driver-smoke --gallery-light)
+(cd ../bd-desktop && ./scripts/daily-driver-smoke --split)
+(cd ../bd-desktop && ./scripts/daily-driver-smoke --split-light)
 ./scripts/capture-app-gallery
 (cd ../bd-ember && ./scripts/visual-smoke)
 ```

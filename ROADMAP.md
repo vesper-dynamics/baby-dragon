@@ -197,3 +197,7 @@ plans against disposable images only, preserve the existing installation
 and separate home in sibling mode, and prove actual guest installation and
 UEFI boot with the VM acceptance contract. No production system installer
 or physical disk testing until those gates and the daily-driver gates pass.
+
+### Split shell visual checkpoint (2026-12-30)
+
+Selectable Split and shared motion are implemented; dark/light private Wayland smokes verify date and notifications, compact Apps/search, separate MPRIS mini and legacy layout restoration. Try `./scripts/nested-desktop shared saved --split`. Next: use the real shell, refine animation and icon/chrome consistency, add bounded command and file providers, complete actual system-controls adapters, then extend Spaces to real isolated compartments and add the attention system. Native lock/auth and physical hardware gates still apply.
