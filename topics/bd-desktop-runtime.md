@@ -22,6 +22,7 @@ palette without persisting choices.
 --split-default: real private graphics, input, volume fixture, independent
 popovers, Connectivity page, Settings singleton, app focus, snap/restore,
 shell restart and default art. bd-compositor scripts/vlc-fullscreen-smoke:
-actual VLC synthetic video, F11, full output and overlay reveal. Physical
-VLC retest, X11 server-side decorations, secure locking and managed
-login/logout remain separate requirements.
+actual VLC synthetic video, F11, full output and overlay reveal. Ordinary X11 apps now have compositor titlebar buttons and snap/restore drag;
+actual isolated VLC and xmessage tests passed. Motif opt-out, fullscreen and
+override-redirect windows do not get duplicate frames. Physical VLC retest,
+secure locking and managed login/logout remain separate requirements.
