@@ -4,7 +4,8 @@ The usable native session is a local development overlay; see
 [Live development without packaging](../docs/development-overlay.md).
 Physical testing demonstrated physical spare-VT startup, ordinary sound, logout and snapping.
 
-**Invariants.** One Settings window. Familiar direct slider with click,
+**Invariants.** One Settings window. Super+Space and dock Apps toggle the same
+compact, bottom-origin launcher with immediate typing focus. Familiar direct slider with click,
 drag, wheel and speaker mute; latest value coalesced against exact sink
 identity, confirmed by real readback. Separate Wi-Fi, Sound, Settings and
 Session icons; Wi-Fi, Sound and Session share one unified Quick Settings
