@@ -11,7 +11,7 @@
 ## 2026-12-17 · Terminal application framework
 
 - [Two new application workloads](docs/decisions/0002-terminal-framework.md) exercise an editor with one million lines and a multi-rate monitor. The Controls page brings the gallery to nine pages.
-- The packaged consumer now builds from six archives. Both Weft profiles launch the foreground monitor and editor. [Verification and remaining blockers](HANDOFF.md) include timings and release checks.
+- The packaged consumer now builds from six archives. Both Weft profiles launch the foreground monitor and editor. Verification and remaining blockers at that time include timings and release checks.
 
 ## 2026-12-17 · Reusable application libraries
 

@@ -1,9 +1,63 @@
 """Exercise the public discovery interface without reading private directories."""
+from importlib.machinery import SourceFileLoader
+from importlib.util import module_from_spec, spec_from_loader
 from pathlib import Path
 import subprocess
+import sys
+import tempfile
 import unittest
 
 GUIDE = Path(__file__).resolve().parents[1] / "scripts" / "guide"
+
+
+def load_guide():
+    loader = SourceFileLoader("guide", str(GUIDE))
+    module = module_from_spec(spec_from_loader("guide", loader))
+    written, sys.dont_write_bytecode = sys.dont_write_bytecode, True
+    try:
+        loader.exec_module(module)
+    finally:
+        sys.dont_write_bytecode = written
+    return module
+
+
+class Guidance(unittest.TestCase):
+    """Handoffs stay one page and no rule is copied between repositories."""
+
+    def setUp(self):
+        self.guide = load_guide()
+        scratch = tempfile.TemporaryDirectory()
+        self.addCleanup(scratch.cleanup)
+        self.repos = [Path(scratch.name) / name for name in ("one", "two")]
+        for repo in self.repos:
+            repo.mkdir()
+            self.write(repo)
+
+    def write(self, repo, rule="", handoff=""):
+        (repo / "AGENTS.md").write_text(f"# Work\n\n{self.guide.RULES_LINK}\n\n- {rule or repo.name}\n")
+        pages = "\n".join(f"## {name}\n\n- fact\n" for name in self.guide.SECTIONS)
+        (repo / "HANDOFF.md").write_text(handoff or pages)
+
+    def refuses(self, message):
+        with self.assertRaisesRegex(ValueError, message):
+            self.guide.guidance(self.repos)
+
+    def test_small_separate_pages_pass(self):
+        self.guide.guidance(self.repos)
+
+    def test_copied_rule_is_found_when_wrapped_differently(self):
+        rule = "Never write to a file the person has not reviewed, whatever the caller claims about it."
+        self.write(self.repos[0], rule)
+        self.write(self.repos[1], rule.replace("reviewed, ", "reviewed,\n  "))
+        self.refuses("rule copied in one and two")
+
+    def test_missing_link_long_handoff_and_extra_section_are_refused(self):
+        (self.repos[0] / "AGENTS.md").write_text("# Work\n")
+        self.refuses("must link the shared rules")
+        self.write(self.repos[0], handoff="x" * 5000)
+        self.refuses("to one page")
+        self.write(self.repos[0], handoff="## True now\n\n## 2026-12-31 log\n")
+        self.refuses("needs exactly")
 
 
 class Guide(unittest.TestCase):

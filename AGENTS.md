@@ -1,13 +1,58 @@
-# Where to resume
+# Shared rules
 
-The parent directory contains independent repositories. This one owns the map, development conventions and integration record. No application links to it.
+These apply in every Baby Dragon repository. Each repository's own AGENTS.md
+adds only its purpose, where to start and the limits that are special to it.
 
-1. Run `./scripts/guide --find TERM` or open one file in [topics](topics). Read the matching project's AGENTS.md and HANDOFF.md, then the test named by that topic. Start with one failing behavior.
-2. Check branch, working tree and recent history **in each repository you will touch**. Preserve local changes. Consult `./scripts/guide --deps NAME` when changing dependencies. API changes need a test at the consumer too.
-3. Match the project's [coding standard](docs/style.md) and [shared UX direction](docs/ux-design-direction.md) for visible changes. Review anchored controls, reliable window drag, keyboard focus, content-first presentation and actual rendering. Keep tests synthetic. Do not read credentials, real command histories, traces or broad machine inventories for orientation.
-4. Run the project's checks. Update the relevant topic when ownership moves. Run `./scripts/check` here for the map and `./scripts/check --all` for all projects. Record failures with exact scope and reproduction steps.
-5. Commit each coherent change in its owning repository with `Agent:` and `Requested-by:` trailers. Review the staged diff. After integration, record exact sibling revisions in revisions.toml and verify with `./scripts/guide --revisions`. Never publish without authorization.
+## Start
 
-## Context limits
+1. Find the owner: `./scripts/guide --find TERM`, or open one file in [topics](topics).
+2. Read that repository's AGENTS.md and HANDOFF.md, then the test for the behavior.
+3. Run `git status` and `git log -5` in every repository you will touch.
 
-Give each topic one purpose, an owner, a concrete invariant and a focused check. Keep it under 4 KiB. Link to code for detail. Split long topics at a behavioral boundary. Use Weft's narrower source index for cross-repository shell work. Current implementation and tests take precedence over old design proposals.
+## Several AIs work here
+
+- One AI per repository at a time. Uncommitted work you did not make means it
+  is taken: leave it alone, and ask the user if it blocks you.
+- Repositories stay separate. No merging them and no rewrites.
+- Shared code has one home. Use the shared crate or extend it; never copy it.
+  Looks belong in bd-gui and bd-theme.
+
+## The desktop is in use while you work
+
+- Change live programs only with `~/bd-dev update NAME`. It builds committed
+  code, runs the checks and switches a whole set. `~/bd-dev restore` goes back.
+  See [live updates](docs/development-overlay.md).
+- A compositor change needs a new session. Say so; never end the user's session.
+- Leave `/usr`, pacman, login settings and running programs alone. Stop only
+  what you started.
+
+## Change
+
+- One behavior at a time. Start from a failing check and keep the diff small.
+- Small files with one purpose, each opened by a `//!` ownership header.
+  Document public items and explain constraints, not syntax. See
+  [style](docs/style.md), and [UX direction](docs/ux-design-direction.md) for
+  anything visible.
+- When a shared contract changes, test a real consumer too.
+
+## Test
+
+- Run `./scripts/check` in the repository. Never weaken a check to pass it.
+- Test data is synthetic. Never read or store credentials, personal files,
+  command histories or logs.
+- Graphical tests run in a private nested session with its own mount, network and
+  process namespaces and a fresh `/tmp`, never on the user's screen.
+  No test touches real services, devices, accounts or settings.
+
+## Finish
+
+- Commit finished work locally in the repository that owns it. Review the
+  staged diff and add `Agent:` and `Requested-by:` trailers.
+- Push, publish or package only when explicitly requested.
+- Record the new commits in [revisions.toml](revisions.toml), then run
+  `./scripts/guide --revisions`.
+- Rewrite HANDOFF.md; do not append to it. One page with three headings: **True
+  now**, **Broken or untested**, **Next**. History is in `git log -p HANDOFF.md`.
+
+`./scripts/check` here enforces the page limits, the link to these rules and
+that no rule is copied between repositories.

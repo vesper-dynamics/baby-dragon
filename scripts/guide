@@ -9,6 +9,9 @@ import tomllib
 HOME = Path(__file__).resolve().parents[1]
 ROOT = HOME.parent
 LIMIT = 4096
+RULES_LIMIT = 8192
+RULES_LINK = "Follow the [shared rules](../baby-dragon/AGENTS.md). [HANDOFF.md](HANDOFF.md) says what is true now."
+SECTIONS = ["True now", "Broken or untested", "Next"]
 PROJECTS = (
     "bd-agent", "bd-cli", "bd-context", "bd-edit", "bd-editor", "bd-fetch", "bd-files", "bd-monitor", "bd-praxis", "bd-process",
     "bd-provider", "bd-search", "bd-showcase", "bd-terminal", "bd-theme", "bd-ui", "weft",
@@ -74,6 +77,30 @@ def dependencies(name, active=()):
     return result
 
 
+def guidance(repos):
+    """Keep handoffs to one page and give every rule a single home."""
+    owners = {}
+    for repo in repos:
+        rules = (repo / "AGENTS.md").read_text(encoding="utf-8")
+        if len(rules.encode()) > RULES_LIMIT:
+            raise ValueError(f"shorten {repo.name}/AGENTS.md to {RULES_LIMIT} bytes")
+        if repo.name != HOME.name and RULES_LINK not in rules:
+            raise ValueError(f"{repo.name}/AGENTS.md must link the shared rules")
+        # Joined paragraphs, so a copy is found however its lines are wrapped.
+        for part in re.split(r"\n\s*\n|\n(?=- |\d+\. )", rules):
+            part = re.sub(r"^(- |\d+\. )", "", " ".join(part.split()))
+            if len(part) < 60 or part == RULES_LINK or part.startswith("**Start in**"):
+                continue
+            if part in owners:
+                raise ValueError(f"rule copied in {owners[part]} and {repo.name}: {part[:60]}")
+            owners[part] = repo.name
+        handoff = (repo / "HANDOFF.md").read_text(encoding="utf-8")
+        if len(handoff.encode()) > LIMIT:
+            raise ValueError(f"rewrite {repo.name}/HANDOFF.md to one page ({LIMIT} bytes)")
+        if re.findall(r"^## (.+)$", handoff, re.M) != SECTIONS:
+            raise ValueError(f"{repo.name}/HANDOFF.md needs exactly: " + ", ".join(SECTIONS))
+
+
 def check():
     """Validate source pointers and local links without fetching anything."""
     for name in TOPICS:
@@ -99,6 +126,7 @@ def check():
                 path = (page.parent / link.partition("#")[0]).resolve()
                 if not path.is_relative_to(ROOT) or not path.exists():
                     raise ValueError(f"broken link in {page}: {link}")
+    guidance([HOME, *(ROOT / n for n in (*PROJECTS, *REFERENCE_REVISIONS))])
     print(f"{len(TOPICS)} topics, {len(PROJECTS)} projects, local links and checkout graph passed")
 
 
