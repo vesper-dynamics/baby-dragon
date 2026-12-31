@@ -8,7 +8,8 @@ first and keep Plasma installed as the fallback. If anything sticks, follow
    `~/bd-dev session`. Then press Ctrl+Alt+Esc. You should be back at the text
    console. Start it again.
 2. **Screen.** Resolution and refresh rate look right, with no flicker. Drag a
-   window quickly and play a video fullscreen.
+   window quickly and play a video fullscreen in VLC, which also proves X11
+   apps work.
 3. **Console switching.** Ctrl+Alt+F4, then back. The desktop redraws and
    keyboard and mouse still work.
 4. **Sound.** Change volume from the shell and with media keys. Mute, unmute,

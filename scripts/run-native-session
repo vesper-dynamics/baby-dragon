@@ -7,9 +7,10 @@ shift 3
 if [ "${1:-}" = --help ] || [ "${1:-}" = -h ]; then
     printf '%s\n' 'Native Baby Dragon session (experimental, single output).' \
         'Options: --device /dev/dri/cardN --connector DP-3 | --output-id ID; --mode 3440x1440@144' \
-        '         --split on --vrr on --xwayland on --screencopy on --shortcuts /absolute/file.json' \
+        '         --split on --vrr on --screencopy on --shortcuts /absolute/file.json' \
         '         --input-profile /absolute/file.json' \
         '         --audio-controls on|off (default on; off for read-only audio)' \
+        '         --xwayland on|off (default on when Xwayland is installed; needed by X11 apps)' \
         '         --secure-lock on (opt-in native PAM locker test)' \
         '         --managed-session on (verified login-manager session only)' \
         'Run only from a separately logged-in active VT or the Baby Dragon login entry.' \
@@ -28,6 +29,7 @@ audio_controls=on
 audio_override=
 managed=
 split=
+xwayland=
 [ $((remaining % 2)) -eq 0 ] || { echo "Missing native option value" >&2; exit 2; }
 while [ "$remaining" -gt 0 ]; do
     case "$1" in
@@ -56,7 +58,13 @@ while [ "$remaining" -gt 0 ]; do
         --managed-session)
             [ -z "$managed" ] && [ "$2" = on ] || { echo "Specify --managed-session on once" >&2; exit 2; }
             managed=on;;
-        --screencopy|--vrr|--xwayland|--secure-lock)
+        --xwayland)
+            [ -z "$xwayland" ] || { echo "Duplicate xwayland option" >&2; exit 2; }
+            case "$2" in on|off) xwayland=$2;; *) echo "Use --xwayland on or off" >&2; exit 2;; esac
+            shift 2
+            remaining=$((remaining-2))
+            continue ;;
+        --screencopy|--vrr|--secure-lock)
             [ "$2" = on ] || { echo "Use $1 on to explicitly enable it." >&2; exit 2; };;
         *) echo "Unknown native option: $1" >&2; exit 2;;
     esac
@@ -90,6 +98,10 @@ elif command -v foot >/dev/null; then
     terminal=foot
 else
     echo "Install Ember or Foot before starting the session." >&2; exit 2
+fi
+# Many ordinary apps, VLC included, still need X11 to show a window.
+if [ "$xwayland" = on ] || { [ -z "$xwayland" ] && command -v Xwayland >/dev/null; }; then
+    set -- "$@" --xwayland on
 fi
 set -- "$@" --media-keys on --polkit-agent on --shell-program "$desktop"
 [ "$audio_controls" = off ] || set -- "$@" --shell-arg --audio-controls

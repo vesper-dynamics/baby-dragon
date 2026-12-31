@@ -107,7 +107,7 @@ _stage_app() {
 package_baby-dragon-session() {
     pkgdesc='Native Baby Dragon session and experimental login choice'
     depends=("bd-compositor=$pkgver-$pkgrel" "bd-desktop=$pkgver-$pkgrel" 'sh' 'dbus' 'foot' 'coreutils' 'systemd')
-    optdepends=('xorg-xwayland: X11 app compatibility with --xwayland on'
+    optdepends=('xorg-xwayland: X11 app compatibility, on by default when installed'
                 'bd-ember: native terminal emulator (preferred when installed)'
                 'weft: interactive shell' 'wireplumber: audio status and controls'
                 'networkmanager: network status' 'upower: battery status'

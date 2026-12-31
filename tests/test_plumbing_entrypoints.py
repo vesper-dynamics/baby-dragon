@@ -33,6 +33,30 @@ class PlumbingEntrypoints(unittest.TestCase):
         self.assertEqual(result.returncode, 2)
         self.assertIn(b"spare foreground text VT", result.stderr)
 
+    def test_x11_apps_work_unless_turned_off(self):
+        """VLC and others start without a window when the session has no X11."""
+        with tempfile.TemporaryDirectory() as tmp:
+            tools = Path(tmp)
+            for name in ("compositor", "desktop", "foot", "Xwayland"):
+                (tools / name).write_text("#!/bin/sh\n")
+            (tools / "bus").write_text('#!/bin/sh\nprintf "%s\\n" "$@"\n')
+            for tool in tools.iterdir():
+                tool.chmod(0o755)
+
+            def launch(*options):
+                return subprocess.run(
+                    ["/bin/sh", HOME / "scripts/run-native-session", tools / "compositor", tools / "desktop",
+                     tools / "bus", "--managed-session", "on", *options],
+                    env={"PATH": tmp, "HOME": tmp}, capture_output=True, text=True)
+
+            self.assertIn("--xwayland\non\n", launch().stdout)
+            self.assertEqual(launch("--xwayland", "on").stdout.count("--xwayland"), 1)
+            self.assertNotIn("--xwayland", launch("--xwayland", "off").stdout)
+            self.assertEqual(launch("--xwayland", "maybe").returncode, 2)
+            (tools / "Xwayland").unlink()
+            result = launch()
+            self.assertEqual((result.returncode, "--xwayland" in result.stdout), (0, False))
+
     def test_portal_shell_rejects_unmarked_bus(self):
         with tempfile.TemporaryDirectory() as tmp:
             environment = dict(os.environ, XDG_RUNTIME_DIR=tmp, DBUS_SESSION_BUS_ADDRESS="unix:path=/no/host")
