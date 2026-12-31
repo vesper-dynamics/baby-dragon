@@ -30,18 +30,18 @@ unified popover, Connectivity page, Settings singleton, app focus, snap/restore,
 shell restart and default art. bd-compositor scripts/vlc-fullscreen-smoke:
 actual VLC synthetic video, F11, full output and overlay reveal. Ordinary X11 apps now have compositor titlebar buttons and snap/restore drag;
 actual isolated VLC and xmessage tests passed. Motif opt-out, fullscreen and
-override-redirect windows do not get duplicate frames. Physical VLC retest,
-secure locking and managed login/logout remain separate requirements.
+override-redirect windows do not get duplicate frames. Live testing confirmed physical VLC video/audio, true fullscreen and edge reveal on
+December 31. Secure locking and managed login/logout remain separate requirements.
 
 Alt+F4 gracefully closes focused ordinary and fullscreen X11 windows. Oversized
 auto-resizing windows fit the work area and keep titlebar actions reachable,
 including after restoration. Private VLC smoke supports --hevc10, a synthetic
-1920×1040 Main 10 clip with software decoding; hardware decoding on the
-physical GPU remains a separate test. Fullscreen dock context menu close passed.
+1920×1040 Main 10 clip with software decoding; normal physical VLC playback now works; actual hardware decoder selection has
+not been independently measured. Fullscreen dock context menu close passed.
 
 The native backend advertises DMA-BUF v4 default feedback for the actual DRM
 render node and renderer-importable formats, falling back to v3 when device
-identity cannot be established. Protocol feedback tests pass; physical accelerated
-video is not yet verified. Private split-dodge-smoke checks floating overlap and
+identity cannot be established. Protocol feedback tests pass; Live testing confirmed normal VLC playback after
+the native feedback correction (decoder selection not independently measured). Private split-dodge-smoke checks floating overlap and
 transparent gaps, independent top/bottom reveal, full-output maximize, half/quarter
 snap and unchanged window geometry during temporary reveal.
