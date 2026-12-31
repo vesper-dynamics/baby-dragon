@@ -35,7 +35,11 @@ OPTIONAL = ("bd-player", "bd-video", "bd-notes", "bd-viewer", "bd-convert",
 MAP = "baby-dragon"
 LAUNCHER = ("run-native-session", "private-bus")
 BUILD_FLAGS = {"bd-compositor": ["--features", "drm,xwayland"]}
-CHECK_FLAGS = {"bd-compositor": ["--native"]}
+CHECKS = {
+    "bd-compositor": ["./scripts/check", "--native"],
+    # Only the launcher ships from the map; its gallery check needs Git history.
+    MAP: ["/usr/bin/python3", "-m", "unittest", "tests.test_plumbing_entrypoints"],
+}
 # Checks that also exercise a sibling the crate does not link to.
 CHECK_NEEDS = {"bd-settings": ("bd-compositor",)}
 KEEP_SETS, KEEP_GOOD = 10, 3
@@ -329,7 +333,7 @@ def check(source, commits, repositories):
             continue
         for extra in CHECK_NEEDS.get(name, ()):
             run(f"build {extra} for checks", ["cargo", "build", "--locked", "--bin", extra], source / extra)
-        run(f"check {name}", ["./scripts/check", *CHECK_FLAGS.get(name, ())], source / name)
+        run(f"check {name}", CHECKS.get(name, ["./scripts/check"]), source / name)
         passed[name] = key
         stamp.write_text(json.dumps(passed))
 

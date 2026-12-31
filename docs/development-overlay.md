@@ -24,7 +24,8 @@ touched, and nothing is pushed.
   A failed build or check leaves the live set as it was.
 - **Only commits are built.** Uncommitted work is named and left out.
 - **Checks come first.** Each program's repository, and every sibling it builds
-  from, must pass `scripts/check` at those commits.
+  from, must pass `scripts/check` at those commits. The launcher has its own
+  entry-point tests.
 - **The core moves together.** A compositor that differs from the running one
   is queued with its matching shell and Settings until the next session.
 - **Restore needs no checkout, build or desktop.** It verifies each file first.

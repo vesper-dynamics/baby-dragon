@@ -44,6 +44,8 @@ bd-gui={{path="../bd-gui"}}
             self.program(name, "one")
         self.write("baby-dragon", "scripts/run-native-session", '#!/bin/sh\nprintf "%s\\n" "$@"\n')
         self.write("baby-dragon", "scripts/private-bus", "#!/bin/sh\n")
+        self.write("baby-dragon", "tests/test_plumbing_entrypoints.py",
+                   "import unittest\nclass Launcher(unittest.TestCase):\n    def test_it(self): pass\n")
         shutil.copy2(HOME / "scripts/bd-dev", self.root / "baby-dragon/scripts/bd-dev")
         for name in ("bd-gui", *CORE, "bd-ember", "baby-dragon"):
             self.write(name, "scripts/check", "#!/bin/sh\nexit 0\n")
