@@ -272,3 +272,11 @@ The visual language is a reusable design system across Baby Dragon, not a collec
 - Product default appearance is Dragon: black surfaces, readable blood-red
   accent, and the supplied sleeping-dragon 4K artwork. Keep other themes
   and explicit wallpaper choices intact. No implicit settings writes.
+
+- The Split dock responds to pointer proximity with subtle icon magnification:
+  a slightly enlarged target and neighboring icons, with stable click centers,
+  finite motion and reduced-motion support. Grouped windows reveal concise
+  actual window title/icon/state cards above the dock, without stealing focus
+  on hover. Clicking opens the actionable picker; right-click opens context
+  actions. Real window-only thumbnails are a later compositor capability,
+  not fake previews or cropped screen captures.

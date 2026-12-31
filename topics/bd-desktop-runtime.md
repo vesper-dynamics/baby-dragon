@@ -45,3 +45,12 @@ identity cannot be established. Protocol feedback tests pass; Live testing confi
 the native feedback correction (decoder selection not independently measured). Private split-dodge-smoke checks floating overlap and
 transparent gaps, independent top/bottom reveal, full-output maximize, half/quarter
 snap and unchanged window geometry during temporary reveal.
+
+The Split dock magnifies the hovered icon and its immediate neighbors, keeping
+click targets and surrounding layout stable. Motion settles and honors reduced
+motion. Grouped windows show actual titles, state, and icon cards above the dock;
+hover does not steal keyboard focus. Click promotes to the actionable picker,
+with direct activation/close and Escape dismissal. Right-click retains separate
+context actions. Genuine per-window thumbnail capture is future work; never use
+cropped output or fabricated thumbnails. Private dock-motion-smoke and
+group-picker-smoke exercise real pointer motion, focus, close, and dismissal.
