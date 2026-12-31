@@ -106,8 +106,11 @@ fi
 set -- "$@" --media-keys on --polkit-agent on --shell-program "$desktop"
 [ "$audio_controls" = off ] || set -- "$@" --shell-arg --audio-controls
 [ -z "$split" ] || set -- "$@" --shell-arg --split
+# Beside its compositor, the bridge records how the session ends for bdctl.
+bridge=${compositor%/*}/bd-bridge
+[ -x "$bridge" ] || bridge=
 XDG_CURRENT_DESKTOP=BabyDragon XDG_SESSION_DESKTOP=baby-dragon \
-exec "$bus" "$compositor" --drm "$@" \
+exec "$bus" ${bridge:+"$bridge" session --} "$compositor" --drm "$@" \
     --shell-arg --panel --shell-arg --panel-default-reserve --shell-arg --live-tasks \
     --shell-arg --background --shell-arg --notifications --shell-arg --tray \
     --shell-arg --panel-default-edge --shell-arg bottom --shell-arg --system-status --shell-arg --media-controls \

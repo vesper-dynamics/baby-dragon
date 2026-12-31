@@ -9,6 +9,7 @@ import unittest
 
 HOME = Path(__file__).resolve().parents[1]
 CORE = ("bd-compositor", "bd-desktop", "bd-settings")
+REPOSITORIES = (*CORE, "bd-ember", "bd-bridge", "bd-mcp")
 
 
 @unittest.skipUnless(shutil.which("cargo"), "Cargo for tiny synthetic programs")
@@ -29,7 +30,7 @@ class DevelopmentSets(unittest.TestCase):
                 self.env[name] = os.environ[name]
         self.write("bd-gui", "Cargo.toml", '[package]\nname="bd-gui"\nversion="0.1.0"\nedition="2024"\n[workspace]\n')
         self.write("bd-gui", "src/lib.rs", 'pub const LOOK: &str = "one";\n')
-        for name in (*CORE, "bd-ember"):
+        for name in REPOSITORIES:
             self.write(name, "Cargo.toml", f'''[package]
 name="{name}"
 version="0.1.0"
@@ -42,12 +43,13 @@ xwayland=[]
 bd-gui={{path="../bd-gui"}}
 ''')
             self.program(name, "one")
+        self.write("bd-bridge", "src/bin/bdctl.rs", 'fn main() { println!("bdctl"); }\n')
         self.write("baby-dragon", "scripts/run-native-session", '#!/bin/sh\nprintf "%s\\n" "$@"\n')
         self.write("baby-dragon", "scripts/private-bus", "#!/bin/sh\n")
         self.write("baby-dragon", "tests/test_plumbing_entrypoints.py",
                    "import unittest\nclass Launcher(unittest.TestCase):\n    def test_it(self): pass\n")
         shutil.copy2(HOME / "scripts/bd-dev", self.root / "baby-dragon/scripts/bd-dev")
-        for name in ("bd-gui", *CORE, "bd-ember", "baby-dragon"):
+        for name in ("bd-gui", *REPOSITORIES, "baby-dragon"):
             self.write(name, "scripts/check", "#!/bin/sh\nexit 0\n")
             if name != "baby-dragon":
                 subprocess.run(["cargo", "generate-lockfile", "--offline"], cwd=self.root / name,
@@ -94,7 +96,7 @@ bd-gui={{path="../bd-gui"}}
     def test_complete_sets_fail_safely_and_restore_from_a_text_console(self):
         self.assertIn("update all", self.dev("update", "bd-ember", ok=False))
         self.dev("update", "core", "bd-ember")
-        self.assertEqual(self.says("bd-ember"), "one one")
+        self.assertEqual((self.says("bd-ember"), self.says("bdctl")), ("one one", "bdctl"))
         self.dev("good")
         first = self.live()
 

@@ -32,6 +32,10 @@ CORE = ("bd-compositor", "bd-desktop", "bd-settings")
 APPS = ("bd-files", "bd-edit", "bd-ember")
 OPTIONAL = ("bd-player", "bd-video", "bd-notes", "bd-viewer", "bd-convert",
             "bd-monitor", "bd-mp3diags", "synweft", "spool")
+# Lets local assistants ask about the session. It travels with the core, but a
+# set without it still starts.
+BRIDGE = ("bd-bridge", "bdctl", "bd-mcp")
+REPOSITORY = {"bdctl": "bd-bridge"}
 MAP = "baby-dragon"
 LAUNCHER = ("run-native-session", "private-bus")
 BUILD_FLAGS = {"bd-compositor": ["--features", "drm,xwayland"]}
@@ -340,8 +344,8 @@ def check(source, commits, repositories):
 
 def update(names):
     wanted = [n for name in names for n in
-              {"core": CORE, "all": CORE + APPS}.get(name, (name,))]
-    unknown = [n for n in wanted if n not in CORE + APPS + OPTIONAL]
+              {"core": CORE + BRIDGE, "all": CORE + BRIDGE + APPS}.get(name, (name,))]
+    unknown = [n for n in wanted if n not in CORE + BRIDGE + APPS + OPTIONAL]
     if unknown:
         raise Stop(f"Unknown program: {', '.join(unknown)}")
     if any(n in CORE for n in wanted):
@@ -354,7 +358,7 @@ def update(names):
             raise Stop("No live set yet. Run: bd-dev update all")
         root = checkout()
         source, commits = export(root)
-        plan = {n: dependencies(source, n) for n in wanted}
+        plan = {n: dependencies(source, REPOSITORY.get(n, n)) for n in wanted}
         for name in sorted({r for repos in plan.values() for r in repos}):
             if git(root / name, "status", "--porcelain"):
                 print(f"  note: {name} has uncommitted changes; building its last commit without them")
@@ -376,9 +380,9 @@ def update(names):
         check(source, commits, dict.fromkeys(r for repos in plan.values() for r in repos))
         for name, repos in plan.items():
             run(f"build {name}", ["cargo", "build", "--locked", "--release", "--bin", name,
-                                  *BUILD_FLAGS.get(name, ())], source / name)
+                                  *BUILD_FLAGS.get(name, ())], source / REPOSITORY.get(name, name))
             binary = CACHE / "build/release" / name
-            run(f"start {name}", [binary, "--help"], source / name)
+            run(f"start {name}", [binary, "--help"], source)
             fresh[f"bin/{name}"] = (binary, {"commits": {r: commits[r] for r in repos}})
         with Lock("sets", "Waiting for another set change."):
             if (link("current"), link("next")) != before:

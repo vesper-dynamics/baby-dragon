@@ -35,6 +35,12 @@ adds only its purpose, where to start and the limits that are special to it.
   anything visible.
 - When a shared contract changes, test a real consumer too.
 
+## Ask the desktop
+
+- `bdctl --as NAME status` says what is live and how the last session ended;
+  `log`, `health` and `layout` say more. Use your own name, such as `gpt`. If it
+  refuses, ask the user for access; never use another name or change it yourself.
+
 ## Test
 
 - Run `./scripts/check` in the repository. Never weaken a check, lint or

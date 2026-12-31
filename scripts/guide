@@ -21,7 +21,8 @@ PROJECTS = (
 )
 # These additional independently versioned applications and components are pinned,
 # but not yet in the strict guided-project/documentation schema.
-REFERENCE_REVISIONS = ("bd-pty", "bd-terminal-view", "bd-ember", "bd-player", "bd-mp3diags", "bd-testkit")
+REFERENCE_REVISIONS = ("bd-pty", "bd-terminal-view", "bd-ember", "bd-player", "bd-mp3diags", "bd-testkit",
+                       "bd-bridge", "bd-mcp")
 TOPICS = (*PROJECTS, "applications", "evidence", "submission", "topology", "utility")
 
 
@@ -41,7 +42,7 @@ def topic(name):
 
 def dependencies(name, active=()):
     """Resolve the checkout set, including optional and test dependencies."""
-    if name in active or name not in PROJECTS:
+    if name in active or name not in (*PROJECTS, *REFERENCE_REVISIONS):
         raise ValueError(f"cyclic or unknown project: {name}")
     manifest = ROOT / name / "Cargo.toml"
     if manifest.resolve() != manifest:

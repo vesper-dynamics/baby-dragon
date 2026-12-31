@@ -53,6 +53,13 @@ class PlumbingEntrypoints(unittest.TestCase):
             self.assertEqual(launch("--xwayland", "on").stdout.count("--xwayland"), 1)
             self.assertNotIn("--xwayland", launch("--xwayland", "off").stdout)
             self.assertEqual(launch("--xwayland", "maybe").returncode, 2)
+
+            # The bridge runs the compositor only when it sits beside it.
+            self.assertEqual(launch().stdout.splitlines()[0], str(tools / "compositor"))
+            (tools / "bd-bridge").write_text("#!/bin/sh\n")
+            (tools / "bd-bridge").chmod(0o755)
+            self.assertEqual(launch().stdout.splitlines()[:5],
+                             [str(tools / "bd-bridge"), "session", "--", str(tools / "compositor"), "--drm"])
             (tools / "Xwayland").unlink()
             result = launch()
             self.assertEqual((result.returncode, "--xwayland" in result.stdout), (0, False))

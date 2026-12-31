@@ -18,6 +18,9 @@ touched, and nothing is pushed.
 
 Before relying on it, work through the [first-day checklist](first-day.md).
 
+`update core` also brings `bdctl`. Ask it what is live and how the last session
+ended: `~/bdctl status`, `~/bdctl log`.
+
 ## What makes it safe
 
 - **Sets are complete.** Each holds every program, the session launcher and a
