@@ -37,11 +37,12 @@ adds only its purpose, where to start and the limits that are special to it.
 
 ## Test
 
-- Run `./scripts/check` in the repository. Never weaken a check to pass it.
+- Run `./scripts/check` in the repository. Never weaken a check, lint or
+  `forbid(unsafe_code)` to pass it.
 - Test data is synthetic. Never read or store credentials, personal files,
   command histories or logs.
-- Graphical tests run in a private nested session with its own mount, network and
-  process namespaces and a fresh `/tmp`, never on the user's screen.
+- Graphical tests run through [bd-testkit](../bd-testkit/README.md), never on
+  the user's screen and never with their own copy of a private session.
   No test touches real services, devices, accounts or settings.
 
 ## Finish

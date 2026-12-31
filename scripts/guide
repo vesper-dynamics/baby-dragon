@@ -21,7 +21,7 @@ PROJECTS = (
 )
 # These additional independently versioned applications and components are pinned,
 # but not yet in the strict guided-project/documentation schema.
-REFERENCE_REVISIONS = ("bd-pty", "bd-terminal-view", "bd-ember", "bd-player", "bd-mp3diags")
+REFERENCE_REVISIONS = ("bd-pty", "bd-terminal-view", "bd-ember", "bd-player", "bd-mp3diags", "bd-testkit")
 TOPICS = (*PROJECTS, "applications", "evidence", "submission", "topology", "utility")
 
 
