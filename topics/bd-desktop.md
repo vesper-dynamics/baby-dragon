@@ -48,3 +48,5 @@ remain compositor work.
 **Split:** try `scripts/nested-desktop shared saved --split` or save Style → Split. Spaces left, date/notices centre, system controls right, apps and independent media mini below. Bottom-input palette sizes to results; Super+Space uses the same view. Disposable isolation and further command/system providers are future work.
 
 **Native follow-up:** Settings reuses existing windows and suppresses duplicate starts. Bell extent and opacity share one motion sample. See bd-desktop HANDOFF and Split smoke.
+
+**Daily volume:** one speaker/slider/percentage row; direct click, drag, wheel and speaker mute. Latest-value coalescing, exact sink identity and readback. Private Split graphical smoke exercises the real control with a disposable audio adapter.
