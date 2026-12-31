@@ -1,178 +1,563 @@
-#!/usr/bin/env bash
-# User-owned development overlay. Never writes /usr or the pacman repository.
-set -euo pipefail
-root=$(cd "$(dirname "$(realpath "$0")")/../.." && pwd)
-map="$root/baby-dragon"
-overlay="$map/target/dev-session"
-build="$map/target/dev-build"
-help() {
-    cat <<'HELP'
-bd-dev seed                         copy installed fallback app binaries into the overlay
-bd-dev update NAME [--debug]        build and atomically deploy one executable
-bd-dev update core [--debug]        build compositor + desktop together
-bd-dev stage NAME BUILT_EXECUTABLE  deploy an exact existing local build
-bd-dev rollback NAME                swap back to the previous overlay executable
-bd-dev status                      list staged executables
-bd-dev session [native arguments]  launch the overlay from the active spare VT
-bd-dev reload                       reload the desktop shell (development session only)
-The overlay is separate from packages. Running applications keep their old
-executable until reopened. The compositor itself needs a session restart.
-HELP
-}
-repo_for() {
-    case "$1" in
-        bd-compositor|bd-desktop|bd-settings|bd-files|bd-edit|bd-ember|bd-player|bd-video|bd-notes|bd-viewer|bd-convert|bd-monitor|bd-mp3diags|synweft|spool) printf '%s\n' "$1";;
-        bdfetch) printf '%s\n' bd-fetch;;
-        weft) printf '%s\n' weft;;
-        *) echo "Unknown development executable: $1" >&2; return 2;;
-    esac
-}
-prepare() {
-    # Only this ignored checkout-local directory is used for overlay state.
-    mkdir -p "$overlay/bin" "$overlay/rollback"
-    test ! -L "$overlay" && test ! -L "$overlay/bin" && test ! -L "$overlay/rollback"
-}
-deploy() {
-    local name=$1 source=$2 dest backup tmp oldtmp
-    repo_for "$name" >/dev/null
-    [[ -f "$source" && -x "$source" ]] || { echo "Missing executable: $source" >&2; return 2; }
-    readelf -h "$source" >/dev/null 2>&1 || { echo "Not an ELF executable: $source" >&2; return 2; }
-    prepare
-    dest="$overlay/bin/$name"; backup="$overlay/rollback/$name"
-    test ! -L "$dest" && test ! -L "$backup"
-    (
-        flock -x 9
-        tmp=$(mktemp "$overlay/bin/.$name.XXXXXXXX")
-        oldtmp=
-        trap 'rm -f -- "$tmp" "${oldtmp:-}"' EXIT
-        install -m755 "$source" "$tmp"
-        if [[ -f "$dest" ]]; then
-            oldtmp=$(mktemp "$overlay/rollback/.$name.XXXXXXXX")
-            cp -p -- "$dest" "$oldtmp"
-            mv -T -- "$oldtmp" "$backup"
-        fi
-        # Never truncate an inode that may be mapped by a running process.
-        mv -T -- "$tmp" "$dest"
-    ) 9>"$overlay/deploy.lock"
-    printf 'Staged %s.\n' "$name"
-}
-build_one() {
-    local name=$1 profile=$2 repo flags=()
-    repo=$(repo_for "$name")
-    [[ "$profile" != release ]] || flags+=(--release)
-    [[ "$name" != bd-compositor ]] || flags+=(--features drm,xwayland)
-    [[ "$name" != weft ]] || flags+=(-p weft-shell)
-    (cd "$root/$repo" && CARGO_TARGET_DIR="$build" cargo build --locked "${flags[@]}" --bin "$name")
-}
-reload_shell() {
-    python3 - "$overlay/bin/bd-compositor" <<'PYTHON'
-import os, pathlib, signal, sys
-exe = sys.argv[1]
-runtime = pathlib.Path(os.environ.get("XDG_RUNTIME_DIR", f"/run/user/{os.getuid()}"))
-matches = []
-for marker in runtime.glob("bd-dev-shell-*.pid"):
-    fd = None
-    try:
-        if marker.is_symlink() or marker.stat().st_uid != os.getuid():
-            continue
-        pid_s, start = marker.read_text().split()
-        pid = int(pid_s)
-        if pid <= 0:
-            continue
-        fd = os.pidfd_open(pid)
-        proc = pathlib.Path(f"/proc/{pid}")
-        if proc.stat().st_uid != os.getuid():
-            continue
-        fields = (proc/"stat").read_text().rsplit(")", 1)[1].split()
-        if len(fields) < 20 or fields[19] != start:
-            continue
-        # A changed compositor must be restarted, not mixed with a new shell.
-        if os.readlink(proc/"exe") != exe:
-            continue
-        matches.append(fd)
-        fd = None
-    except (OSError, ValueError):
-        continue
-    finally:
-        if fd is not None:
-            os.close(fd)
-try:
-    if len(matches) != 1:
-        sys.exit("No unique matching development compositor. Restart the session if its binary changed.")
-    signal.pidfd_send_signal(matches[0], signal.SIGUSR1)
-finally:
-    for fd in matches:
-        os.close(fd)
-PYTHON
-}
+#!/usr/bin/python3 -I
+"""Safe live updates for a Baby Dragon development session.
 
-case "${1:-}" in
-    ""|-h|--help) help;;
-    seed)
-        [[ "$#" == 1 ]] || exit 2
-        prepare
-        for name in bd-compositor bd-desktop bd-settings bd-files bd-edit bd-ember; do
-            [[ -x "/usr/bin/$name" ]] || { echo "Not installed: $name" >&2; continue; }
-            [[ -e "$overlay/bin/$name" ]] || deploy "$name" "/usr/bin/$name"
-        done
-        ;;
-    stage)
-        [[ "$#" == 3 ]] || { help; exit 2; }
-        source=$(realpath "$3")
-        case "$source" in "$root"/*) ;; *) echo "Stage must use an existing local project build" >&2; exit 2;; esac
-        deploy "$2" "$source"
-        ;;
-    update)
-        [[ "$#" == 2 || "$#" == 3 && "$3" == --debug ]] || { help; exit 2; }
-        profile=release; [[ "${3:-}" != --debug ]] || profile=debug
-        if [[ "$2" == core ]]; then
-            build_one bd-compositor "$profile"
-            build_one bd-desktop "$profile"
-            deploy bd-compositor "$build/$profile/bd-compositor"
-            deploy bd-desktop "$build/$profile/bd-desktop"
-            echo "Core staged together. Restart the development session to use the new compositor."
-        else
-            build_one "$2" "$profile"
-            deploy "$2" "$build/$profile/$2"
-            if [[ "$2" == bd-desktop ]]; then
-                echo "Run ~/bd-dev reload to restart only the running development shell."
-            elif [[ "$2" == bd-compositor ]]; then
-                echo "Restart the development session for the new compositor."
-            else
-                echo "Close and reopen the application for the new code."
-            fi
-        fi
-        ;;
-    rollback)
-        [[ "$#" == 2 ]] || exit 2
-        repo_for "$2" >/dev/null
-        # deploy() backs up the current version and safely copies the old one first.
-        deploy "$2" "$overlay/rollback/$2"
-        echo "Previous version restored; restart the affected app."
-        ;;
-    status)
-        [[ "$#" == 1 ]] || exit 2
-        printf 'Development overlay: %s\n' "$overlay/bin"
-        if [[ -d "$overlay/bin" ]]; then
-            find "$overlay/bin" -maxdepth 1 -type f ! -name '.*' -printf '%f  %TY-%Tm-%Td %TH:%TM\n' | sort
-        fi
-        ;;
-    session)
-        shift
-        for name in bd-compositor bd-desktop; do
-            [[ -x "$overlay/bin/$name" ]] || { echo "Run bd-dev update core first." >&2; exit 2; }
-        done
-        # Default to the user's preferred Split profile, without duplicate flags.
-        split=0
-        for arg in "$@"; do [[ "$arg" != --split ]] || split=1; done
-        [[ "$split" == 1 ]] || set -- "$@" --split on
-        export PATH="$overlay/bin:$PATH" BD_DEV_SESSION_ROOT="$overlay"
-        exec "$map/scripts/run-native-session" "$overlay/bin/bd-compositor" "$overlay/bin/bd-desktop" "$map/scripts/private-bus" "$@"
-        ;;
-    reload)
-        [[ "$#" == 1 ]] || exit 2
-        reload_shell
-        echo "Requested a development shell restart. Applications stay running."
-        ;;
-    *) help; exit 2;;
-esac
+Every update makes a new complete set: all programs, the session launcher and a
+manifest of the exact commits behind each one. A set is never edited after it is
+made. One symlink decides which set is live, so a failed build or check changes
+nothing. Sets live outside every checkout. /usr and pacman are never touched.
+"""
+import argparse
+import fcntl
+import filecmp
+import hashlib
+import io
+import json
+import os
+from pathlib import Path
+import pwd
+import re
+import select
+import shutil
+import signal
+import subprocess
+import sys
+import tarfile
+import tempfile
+import time
+import tomllib
+
+# The compositor, shell and Settings speak private protocols to each other, so
+# they always come from one snapshot. Apps can move on their own.
+CORE = ("bd-compositor", "bd-desktop", "bd-settings")
+APPS = ("bd-files", "bd-edit", "bd-ember")
+OPTIONAL = ("bd-player", "bd-video", "bd-notes", "bd-viewer", "bd-convert",
+            "bd-monitor", "bd-mp3diags", "synweft", "spool")
+MAP = "baby-dragon"
+LAUNCHER = ("run-native-session", "private-bus")
+BUILD_FLAGS = {"bd-compositor": ["--features", "drm,xwayland"]}
+CHECK_FLAGS = {"bd-compositor": ["--native"]}
+# Checks that also exercise a sibling the crate does not link to.
+CHECK_NEEDS = {"bd-settings": ("bd-compositor",)}
+KEEP_SETS, KEEP_GOOD = 10, 3
+
+HOME = Path(pwd.getpwuid(os.getuid()).pw_dir)
+
+
+class Stop(Exception):
+    """An expected refusal, shown without a traceback."""
+
+
+def base_dir(variable, fallback):
+    value = Path(os.environ.get(variable, ""))
+    return value if value.is_absolute() else HOME / fallback
+
+
+STATE = base_dir("XDG_DATA_HOME", ".local/share") / "baby-dragon/dev"
+CACHE = base_dir("XDG_CACHE_HOME", ".cache") / "baby-dragon/dev"
+SETS = STATE / "sets"
+
+
+# Files and links
+
+def digest(path):
+    with open(path, "rb") as stream:
+        return hashlib.file_digest(stream, "sha256").hexdigest()
+
+
+def sync(path):
+    fd = os.open(path, os.O_RDONLY)
+    try:
+        os.fsync(fd)
+    finally:
+        os.close(fd)
+
+
+def link(name):
+    """The set a name points at, or None."""
+    path = STATE / name
+    target = SETS / os.readlink(path).removeprefix("sets/") if path.is_symlink() else None
+    return target if target and target.is_dir() else None
+
+
+def point(name, target):
+    """Switch a name to a set in one step that survives power loss."""
+    temporary = STATE / f".{name}.new"
+    temporary.unlink(missing_ok=True)
+    temporary.symlink_to(f"sets/{target.name}")
+    os.replace(temporary, STATE / name)
+    sync(STATE)
+
+
+class Lock:
+    """Builds and set changes lock separately: restore never waits for a build."""
+
+    def __init__(self, name, waiting):
+        self.name, self.waiting = name, waiting
+
+    def __enter__(self):
+        SETS.mkdir(parents=True, exist_ok=True, mode=0o700)
+        self.stream = open(STATE / f"{self.name}.lock", "w")
+        try:
+            fcntl.flock(self.stream, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            print(self.waiting, flush=True)
+            fcntl.flock(self.stream, fcntl.LOCK_EX)
+
+    def __exit__(self, *_):
+        self.stream.close()
+
+
+# Sets
+
+def manifest(directory):
+    return json.loads((directory / "manifest.json").read_text())
+
+
+def verify(directory):
+    """Refuse a set with missing, changed or unlisted programs."""
+    try:
+        recorded = manifest(directory)["files"]
+        present = {str(p.relative_to(directory)) for p in directory.rglob("*") if p.is_file()}
+        if present != {*recorded, "manifest.json"}:
+            raise Stop(f"Set {directory.name} is incomplete.")
+        for name, entry in recorded.items():
+            if digest(directory / name) != entry["sha256"]:
+                raise Stop(f"Set {directory.name}: {name} has changed since it was built.")
+        missing = [name for name in CORE if f"bin/{name}" not in recorded]
+        if missing:
+            raise Stop(f"Set {directory.name} is missing {', '.join(missing)}.")
+    except (OSError, ValueError, KeyError) as error:
+        raise Stop(f"Set {directory.name} cannot be read: {error}") from error
+
+
+def create(parent, fresh, reason, prefix="", copy=False):
+    """Assemble a complete set from a parent plus fresh files, then publish it."""
+    files = dict(manifest(parent)["files"]) if parent else {}
+    files.update({name: entry for name, (_, entry) in fresh.items()})
+    work = Path(tempfile.mkdtemp(prefix=".new-", dir=SETS))
+    try:
+        for name, entry in files.items():
+            target = work / name
+            target.parent.mkdir(exist_ok=True)
+            if name in fresh:
+                shutil.copyfile(fresh[name][0], target)
+            elif copy:
+                shutil.copyfile(parent / name, target)
+            else:
+                os.link(parent / name, target)
+                continue
+            target.chmod(0o555)
+            sync(target)
+            entry["sha256"] = digest(target)
+        record = {"version": 1, "created": time.strftime("%Y-%m-%d %H:%M:%S"),
+                  "reason": reason, "parent": parent.name if parent else None, "files": files}
+        (work / "manifest.json").write_text(json.dumps(record, indent=1, sort_keys=True) + "\n")
+        for path in (work / "manifest.json", *(p for p in work.iterdir() if p.is_dir()), work):
+            sync(path)
+        verify(work)
+        stamp = prefix + time.strftime("%Y%m%d-%H%M%S")
+        name, serial = stamp, 1
+        while (SETS / name).exists():
+            serial += 1
+            name = f"{stamp}-{serial}"
+        os.rename(work, SETS / name)
+        sync(SETS)
+        return SETS / name
+    except BaseException:
+        shutil.rmtree(work, ignore_errors=True)
+        raise
+
+
+def history():
+    return sorted((p for p in SETS.iterdir() if p.is_dir() and p.name[0] != "."),
+                  key=lambda p: p.stat().st_mtime, reverse=True) if SETS.is_dir() else []
+
+
+def prune():
+    """Drop old sets, never one that is live, queued, good or running."""
+    sets = history()
+    keep = {link("current"), link("next"), link("good"), *(p for p, _ in running())}
+    keep.update([p for p in sets if not p.name.startswith("good-")][:KEEP_SETS])
+    keep.update([p for p in sets if p.name.startswith("good-")][:KEEP_GOOD])
+    for path in sets:
+        if path not in keep:
+            shutil.rmtree(path)
+
+
+def running():
+    """Live compositors started from one of our sets, as (set, pid)."""
+    found = []
+    for proc in Path("/proc").glob("[0-9]*"):
+        try:
+            exe = Path(os.readlink(proc / "exe").removesuffix(" (deleted)"))
+        except OSError:
+            continue
+        if exe.name == "bd-compositor" and exe.parent.parent.parent == SETS.resolve():
+            found.append((SETS / exe.parent.parent.name, int(proc.name)))
+    return found
+
+
+def activate(target):
+    """Make a set live, or queue it when the running compositor differs."""
+    wanted = digest(target / "bin/bd-compositor")
+    if any(digest(f"/proc/{pid}/exe") != wanted for _, pid in running()):
+        point("next", target)
+        return False
+    point("current", target)
+    (STATE / "next").unlink(missing_ok=True)
+    return True
+
+
+# Source snapshots and builds
+
+def checkout():
+    recorded = STATE / "root"
+    root = Path(recorded.read_text().strip()) if recorded.is_file() else Path(__file__).resolve().parents[2]
+    if not (root / MAP / ".git").exists():
+        raise Stop(f"No Baby Dragon checkouts at {root}. Run scripts/bd-dev install from the checkout.")
+    return root
+
+
+def git(repo, *args):
+    return subprocess.run(["git", "-C", repo, *args], check=True, stdout=subprocess.PIPE).stdout
+
+
+def export(root):
+    """Mirror every repository at its current commit; report left-out edits."""
+    source = CACHE / "source"
+    source.mkdir(parents=True, exist_ok=True)
+    commits = {p.parent.name: git(p.parent, "rev-parse", "HEAD").decode().strip()
+               for p in sorted(root.glob("*/.git"))}
+    stamp = CACHE / "source.json"
+    previous = json.loads(stamp.read_text()) if stamp.is_file() else {}
+    for name, commit in commits.items():
+        if previous.get(name) == commit and (source / name).is_dir():
+            continue
+        previous.pop(name, None)
+        stamp.write_text(json.dumps(previous))
+        with tempfile.TemporaryDirectory(dir=CACHE) as temporary:
+            with tarfile.open(fileobj=io.BytesIO(git(root / name, "archive", commit))) as archive:
+                archive.extractall(temporary, filter="tar")
+            mirror(Path(temporary), source / name)
+        previous[name] = commit
+        stamp.write_text(json.dumps(previous))
+    return source, commits
+
+
+def mirror(new, old):
+    """Replace only changed files so Cargo sees a current time on each change."""
+    old.mkdir(exist_ok=True)
+    wanted = {p.relative_to(new) for p in new.rglob("*")}
+    for path in sorted(old.rglob("*"), reverse=True):
+        relative = path.relative_to(old)
+        if relative.parts[0] == "target":
+            continue
+        source = new / relative
+        if relative not in wanted or path.is_symlink() != source.is_symlink() or path.is_dir() != source.is_dir():
+            shutil.rmtree(path) if path.is_dir() and not path.is_symlink() else path.unlink()
+    for relative in sorted(wanted):
+        source, target = new / relative, old / relative
+        if source.is_symlink():
+            target.unlink(missing_ok=True)
+            target.symlink_to(os.readlink(source))
+        elif source.is_dir():
+            target.mkdir(exist_ok=True)
+        elif not target.exists() or not filecmp.cmp(source, target, shallow=False):
+            shutil.copyfile(source, target)
+            target.chmod(source.stat().st_mode & 0o777)
+        elif target.stat().st_mode != source.stat().st_mode:
+            target.chmod(source.stat().st_mode & 0o777)
+
+
+def dependencies(source, name, active=()):
+    """The repository and every sibling it builds from, dependencies first."""
+    if name in active:
+        raise Stop(f"Circular path dependency through {name}")
+    siblings, found = set(), {}
+
+    def visit(value, folder):
+        if isinstance(value, dict):
+            if isinstance(value.get("path"), str):
+                target = (folder / value["path"]).resolve()
+                if target.is_relative_to(source) and target != source:
+                    siblings.add(target.relative_to(source).parts[0])
+            for child in value.values():
+                visit(child, folder)
+        elif isinstance(value, list):
+            for child in value:
+                visit(child, folder)
+
+    for path in (source / name).rglob("Cargo.toml"):
+        if "target" not in path.relative_to(source / name).parts:
+            visit(tomllib.loads(path.read_text()), path.parent)
+    for sibling in sorted(siblings - {name}):
+        found.update(dict.fromkeys(dependencies(source, sibling, (*active, name))))
+    found[name] = None
+    return list(found)
+
+
+def run(label, command, folder):
+    """Run a build step at low priority with its output kept for diagnosis."""
+    logs = CACHE / "logs"
+    logs.mkdir(exist_ok=True)
+    log = logs / f"{label.replace(' ', '-')}.log"
+    environment = {k: v for k, v in os.environ.items()
+                   if k not in ("DISPLAY", "WAYLAND_DISPLAY", "WAYLAND_SOCKET", "RUSTFLAGS")}
+    environment |= {"CARGO_TARGET_DIR": str(CACHE / "build"),
+                    "BD_COMPOSITOR_BIN": str(CACHE / "build/debug/bd-compositor")}
+    print(f"  {label} ...", end="", flush=True)
+    started = time.monotonic()
+    with open(log, "wb") as stream:
+        result = subprocess.run(["nice", "-n", "10", *map(str, command)], cwd=folder, env=environment,
+                                stdin=subprocess.DEVNULL, stdout=stream, stderr=subprocess.STDOUT)
+    print(f" {'ok' if result.returncode == 0 else 'FAILED'} ({time.monotonic() - started:.0f}s)", flush=True)
+    if result.returncode:
+        print(*log.read_text(errors="replace").splitlines()[-25:], sep="\n", file=sys.stderr)
+        raise Stop(f"{label} failed. The live set is unchanged. Full log: {log}")
+
+
+def check(source, commits, repositories):
+    """Run each repository's own check once per exact set of commits."""
+    stamp = CACHE / "checks.json"
+    passed = json.loads(stamp.read_text()) if stamp.is_file() else {}
+    for name in repositories:
+        inputs = [name] if name == MAP else dependencies(source, name)
+        for extra in CHECK_NEEDS.get(name, ()):
+            inputs += dependencies(source, extra)
+        key = hashlib.sha256(json.dumps({n: commits[n] for n in inputs}, sort_keys=True).encode()).hexdigest()
+        if passed.get(name) == key:
+            continue
+        for extra in CHECK_NEEDS.get(name, ()):
+            run(f"build {extra} for checks", ["cargo", "build", "--locked", "--bin", extra], source / extra)
+        run(f"check {name}", ["./scripts/check", *CHECK_FLAGS.get(name, ())], source / name)
+        passed[name] = key
+        stamp.write_text(json.dumps(passed))
+
+
+def update(names):
+    wanted = [n for name in names for n in
+              {"core": CORE, "all": CORE + APPS}.get(name, (name,))]
+    unknown = [n for n in wanted if n not in CORE + APPS + OPTIONAL]
+    if unknown:
+        raise Stop(f"Unknown program: {', '.join(unknown)}")
+    if any(n in CORE for n in wanted):
+        wanted = [*CORE, *(n for n in wanted if n not in CORE)]
+    wanted = list(dict.fromkeys(wanted))
+    with Lock("build", "Another update is building; waiting for it."):
+        before = link("current"), link("next")
+        base = before[1] or before[0]
+        if not base and not set(CORE) <= set(wanted):
+            raise Stop("No live set yet. Run: bd-dev update all")
+        root = checkout()
+        source, commits = export(root)
+        plan = {n: dependencies(source, n) for n in wanted}
+        for name in sorted({r for repos in plan.values() for r in repos}):
+            if git(root / name, "status", "--porcelain"):
+                print(f"  note: {name} has uncommitted changes; building its last commit without them")
+        old = manifest(base)["files"] if base else {}
+
+        def outdated(file, repos):
+            return old.get(file, {}).get("commits") != {r: commits[r] for r in repos}
+
+        plan = {n: repos for n, repos in plan.items() if outdated(f"bin/{n}", repos)}
+        launcher = CORE[0] in wanted and any(outdated(f"libexec/{n}", [MAP]) for n in LAUNCHER)
+        if not plan and not launcher:
+            print("Already up to date.")
+            return
+        fresh = {}
+        if launcher:
+            check(source, commits, [MAP])
+            for name in LAUNCHER:
+                fresh[f"libexec/{name}"] = (source / MAP / "scripts" / name, {"commits": {MAP: commits[MAP]}})
+        check(source, commits, dict.fromkeys(r for repos in plan.values() for r in repos))
+        for name, repos in plan.items():
+            run(f"build {name}", ["cargo", "build", "--locked", "--release", "--bin", name,
+                                  *BUILD_FLAGS.get(name, ())], source / name)
+            binary = CACHE / "build/release" / name
+            run(f"start {name}", [binary, "--help"], source / name)
+            fresh[f"bin/{name}"] = (binary, {"commits": {r: commits[r] for r in repos}})
+        with Lock("sets", "Waiting for another set change."):
+            if (link("current"), link("next")) != before:
+                raise Stop("The live set changed during this build, so nothing was replaced. Run the update again.")
+            reason = "update " + " ".join(n.split("/")[1] for n in fresh)
+            if before[1] and not any(n in CORE for n in plan) and not launcher:
+                # An app update reaches the running set and the queued one.
+                point("current", create(before[0], fresh, reason))
+                point("next", create(before[1], fresh, reason))
+                live = True
+            else:
+                live = activate(create(base, fresh, reason))
+            prune()
+    if not live:
+        print("Built and queued. The running session keeps its matching set.\n"
+              "Log out, then run: bd-dev session")
+    elif running() and "bin/bd-desktop" in fresh:
+        print("Live. Run bd-dev reload to restart the shell; reopen Settings.")
+    else:
+        print("Live. Reopen the updated programs to use them.")
+
+
+# Commands on finished sets
+
+def good():
+    with Lock("sets", "Waiting for another set change."):
+        current = link("current") or fail("No live set to save.")
+        verify(current)
+        # Independent copies, so damage to a shared file cannot reach this set.
+        saved = create(current, {}, f"known good, from {current.name}", "good-", copy=True)
+        point("good", saved)
+        prune()
+    print(f"Saved {saved.name} as known good.")
+
+
+def restore(name):
+    with Lock("sets", "Waiting for another set change."):
+        if name == "good":
+            target = link("good") or fail("No known good set yet. Save one with: bd-dev good")
+        elif name == "previous":
+            current = link("current") or fail("No live set.")
+            parent = manifest(current)["parent"]
+            target = SETS / parent if parent else fail("There is no earlier set.")
+        else:
+            target = SETS / name if re.fullmatch(r"[a-z0-9-]+", name) else fail("Not a set name.")
+        if not target.is_dir():
+            raise Stop(f"Set {target.name} no longer exists. See: bd-dev history")
+        verify(target)
+        live = activate(target)
+    if live:
+        print(f"Restored {target.name}. Start it with: bd-dev session")
+        if running():
+            print("Your session is running: use bd-dev reload for the shell and reopen programs.")
+    else:
+        print(f"Queued {target.name}; its compositor differs from the running one.\n"
+              "Log out (Ctrl+Alt+Esc), then run: bd-dev session\n"
+              "If the session is stuck, from another text console: pkill -x bd-compositor")
+
+
+def fail(message):
+    raise Stop(message)
+
+
+def status():
+    current, queued, saved = link("current"), link("next"), link("good")
+    print(f"live   {current.name if current else 'none'}\nqueued {queued.name if queued else 'none'}\n"
+          f"good   {saved.name if saved else 'none'}\nfiles  {STATE}")
+    if current:
+        for name, entry in sorted(manifest(current)["files"].items()):
+            print(f"  {name:28} " + " ".join(f"{r}@{c[:7]}" for r, c in entry["commits"].items()))
+
+
+def show_history():
+    marks = {link(n): n for n in ("good", "next", "current")}
+    for path in history():
+        record = manifest(path)
+        print(f"{path.name:22} {marks.get(path, ''):8} {record['created']}  {record['reason']}")
+
+
+def session(arguments):
+    with Lock("sets", "Waiting for another set change."):
+        if running():
+            raise Stop("A development session is already running.")
+        if link("next"):
+            verify(link("next"))
+            point("current", link("next"))
+            (STATE / "next").unlink()
+        current = link("current") or fail("No live set. Run: bd-dev update all")
+        verify(current)
+    if "--split" not in arguments:
+        arguments = [*arguments, "--split", "on"]
+    live = STATE / "current"
+    os.environ["PATH"] = f"{live}/bin:{os.environ.get('PATH', '/usr/bin:/bin')}"
+    os.environ["BD_DEV_SESSION_ROOT"] = str(live)
+    # The shell path stays on the symlink, so a reload starts the live version.
+    os.execv(current / "libexec/run-native-session",
+             ["run-native-session", str(current.resolve() / "bin/bd-compositor"), str(live / "bin/bd-desktop"),
+              str(current / "libexec/private-bus"), *arguments])
+
+
+def reload():
+    """Signal only a development compositor whose marker and program both match."""
+    current = link("current") or fail("No live set.")
+    wanted = digest(current / "bin/bd-compositor")
+    ours = {pid for _, pid in running()}
+    runtime = Path(os.environ.get("XDG_RUNTIME_DIR", f"/run/user/{os.getuid()}"))
+    matches = []
+    try:
+        for marker in runtime.glob("bd-dev-shell-*.pid"):
+            handle = None
+            try:
+                if marker.is_symlink() or marker.stat().st_uid != os.getuid():
+                    continue
+                pid, start = marker.read_text().split()
+                if int(pid) not in ours:
+                    continue
+                handle = os.pidfd_open(int(pid))
+                fields = Path(f"/proc/{pid}/stat").read_text().rsplit(")", 1)[1].split()
+                if fields[19] == start and digest(f"/proc/{pid}/exe") == wanted:
+                    matches.append(handle)
+                    handle = None
+            except (OSError, ValueError, IndexError):
+                continue
+            finally:
+                if handle is not None:
+                    os.close(handle)
+        if len(matches) != 1:
+            raise Stop("No single matching development session is running. If one is, log out and start it again.")
+        if select.select(matches, [], [], 0)[0]:
+            raise Stop("The session has just ended.")
+        signal.pidfd_send_signal(matches[0], signal.SIGUSR1)
+    finally:
+        for handle in matches:
+            os.close(handle)
+    print("Restarting the shell. Applications stay open.")
+
+
+def install():
+    """Keep a committed copy of this tool beside the sets, clear of the checkout."""
+    root = Path(__file__).resolve().parents[2]
+    if not (root / MAP / ".git").exists():
+        raise Stop("Run install from the checkout: baby-dragon/scripts/bd-dev install")
+    committed = git(root / MAP, "show", "HEAD:scripts/bd-dev")
+    compile(committed, "bd-dev", "exec")
+    with Lock("sets", "Waiting for another set change."):
+        for name, content, mode in (("root", f"{root}\n".encode(), 0o600), ("bd-dev", committed, 0o755)):
+            temporary = STATE / f".{name}.new"
+            temporary.write_bytes(content)
+            temporary.chmod(mode)
+            sync(temporary)
+            os.replace(temporary, STATE / name)
+        sync(STATE)
+    print(f"Installed {STATE / 'bd-dev'}")
+
+
+def main():
+    parser = argparse.ArgumentParser(prog="bd-dev", description=__doc__,
+                                     formatter_class=argparse.RawDescriptionHelpFormatter)
+    commands = parser.add_subparsers(dest="command", required=True)
+    commands.add_parser("update", help="build, check and switch to committed code").add_argument(
+        "names", nargs="+", metavar="NAME", help="a program, core, or all")
+    commands.add_parser("good", help="save the live set as known good")
+    commands.add_parser("restore", help="bring back a whole set").add_argument(
+        "set", nargs="?", default="good", help="good (default), previous, or a name from history")
+    commands.add_parser("status", help="show the live set and its commits")
+    commands.add_parser("history", help="list saved sets")
+    commands.add_parser("session", help="start the session from a spare text console", add_help=False)
+    commands.add_parser("reload", help="restart only the desktop shell")
+    commands.add_parser("install", help="install this tool outside the checkout")
+    options, rest = parser.parse_known_args()
+    if rest and options.command != "session":
+        parser.error(f"unexpected: {' '.join(rest)}")
+    try:
+        {"update": lambda: update(options.names), "good": good, "restore": lambda: restore(options.set),
+         "status": status, "history": show_history, "session": lambda: session(rest),
+         "reload": reload, "install": install}[options.command]()
+    except Stop as error:
+        sys.exit(f"bd-dev: {error}")
+    except subprocess.CalledProcessError as error:
+        sys.exit(f"bd-dev: {' '.join(map(str, error.cmd))} failed. The live set is unchanged.")
+    except KeyboardInterrupt:
+        sys.exit("\nbd-dev: stopped. The live set is unchanged.")
+
+
+if __name__ == "__main__":
+    main()

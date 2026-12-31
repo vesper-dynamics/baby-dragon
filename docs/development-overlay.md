@@ -1,41 +1,52 @@
-# Live development without packaging
+# Live updates
 
-The signed n-local packages are a checkpoint and a rollback channel, not
-the way to deploy every tiny edit during a day of desktop development.
-
-The user-owned checkout-local development overlay is
-`baby-dragon/target/dev-session/bin/`. A development session uses it first
-in PATH and launches its compositor and shell directly from there. No
-package archive is built, no pacman database is edited, and no installed
-`/usr/bin` binary is overwritten.
-
-The user-local entry point is `~/bd-dev` (a symbolic link to
-`scripts/bd-dev` in this checkout).
+`bd-dev` updates a running Baby Dragon desktop from local commits. The signed
+n-local packages stay installed as the fallback: `/usr` and pacman are never
+touched, and nothing is pushed.
 
 ```sh
-# On the spare active VT; Split is the development default.
-~/bd-dev session
-
-# During development, from an ordinary terminal:
-~/bd-dev update bd-files
-~/bd-dev update bd-desktop
-~/bd-dev reload
-
-# Restore the previous overlay binary, then reopen the app.
-~/bd-dev rollback bd-files
-
-# Coordinated compositor/schema changes:
-~/bd-dev update core
-# End the development session and start it again.
+~/bd-dev session              # start, from a spare text console
+~/bd-dev update bd-files      # build, check and switch one app
+~/bd-dev update core          # compositor, shell and Settings together
+~/bd-dev reload               # restart only the shell
+~/bd-dev good                 # save everything live as known good
+~/bd-dev restore              # bring the known good set back
+~/bd-dev restore previous     # undo only the last change
+~/bd-dev status               # live programs and their exact commits
+~/bd-dev history              # saved sets
 ```
 
-Updates build the owning repository's current local source using the shared
-release target (optional `--debug`), then atomically replace the overlay ELF.
-A live process retains its previous mapped inode; the next app launch sees
-the new one. The previous version is kept in the overlay's rollback directory.
-`stage NAME BUILT_EXECUTABLE` can deploy an exact existing checkout artifact.
-`seed` initializes missing core and app binaries from installed packages but
-never overwrites an existing overlay copy.
+## What makes it safe
+
+- **Sets are complete.** Each holds every program, the session launcher and a
+  manifest naming the commit of every repository each program was built from.
+- **Sets never change.** An update makes a new one, then switches one symlink.
+  A failed build or check leaves the live set as it was.
+- **Only commits are built.** Uncommitted work is named and left out.
+- **Checks come first.** Each program's repository, and every sibling it builds
+  from, must pass `scripts/check` at those commits.
+- **The core moves together.** A compositor that differs from the running one
+  is queued with its matching shell and Settings until the next session.
+- **Restore needs no checkout, build or desktop.** It verifies each file first.
+
+## If the desktop is stuck
+
+Press Ctrl+Alt+F3, log in, then:
+
+```sh
+~/bd-dev restore
+pkill -x bd-compositor
+~/bd-dev session
+```
+
+## Where things live
+
+Sets and the tool itself are in `~/.local/share/baby-dragon/dev`. Build output
+and logs are in `~/.cache/baby-dragon/dev` and can be deleted at any time.
+`~/bd-dev` links to the installed tool, not this checkout. After changing
+`scripts/bd-dev`, commit it and run `scripts/bd-dev install`.
+
+## Limits
 
 Only an explicitly launched development compositor installs the shell-reload
 signal and private runtime identity marker. `reload` verifies the same UID,
