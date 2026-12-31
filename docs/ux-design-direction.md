@@ -258,8 +258,9 @@ The visual language is a reusable design system across Baby Dragon, not a collec
   over a fullscreen app only when deliberately needed (screen edge, existing
   open popover); never resize the fullscreen client for that reveal.
 - Split's system island has separate Wi-Fi, sound, Settings, and session
-  controls, with distinct attached surfaces and one open at a time. This
-  provides an expansion point without crowding the bar. Sound uses an
+  icons. Wi-Fi, sound and session all open the same unified Quick Settings
+  panel; the gear opens full Settings. Separate icons leave an expansion
+  point for individual context actions later without fragmenting the panel. Sound uses an
   immediate direct slider (click, drag, wheel); its speaker icon toggles mute.
 - Logout directly initiates the normal app-close sequence, allowing apps to
   save their work and the pending logout to be cancelled. Keep confirmation

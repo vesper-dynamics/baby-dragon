@@ -7,7 +7,8 @@ Physical testing demonstrated physical spare-VT startup, ordinary sound, logout 
 **Invariants.** One Settings window. Familiar direct slider with click,
 drag, wheel and speaker mute; latest value coalesced against exact sink
 identity, confirmed by real readback. Separate Wi-Fi, Sound, Settings and
-Session controls with one attached popup at a time. Logout requests normal
+Session icons; Wi-Fi, Sound and Session share one unified Quick Settings
+popup and the gear opens Settings. Logout requests normal
 app closure directly and remains cancellable while waiting; power off and
 restart still ask for confirmation.
 
