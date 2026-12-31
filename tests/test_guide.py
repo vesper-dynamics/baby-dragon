@@ -74,7 +74,8 @@ class Guide(unittest.TestCase):
         self.assertEqual(set(deps), {
             "bd-desktop", "bd-gui", "bd-theme", "bd-search", "bd-context", "bd-collaboration", "bd-praxis", "bd-ui", "bd-editor",
         })
-        self.assertEqual(subprocess.check_output([GUIDE, "--deps", "bd-compositor"], text=True).splitlines(), ["bd-compositor"])
+        self.assertEqual(subprocess.check_output([GUIDE, "--deps", "bd-compositor"], text=True).splitlines(),
+                         ["bd-bridge", "bd-compositor"])
 
     def test_files_internal_archive_adapter_is_not_a_sibling(self):
         deps = subprocess.check_output([GUIDE, "--deps", "bd-files"], text=True).splitlines()

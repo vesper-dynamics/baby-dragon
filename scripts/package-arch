@@ -29,16 +29,14 @@ def git(repo, *args):
 
 def pins():
     result = {}
-    for file in (HOME / "revisions.toml", PACKAGING / "app-revisions.toml"):
-        with file.open("rb") as stream:
-            for name, pin in tomllib.load(stream)["revisions"].items():
-                if name in result or not re.fullmatch(r"[a-z0-9-]+", name):
-                    raise ValueError(f"Invalid/duplicate repository: {name}")
-                if not re.fullmatch(r"[0-9a-f]{40}", pin):
-                    raise ValueError(f"Invalid revision: {name}")
-                if git(ROOT / name, "rev-parse", f"{pin}^{{commit}}").decode().strip() != pin:
-                    raise ValueError(f"Missing exact commit: {name} {pin}")
-                result[name] = pin
+    for name, pin in tomllib.loads((HOME / "revisions.toml").read_text())["revisions"].items():
+        if not re.fullmatch(r"[a-z0-9-]+", name):
+            raise ValueError(f"Invalid repository: {name}")
+        if not re.fullmatch(r"[0-9a-f]{40}", pin):
+            raise ValueError(f"Invalid revision: {name}")
+        if git(ROOT / name, "rev-parse", f"{pin}^{{commit}}").decode().strip() != pin:
+            raise ValueError(f"Missing exact commit: {name} {pin}")
+        result[name] = pin
     return dict(sorted(result.items()))
 
 

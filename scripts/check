@@ -19,20 +19,7 @@ case "${1:-}" in
     "") exit 0 ;;
     --all)
         projects=$(./scripts/guide --projects)
-        # Standalone suite applications have their own packaging revision map.
-        # They are staged in the same desktop and must not escape --all.
-        standalone=$(python3 - <<'PY'
-import re
-import tomllib
-from pathlib import Path
-revisions = tomllib.loads(Path("packaging/arch/app-revisions.toml").read_text())["revisions"]
-for name in sorted(revisions):
-    if not re.fullmatch(r"bd-[a-z0-9-]+", name):
-        raise SystemExit(f"Invalid standalone project name: {name!r}")
-    print(name)
-PY
-)
-        for repo in $projects bd-player bd-ember $standalone; do
+        for repo in $projects bd-player bd-ember bd-mp3diags bd-testkit bd-mcp; do
             run_check "$repo" sh -c 'cd "../$1" && ./scripts/check' sh "$repo"
         done
         run_check downstream python3 scripts/downstream-test.py

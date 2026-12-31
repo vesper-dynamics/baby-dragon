@@ -3,8 +3,7 @@
 Baby Dragon has an experimental single-output native session, separate from
 Plasma. The Arch split-package recipe builds the compositor, shell and real
 standalone applications from the exact sibling Git revisions in
-[`revisions.toml`](../revisions.toml) and
-[`app-revisions.toml`](../packaging/arch/app-revisions.toml).
+[`revisions.toml`](../revisions.toml).
 Sibling source archives exclude working-tree edits, untracked files and local
 configuration. Only the map's explicitly listed launcher/license files are
 added to the archive. A SHA-256-pinned source bundle and revision manifest are generated

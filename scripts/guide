@@ -154,7 +154,7 @@ def main():
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("name", nargs="?", choices=TOPICS)
     mode.add_argument("--find", metavar="TEXT")
-    mode.add_argument("--deps", choices=PROJECTS)
+    mode.add_argument("--deps", choices=(*PROJECTS, *REFERENCE_REVISIONS))
     mode.add_argument("--projects", action="store_true", help="all projects in dependency order")
     mode.add_argument("--check", action="store_true")
     mode.add_argument("--revisions", action="store_true")
