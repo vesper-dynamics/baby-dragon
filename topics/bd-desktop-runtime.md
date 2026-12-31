@@ -1,0 +1,27 @@
+# Native runtime interaction · bd-desktop and bd-compositor
+
+The usable native session is a local development overlay; see
+[Live development without packaging](../docs/development-overlay.md).
+Physical testing demonstrated physical spare-VT startup, ordinary sound, logout and snapping.
+
+**Invariants.** One Settings window. Familiar direct slider with click,
+drag, wheel and speaker mute; latest value coalesced against exact sink
+identity, confirmed by real readback. Separate Wi-Fi, Sound, Settings and
+Session controls with one attached popup at a time. Logout requests normal
+app closure directly and remains cancellable while waiting; power off and
+restart still ask for confirmation.
+
+True fullscreen covers the whole output; maximize and snapping use work area.
+The compositor temporarily reveals shell surfaces over content at an edge,
+preserving fullscreen geometry and panel reserves. X11 transient controls
+remain visible over their own fullscreen app. The native product appearance
+uses the supplied sleeping Dragon 4K wallpaper and shared black/blood-red
+palette without persisting choices.
+
+**Verification.** bd-desktop scripts/daily-driver-smoke --split and
+--split-default: real private graphics, input, volume fixture, independent
+popovers, Connectivity page, Settings singleton, app focus, snap/restore,
+shell restart and default art. bd-compositor scripts/vlc-fullscreen-smoke:
+actual VLC synthetic video, F11, full output and overlay reveal. Physical
+VLC retest, X11 server-side decorations, secure locking and managed
+login/logout remain separate requirements.
