@@ -16,6 +16,8 @@ touched, and nothing is pushed.
 ~/bd-dev history              # saved sets
 ```
 
+Before relying on it, work through the [first-day checklist](first-day.md).
+
 ## What makes it safe
 
 - **Sets are complete.** Each holds every program, the session launcher and a

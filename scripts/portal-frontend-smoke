@@ -56,7 +56,7 @@ INNER
 env -i PATH=/usr/bin:/bin USER=fixture HOME="$tmp/home" XDG_RUNTIME_DIR="$tmp/run" \
     XDG_CONFIG_HOME="$tmp/config" XDG_CACHE_HOME="$tmp/cache" XDG_DATA_HOME="$tmp/data" XDG_DATA_DIRS="$tmp/data:/usr/share" \
     XDG_CURRENT_DESKTOP=BabyDragon XDG_SESSION_DESKTOP=baby-dragon XDG_SESSION_TYPE=wayland SCALE_FACTOR="$scale" \
-    DBUS_SYSTEM_BUS_ADDRESS="unix:path=$tmp/no-system-bus" LIBGL_ALWAYS_SOFTWARE=1 QT_QPA_PLATFORM=offscreen LOGS="$logs" \
+    DBUS_SYSTEM_BUS_ADDRESS="unix:path=$tmp/no-system-bus" LIBGL_ALWAYS_SOFTWARE=1 VK_DRIVER_FILES=/usr/share/vulkan/icd.d/lvp_icd.json QT_QPA_PLATFORM=offscreen LOGS="$logs" \
     COMP="$root/bd-compositor/target/debug/bd-compositor" PORTAL="$root/bd-portal/target/debug/xdg-desktop-portal-babydragon" \
     DESKTOP="$root/bd-desktop/target/debug/bd-desktop" PORTAL_SHELL="$root/baby-dragon/scripts/run-private-portal-shell" \
     ASSETS="$root/bd-portal/assets" CHECK="$root/baby-dragon/scripts/portal-frontend-check.py" \

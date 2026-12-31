@@ -7,5 +7,5 @@ exec unshare --user --map-root-user --mount --net --pid --fork --kill-child --mo
     ulimit -c 0
     mount -t tmpfs -o mode=1777,size=256M tmpfs /tmp
     mkdir -m1777 /tmp/.X11-unix
-    exec env -i PATH=/usr/bin:/bin LIBGL_ALWAYS_SOFTWARE=1 QT_QPA_PLATFORM=offscreen timeout -k 4s 125s python3 "$1/scripts/session-smoke.py"
+    exec env -i PATH=/usr/bin:/bin LIBGL_ALWAYS_SOFTWARE=1 VK_DRIVER_FILES=/usr/share/vulkan/icd.d/lvp_icd.json QT_QPA_PLATFORM=offscreen timeout -k 4s 125s python3 "$1/scripts/session-smoke.py"
 ' bash "$root"

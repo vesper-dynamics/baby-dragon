@@ -3,6 +3,8 @@ import json
 
 from session.workspace_smoke import control_request
 
+DOCK_GAP = 8
+
 
 def write_fixture(directory):
     path = directory / "baby-dragon/panel.json"
@@ -31,7 +33,8 @@ def verify_dock(credentials, until, bottom=False):
         assert work == {"x": 0, "y": 0, "width": width, "height": height}, work
         assert 0 < rect["width"] < width and 0 < rect["height"] < height, rect
         assert abs(2 * rect["x"] + rect["width"] - width) <= 2, rect
-        assert rect["y"] == (height - rect["height"] if bottom else 0), rect
+        # A dock floats clear of its screen edge.
+        assert rect["y"] == (height - rect["height"] - DOCK_GAP if bottom else DOCK_GAP), rect
         return snapshot
     return until(check)
 

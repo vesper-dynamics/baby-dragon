@@ -90,4 +90,4 @@ PY
 done
 cat "$TMPROOT/comp.log"; cat "$TMPROOT/app.log"; exit 1
 INNER
-env -i PATH=/usr/bin:/bin USER="$USER" HOME="$tmp/home" XDG_RUNTIME_DIR="$tmp/run" XDG_CONFIG_HOME="$tmp/config" XDG_CACHE_HOME="$tmp/cache" XDG_DATA_HOME="$tmp/data" LIBGL_ALWAYS_SOFTWARE=1 QT_QPA_PLATFORM=offscreen TMPROOT="$tmp" COMP="$root/bd-compositor/target/debug/bd-compositor" DESKTOP="$root/bd-desktop/target/debug/bd-desktop" timeout -k 2s 30s dbus-run-session -- bash "$tmp/smoke.sh" 2>"$tmp/session.log"
+env -i PATH=/usr/bin:/bin USER="$USER" HOME="$tmp/home" XDG_RUNTIME_DIR="$tmp/run" XDG_CONFIG_HOME="$tmp/config" XDG_CACHE_HOME="$tmp/cache" XDG_DATA_HOME="$tmp/data" LIBGL_ALWAYS_SOFTWARE=1 VK_DRIVER_FILES=/usr/share/vulkan/icd.d/lvp_icd.json QT_QPA_PLATFORM=offscreen TMPROOT="$tmp" COMP="$root/bd-compositor/target/debug/bd-compositor" DESKTOP="$root/bd-desktop/target/debug/bd-desktop" timeout -k 2s 30s dbus-run-session -- bash "$tmp/smoke.sh" 2>"$tmp/session.log"
