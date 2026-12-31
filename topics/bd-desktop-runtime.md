@@ -28,3 +28,9 @@ actual VLC synthetic video, F11, full output and overlay reveal. Ordinary X11 ap
 actual isolated VLC and xmessage tests passed. Motif opt-out, fullscreen and
 override-redirect windows do not get duplicate frames. Physical VLC retest,
 secure locking and managed login/logout remain separate requirements.
+
+Alt+F4 gracefully closes focused ordinary and fullscreen X11 windows. Oversized
+auto-resizing windows fit the work area and keep titlebar actions reachable,
+including after restoration. Private VLC smoke supports --hevc10, a synthetic
+1920×1040 Main 10 clip with software decoding; hardware decoding on the
+physical GPU remains a separate test. Fullscreen dock context menu close passed.
