@@ -253,10 +253,13 @@ The visual language is a reusable design system across Baby Dragon, not a collec
   don't import a monolithic architecture simply to reproduce their style.
 
 ## 2026-12-31 · Runtime interaction decisions
-- True fullscreen means the entire output, ignoring reserved bars. Maximize
-  and snapping continue to use the normal work area. Reveal shell islands
-  over a fullscreen app only when deliberately needed (screen edge, existing
-  open popover); never resize the fullscreen client for that reveal.
+- True fullscreen means the entire output, ignoring reserved bars. Split
+  islands default to nonreserving dodge: maximize and snap use the full output
+  when no other surface reserves space. A floating window hides only islands it
+  actually covers, not transparent gaps or unrelated edges. Screen-edge reveal
+  and an open popover temporarily keep the associated island above content;
+  hidden islands do not intercept input. Revealing or dismissing an island never
+  resizes the app. Explicit reserved panels remain an optional layout choice.
 - Split's system island has separate Wi-Fi, sound, Settings, and session
   icons. Wi-Fi, sound and session all open the same unified Quick Settings
   panel; the gear opens full Settings. Separate icons leave an expansion

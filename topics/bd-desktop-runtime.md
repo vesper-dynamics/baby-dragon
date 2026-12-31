@@ -13,16 +13,20 @@ popup and the gear opens Settings. Logout requests normal
 app closure directly and remains cancellable while waiting; power off and
 restart still ask for confirmation.
 
-True fullscreen covers the whole output; maximize and snapping use work area.
-The compositor temporarily reveals shell surfaces over content at an edge,
-preserving fullscreen geometry and panel reserves. X11 transient controls
+Split defaults to nonreserving, per-edge dodge. Floating windows leave an island
+visible unless their committed geometry covers its interactive region; transparent
+gaps do not count. Maximize and snapping can fill the entire output when no
+other surface reserves space. Hidden islands do not intercept ordinary input;
+edge reveal and an open popover temporarily keep the corresponding island above
+content without resizing windows. True fullscreen always covers the whole output.
+Explicit reserve remains available for conventional fixed panels. X11 transient controls
 remain visible over their own fullscreen app. The native product appearance
 uses the supplied sleeping Dragon 4K wallpaper and shared black/blood-red
 palette without persisting choices.
 
 **Verification.** bd-desktop scripts/daily-driver-smoke --split and
 --split-default: real private graphics, input, volume fixture, independent
-popovers, Connectivity page, Settings singleton, app focus, snap/restore,
+unified popover, Connectivity page, Settings singleton, app focus, snap/restore,
 shell restart and default art. bd-compositor scripts/vlc-fullscreen-smoke:
 actual VLC synthetic video, F11, full output and overlay reveal. Ordinary X11 apps now have compositor titlebar buttons and snap/restore drag;
 actual isolated VLC and xmessage tests passed. Motif opt-out, fullscreen and
@@ -34,3 +38,10 @@ auto-resizing windows fit the work area and keep titlebar actions reachable,
 including after restoration. Private VLC smoke supports --hevc10, a synthetic
 1920×1040 Main 10 clip with software decoding; hardware decoding on the
 physical GPU remains a separate test. Fullscreen dock context menu close passed.
+
+The native backend advertises DMA-BUF v4 default feedback for the actual DRM
+render node and renderer-importable formats, falling back to v3 when device
+identity cannot be established. Protocol feedback tests pass; physical accelerated
+video is not yet verified. Private split-dodge-smoke checks floating overlap and
+transparent gaps, independent top/bottom reveal, full-output maximize, half/quarter
+snap and unchanged window geometry during temporary reveal.
