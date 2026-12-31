@@ -50,3 +50,5 @@ remain compositor work.
 **Native follow-up:** Settings reuses existing windows and suppresses duplicate starts. Bell extent and opacity share one motion sample. See bd-desktop HANDOFF and Split smoke.
 
 **Daily volume:** one speaker/slider/percentage row; direct click, drag, wheel and speaker mute. Latest-value coalescing, exact sink identity and readback. Private Split graphical smoke exercises the real control with a disposable audio adapter.
+
+**Runtime pass:** separate Wi-Fi, Sound, Settings and Session controls; routine Logout is direct and cancellable while apps close. Fullscreen ignores bars and only reveals shell surfaces over content on demand. The native Split defaults use the supplied Dragon wallpaper and shared Dragon palette.

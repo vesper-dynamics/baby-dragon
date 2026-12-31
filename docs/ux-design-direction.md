@@ -251,3 +251,20 @@ The visual language is a reusable design system across Baby Dragon, not a collec
   rendering, service adapters, presentation components, and process
   lifecycles. Adopt other interfaces' good ideas as bounded behaviors;
   don't import a monolithic architecture simply to reproduce their style.
+
+## 2026-12-31 · Runtime interaction decisions
+- True fullscreen means the entire output, ignoring reserved bars. Maximize
+  and snapping continue to use the normal work area. Reveal shell islands
+  over a fullscreen app only when deliberately needed (screen edge, existing
+  open popover); never resize the fullscreen client for that reveal.
+- Split's system island has separate Wi-Fi, sound, Settings, and session
+  controls, with distinct attached surfaces and one open at a time. This
+  provides an expansion point without crowding the bar. Sound uses an
+  immediate direct slider (click, drag, wheel); its speaker icon toggles mute.
+- Logout directly initiates the normal app-close sequence, allowing apps to
+  save their work and the pending logout to be cancelled. Keep confirmation
+  for restart and shutdown, not routine logout.
+
+- Product default appearance is Dragon: black surfaces, readable blood-red
+  accent, and the supplied sleeping-dragon 4K artwork. Keep other themes
+  and explicit wallpaper choices intact. No implicit settings writes.
