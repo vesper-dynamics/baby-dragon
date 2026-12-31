@@ -11,7 +11,7 @@ Updated 2026-12-31.
   animation and Settings growing out of quick settings.
 - `~/bd-dev` updates live programs as whole, restorable sets. A failed build or
   check changes nothing. See [live updates](docs/development-overlay.md).
-- [revisions.toml](revisions.toml) records the commit of all 39 sibling
+- [revisions.toml](revisions.toml) records the commit of all 40 sibling
   repositories that belong together.
 - Installed `bd-*` packages are older and serve as the fallback. Leave them alone.
 
