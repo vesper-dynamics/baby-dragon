@@ -1,11 +1,25 @@
 # bd-video — video
 
-The picture is the work surface, in a normal or full-screen window. Controls emerge only when the person interacts with playback, with the same original, clean visual language as the rest of Baby Dragon. [bd-ux](../bd-ux/overview.md) defines shared interaction and motion.
+Video is a native, content-first player. The picture is the work surface, whether windowed or fullscreen. Opening a file is a single clear action; once loaded, the media itself takes the space.
 
-- A single content-first viewer. Show contextual floating transport, seek/timeline, volume, playback options and necessary navigation. Controls are anchored to their purpose, appear naturally and recede while watching; retain them while paused, dragging a control or interacting with a menu. Keep video geometry stable.
-- Menus use familiar concise labels, current state/value and a clear route to choices (subtitles, audio tracks, playback speed). Avoid repetitive words or permanent control rows. Fullscreen means the entire output, with HUD revelation only when intentionally needed. Double-clicking the picture changes fullscreen; the wheel adjusts volume or seeks when over the timeline. Subtitle file selection belongs with the subtitle options.
-- The media is one continuous object; controls, immersive presentation and other related views are transformations of it, not separate disconnected pages. Preserve playback position, selected tracks, rate, volume and focus across transitions.
-- Real native Wayland playback is the goal; use mature media libraries underneath. Do not disguise unsupported output or decoding. Verify normal audio level, output selection, actual video, seek, subtitles, input/focus, fullscreen/restore and graceful close.
-- The video surface and contextual controls work without a model. An external integration sees only explicitly authorized playback state/actions, not unrelated media or private screen content.
+## Surface and controls
 
-Use real private synthetic media fixtures for tests; do not alter the user's media. Reuse existing player functionality and shared visual/interaction primitives.
+Contextual control islands bring related actions together around the picture, following the [shared UX](../bd-ux/overview.md).
+
+- The leading upper island contains the file identity, open action and menu; window controls occupy a separate trailing island.
+- The timeline sits above the lower controls, with elapsed time and duration at its ends.
+- Volume and mute sit together on the left, transport in the centre, and fullscreen on the right.
+
+The islands reveal naturally when interacting and recede smoothly while watching. Controls remain available while paused, seeking or using a menu. The movie retains its geometry throughout.
+
+## Playback and interaction
+
+Clicking the picture plays or pauses; double-clicking toggles fullscreen without changing playback. The wheel adjusts volume over the picture or volume slider and seeks over the timeline. Fullscreen fills the output, with desktop HUD controls revealed only when needed.
+
+Menus present concise actions and current values. The audio menu reflects the movie's actual tracks, with meaningful names and language or channel information where available. Playback starts on the selected default audio stream, or an available stream when no default exists. Subtitle selection and opening a separate subtitle file belong in one submenu. Playback speed is a contextual option rather than a permanent control.
+
+A movie remains one continuous object across views and presentation changes. Playback position, tracks, rate, volume and focus remain associated with that object.
+
+## Foundations
+
+Native Wayland presentation uses the shared graphical and theme foundations. Media decoding and playback are separate from the interface, allowing the media engine to evolve independently. Ordinary playback operates without inference; intelligence can work with the activity through [native integration](../bd-intelligence/local-ai-integration.md).
