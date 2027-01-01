@@ -4,8 +4,8 @@ A clean, content-first music library with contextual playback controls and an in
 
 ## Surface and controls
 
-- The unified header holds the leading inline menu (`File`, `Queue`, `Playback`), collapsible folder sidebar toggle, folder and queue tabs with new-queue creation, contextual filter (`Ctrl+F`) and trailing window controls.
-- Library folders collapse and expand smoothly in a single-row-header sidebar; the track list stays the primary work surface.
+- The unified header holds the leading inline menu (`File`, `Queue`, `Playback`), matching folder and queue tabs with new-queue creation, contextual filter (`Ctrl+F`) and trailing window controls.
+- Library folders collapse smoothly to a slim edge rail with the folder toggle on the sidebar itself so the panel stays discoverable; the track list stays the primary work surface and loads large folders off the UI thread (filename-first listing with background metadata enrichment).
 - Transport, Now Playing and playback options (shuffle, repeat, mute and click/drag/wheel volume) sit in compact floating islands at the bottom, sharing one actual player and queue state across the app and desktop mini. Avoid duplicate album art, redundant track-count footers and needless idle placeholders.
 
 ## Search, queues and playback
