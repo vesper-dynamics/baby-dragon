@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Read one trusted topic, inspect declared siblings or check documentation."""
+"""Find documentation and source owners, inspect dependencies or check the checkout."""
 import argparse
 from pathlib import Path
 import re
@@ -23,21 +23,71 @@ PROJECTS = (
 # but not yet in the strict guided-project/documentation schema.
 REFERENCE_REVISIONS = ("bd-pty", "bd-terminal-view", "bd-ember", "bd-player", "bd-mp3diags", "bd-testkit",
                        "bd-bridge", "bd-mcp")
-TOPICS = (*PROJECTS, "applications", "evidence", "submission", "topology", "utility")
+ALL_PROJECTS = (*PROJECTS, *REFERENCE_REVISIONS)
+DOCS = HOME / "docs"
+
+# Only routing paths; the design and each repository's own instructions stay
+# in their respective documents.
+ROUTES = {
+    "bd-desktop": "bd-desktop/shell.md",
+    "bd-compositor": "bd-desktop/compositor.md",
+    "bd-greeter": "bd-desktop/overview.md",
+    "bd-lock": "bd-desktop/overview.md",
+    "bd-portal": "bd-desktop/overview.md",
+    "bd-polkit": "bd-desktop/overview.md",
+    "bd-gui": "bd-gui/overview.md",
+    "bd-theme": "bd-ux/visual-language.md",
+    "bd-terminal": "bd-terminal/overview.md",
+    "bd-ui": "bd-terminal/overview.md",
+    "bd-cli": "bd-terminal/command-line-interface.md",
+    "bd-pty": "bd-terminal/overview.md",
+    "bd-terminal-view": "bd-terminal/overview.md",
+    "bd-editor": "bd-apps/bd-edit.md",
+    "bd-search": "bd-terminal/overview.md",
+    "bd-git": "bd-apps/bd-vcs.md",
+    "bd-agent": "bd-intelligence/agents-and-models.md",
+    "bd-provider": "bd-intelligence/agents-and-models.md",
+    "bd-context": "bd-intelligence/context-management.md",
+    "bd-collaboration": "bd-intelligence/bd-collaboration.md",
+    "bd-praxis": "bd-intelligence/praxis.md",
+    "bd-bridge": "bd-intelligence/local-ai-integration.md",
+    "bd-mcp": "bd-intelligence/local-ai-integration.md",
+    "bd-testkit": "operations/style.md",
+    "bd-installer": "operations/installers.md",
+    "vesper-setup": "operations/installers.md",
+}
 
 
-def topic(name):
-    """Only allow registered short documents, without traversing symlinks."""
-    if name not in TOPICS:
-        raise ValueError("unknown topic")
-    path = HOME / "topics" / f"{name}.md"
+def document(name):
+    """Resolve only an existing local document from a registered source owner."""
+    if name not in ALL_PROJECTS:
+        raise ValueError("unknown project")
+    path = DOCS / ROUTES.get(name, f"bd-apps/{name}.md")
     if path.resolve() != path or not path.is_file():
-        raise ValueError(f"missing or redirected topic: {name}")
-    with path.open("rb") as stream:
-        data = stream.read(LIMIT + 1)
-    if len(data) > LIMIT:
-        raise ValueError(f"split {name} into smaller topics")
-    return data.decode("utf-8")
+        raise ValueError(f"missing or redirected document for {name}")
+    return path
+
+
+def route(name):
+    """Point to the existing design and the owning repository's entry points."""
+    doc = document(name).relative_to(HOME)
+    return (f"{name}\nDesign: {doc}\n"
+            f"Source: ../{name}/\n"
+            f"Start: ../{name}/AGENTS.md\n"
+            f"Current implementation: ../{name}/HANDOFF.md\n")
+
+
+def documents(term=""):
+    """Find the owning documents, returning paths and titles rather than bodies."""
+    needle = term.casefold()
+    for path in sorted(DOCS.rglob("*.md")):
+        if path.resolve() != path:
+            raise ValueError(f"redirected document: {path}")
+        body = path.read_text(encoding="utf-8")
+        relative = path.relative_to(HOME)
+        if needle in (str(relative) + " " + body).casefold():
+            title = body.splitlines()[0].lstrip("# ")
+            yield f"{relative}  {title}"
 
 
 def dependencies(name, active=()):
@@ -104,12 +154,8 @@ def guidance(repos):
 
 def check():
     """Validate source pointers and local links without fetching anything."""
-    for name in TOPICS:
-        body = topic(name)
-        for target in re.findall(r"`((?:bd-[a-z]+|weft|spool)/[a-zA-Z0-9_./-]+)`", body):
-            path = ROOT / target
-            if path.resolve() != path or not path.is_file():
-                raise ValueError(f"stale pointer in {name}: {target}")
+    for name in ALL_PROJECTS:
+        document(name)
     for name in PROJECTS:
         dependencies(name)
         for filename in ("Cargo.lock", "scripts/check", "rust-toolchain.toml"):
@@ -128,7 +174,7 @@ def check():
                 if not path.is_relative_to(ROOT) or not path.exists():
                     raise ValueError(f"broken link in {page}: {link}")
     guidance([HOME, *(ROOT / n for n in (*PROJECTS, *REFERENCE_REVISIONS))])
-    print(f"{len(TOPICS)} topics, {len(PROJECTS)} projects, local links and checkout graph passed")
+    print(f"{len(list(documents()))} documents, {len(ALL_PROJECTS)} project routes, local links and checkout graph passed")
 
 
 def revisions():
@@ -152,7 +198,7 @@ def revisions():
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group()
-    mode.add_argument("name", nargs="?", choices=TOPICS)
+    mode.add_argument("name", nargs="?", choices=ALL_PROJECTS)
     mode.add_argument("--find", metavar="TEXT")
     mode.add_argument("--deps", choices=(*PROJECTS, *REFERENCE_REVISIONS))
     mode.add_argument("--projects", action="store_true", help="all projects in dependency order")
@@ -172,12 +218,16 @@ def main():
     elif args.deps:
         print(*dependencies(args.deps), sep="\n")
     elif args.name:
-        print(topic(args.name), end="")
+        print(route(args.name), end="")
     else:
-        for name in TOPICS:
-            body = topic(name)
-            if not args.find or args.find.casefold() in (name + " " + body).casefold():
-                print(f"{name:16} {body.splitlines()[2]}")
+        for name in ALL_PROJECTS:
+            if not args.find or args.find.casefold() in name.casefold():
+                print(f"{name}  {document(name).relative_to(HOME)}  ../{name}/AGENTS.md")
+        if args.find:
+            for match in documents(args.find):
+                print(match)
+        else:
+            print("Documentation: docs/design.md  |  Operations: docs/operations/overview.md")
 
 
 if __name__ == "__main__":

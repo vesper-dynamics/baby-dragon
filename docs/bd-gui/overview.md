@@ -1,0 +1,24 @@
+# bd-gui — shared native GUI framework
+
+`bd-gui` is the shared GPUI foundation for native Baby Dragon apps. GPUI and gpui_platform are pinned together at 0.3.0. Document state and action authority remain in the application or the shared domain crate, not in a widget. See [desktop](../bd-desktop/overview.md), [shared UX](../bd-ux/overview.md), [architecture](../architecture.md) and [individual app designs](../bd-apps/overview.md). Reuse common window chrome, motion and controls in independent apps; bd-gui does not own the collaboration service or domain state.
+
+## What the crate supplies
+
+- Validated window identity, logical sizing and negotiated native/client decorations; explicit background, panel, notification and launcher surfaces. Native popups request a grab and have an in-window fallback if unavailable.
+- Semantic appearance from bd-theme: fifteen desktop palettes (Dragon, Dark, Light, Vesper, Obsidian, Dawn, Aurora, Ember, Matrix, Ocean, Forest, Rose, Solar, Arctic and Midnight), stable role IDs, scaled typography, labels, focus and contrast cues. Explicitly saved settings and appearance bundles are shared live across participating open apps; no file is written merely by starting an app.
+- Shared typed action/command registry, keyboard traversal, shortcuts and availability; menus and callbacks produce intent, and hosts recheck actual authority.
+- Virtualized lists and trees, scrollbars, split panes, menus, dialogs, typed drag proposals, draft settings, modal focus isolation and restoration.
+- Native text fields, Unicode selection, caret, clipboard, UTF-16 composition, and bd-editor-backed multiline document fields for bd-edit and bd-chat. Document widgets do not perform file I/O.
+- Keyboard/accessibility semantics: focus stops, accessible text runs and modal titles. Real screen-reader, mixed-direction and physical IME behavior remains an acceptance test.
+
+Keep display output, compositor input, app launch, networking, IPC, authentication and file mutations in separate owning projects. A GUI action is never an authorization by itself.
+
+## Shared implementation direction
+
+bd-gui should own reusable native chrome, the one shared titlebar and drag behavior, contextual control/island presentation, motion primitives, accessible focus/navigation, and shared visual tokens with bd-theme. App-specific UI consumes those contracts rather than copying controls. The [bd-ux standard](../bd-ux/overview.md) sets the experience, [app designs](../bd-apps/overview.md) set domain needs, and the [local integration](../bd-intelligence/local-ai-integration.md) defines what crosses app boundaries. Keep renderer-neutral pieces reusable by [bd-terminal](../bd-terminal/overview.md) without coupling their I/O. Actual implemented APIs/tests belong in the source repo, not this design note.
+
+## Checks
+
+Run `./scripts/check` from bd-gui. The native/headless gallery verifies painting, typing, tab traversal, disabled actions, Unicode preedit and commit, document undo, million-row virtualization, modal focus restoration and typed drop rejection. Private compositor tests exercise real rendering and theme synchronization. Real physical input/drag, external file drops, accessibility and mixed-DPI work still needs testing.
+
+Source: [foundation contract](https://github.com/vesper-dynamics/bd-gui/blob/main/docs/foundation.md), [bd-gui](https://github.com/vesper-dynamics/bd-gui), and owning app HANDOFF.md files.

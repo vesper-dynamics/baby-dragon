@@ -4,12 +4,9 @@
 
 **A desktop that gets out of your way.**
 
-Baby Dragon is the native Rust desktop and application suite for **Vesper Linux**.
-A content-first workspace with a quiet, configurable bar, familiar native
-applications and optional AI collaboration. Your files stay ordinary files;
-your tools work without an account or a model.
+Baby Dragon is an AI-native Linux desktop and application suite built primarily in Rust. It provides a content-first environment with a configurable HUD, focused native applications and intelligence integrated throughout. Ordinary tools remain usable without a model or an account. It is the native desktop for Vesper Linux and can run on other Linux distributions.
 
-[Explore the apps](#applications) · [Try the desktop](#desktop-foundations) · [UX design direction](docs/ux-design-direction.md) · [Contribute](CONTRIBUTING.md) · [Current checkpoint](HANDOFF.md) · [Roadmap](ROADMAP.md) · [Distribution design](docs/distribution.md)
+[Explore the apps](#applications) · [Try the desktop](#desktop-foundations) · [UX design direction](docs/bd-ux/overview.md) · [Contribute](CONTRIBUTING.md) · [Current checkpoint](HANDOFF.md) · [Roadmap](ROADMAP.md) · [Design documentation](docs/design.md)
 
 <!-- desktop-hero:start -->
 <a href="https://github.com/vesper-dynamics/bd-desktop"><img src="assets/screenshots/desktop.png" width="960" alt="Actual nested Baby Dragon Split desktop: four quiet regions and the Apps grid with bottom input."></a>
@@ -28,27 +25,11 @@ installing a login session.
 
 > The computer should feel like a place where you do things, not a machine you have to operate. The interface stays out of the way, while everything you need remains within reach.
 
-- **Familiar, not cluttered.** The new Split presentation puts Spaces at the
-  upper left, date and notices at the top centre, system controls at the upper
-  right and a centred app dock at the bottom. A separate media mini appears
-  only while needed. The adaptive launcher offers a phone-like grid and focused
-  search with the input at the bottom. Conventional bar, dock and islands remain
-  alternatives.
-- **One design language.** Neutral Material Dark and Light palettes, rounded
-  Material Symbols, consistent shape, spacing and focus states. Personal
-  Vesper themes are an independent preference. Solid, readable surfaces come
-  first; a coherent optional glass treatment is the longer-term direction.
-- **Content gets the space.** Compact headers, familiar left-side hamburger
-  and adjacent sidebar controls, reliable window drag space, and secondary
-  commands revealed only when needed. Files, Edit and Player prioritize
-  everyday tasks rather than filling the window with controls.
+- **One continuous surface.** Content stays central; related controls and islands emerge when useful and recede when attention returns to the work.
+- **A configurable HUD.** Spaces, information, system controls, the app dock and activity islands share a coherent visual language while adapting to the person and task.
+- **Consistent native design.** GPU-accelerated apps share controls, motion, icons and semantic themes. Dragon is the default black and blood-red appearance.
 
-This is the shared direction, not a separate skin. The
-[design direction](docs/ux-design-direction.md) defines the behavior;
-[implementation standards](docs/style.md) and the [roadmap](ROADMAP.md)
-distinguish foundations from work still to do. The current nested implementation
-is a development preview: not all proposed shortcuts, islands, thumbnails or
-display behavior are implemented.
+See the [UX design](docs/bd-ux/overview.md) for the complete experience.
 
 <!-- shell-gallery:start -->
 Real shell surfaces, anchored to the controls that opened them.
@@ -95,7 +76,7 @@ Real shell surfaces, anchored to the controls that opened them.
 </tr>
 </table>
 
-[More captures and reproducible sources](docs/screenshots.md).
+[More captures and reproducible sources](docs/operations/screenshots.md).
 <!-- shell-gallery:end -->
 
 ## Applications
@@ -209,7 +190,7 @@ Explore reusable native desktop and terminal controls.
 </tr>
 </table>
 
-[Screenshot sources and capture notes](docs/screenshots.md).
+[Screenshot sources and capture notes](docs/operations/screenshots.md).
 <!-- application-gallery:end -->
 
 ## Installer development
@@ -220,7 +201,7 @@ reviews a user-local selection of apps and artwork without root.
 [The OS installer (bd-installer)](https://github.com/vesper-dynamics/bd-installer)
 has reviewed full-disk and sibling Btrfs plans, restricted to disposable
 virtual fixtures during development. Neither is a recommendation to
-install Vesper Linux on physical hardware. See [installer boundaries and VM gates](docs/installers.md).
+install Vesper Linux on physical hardware. See [installer boundaries and VM gates](docs/operations/installers.md).
 
 ## What makes it different?
 
@@ -229,20 +210,17 @@ install Vesper Linux on physical hardware. See [installer boundaries and VM gate
   independent of layout.
 - **Useful without AI.** Edit documents, work in a terminal, manage files,
   browse images, listen to music, and inspect your computer using native
-  applications. Collaboration is an optional capability, not a prerequisite.
+  applications. Intelligence is integrated throughout; ordinary operations remain available independently of inference.
 - **Build to change.** Small independent Rust components, stable shared
   interfaces, transparent review and reproducible checks. Replace a layout
   policy or add an app without rebuilding the system's design.
 
-Vesper Linux is the developing Arch-based distribution; Baby Dragon is its
-desktop, applications and shared libraries. The component repositories retain
+Baby Dragon is independent of the Vesper Linux distribution project. The component repositories retain
 their own identities. This repository is the integration map, not a monolith.
 
 ## Designed for AI-led development
 
-We believe developing software with AI agents will become the default. We designed every Baby Dragon repository from the ground up for AI agents to develop and maintain. Humans set the direction, decide what behavior they want, and review changes. Agents should be able to find the owner of a behavior, read its contract, make a focused change, and verify it from the checkout.
-
-Each repository gives contributors a narrow starting point in `AGENTS.md`, explicit interfaces, and reproducible checks. The integration map shows how to follow a behavior across repositories and records the exact sibling revisions tested together. Humans and agents use the same [contributor guide](CONTRIBUTING.md).
+The [development philosophy](docs/development-philosophy.md) explains how independent, understandable components support people and AI working together. The [architecture](docs/architecture.md) maps the system; each repository owns its implementation, contributor entry points and tests. See [contributing](CONTRIBUTING.md).
 
 ## Desktop foundations
 
@@ -259,7 +237,7 @@ its shared libraries:
 
 ```sh
 git clone https://github.com/vesper-dynamics/baby-dragon.git
-for repo in bd-theme bd-search bd-ui bd-editor bd-gui bd-collaboration bd-praxis bd-context bd-desktop bd-compositor; do
+for repo in bd-theme bd-search bd-ui bd-editor bd-gui bd-collaboration bd-praxis bd-context bd-bridge bd-desktop bd-compositor; do
     git clone "https://github.com/vesper-dynamics/$repo.git"
 done
 cd baby-dragon
@@ -278,11 +256,11 @@ Close that window to exit. For the complete staged app suite, read
 | `./scripts/nested-suite shared bottom` | Make all previously built sibling apps available to the nested launcher without installing them. Optional `--portal` starts a private portal frontend/backend (Settings and FileChooser only); `--scale 1.25` requests single-output fractional scale in nested mode; `--input-profile /absolute/file.json` selects a reviewed XKB profile. |
 | `./scripts/nested-suite-smoke` | Private graphical suite integration fixture (requires built apps and virtual KWin). |
 | `./scripts/native-desktop --build` then `--run` from a spare text VT | Direct hardware backend compiled; real rendering, input and VT recovery still need physical verification. |
-| [Workspace policy architecture](docs/decisions/0004-workspace-policy.md) | Replaceable layout policy, authoritative compositor state and explicit shell actions. |
-| [Day-one desktop plumbing](docs/desktop-plumbing.md) | Protocol scope, private desktop service integration, and security/presentation acceptance gates. |
-| [Vesper Linux live image profile](docs/live-image.md) | Experimental Archiso staging and VM-first boot plan; image build/boot not yet verified. |
-| [Release-ready archives](docs/release-packages.md) | Independent five-app PKGBUILDs, checksummed development tarballs; no automatic release. |
-| [Arch split packages](docs/arch-packages.md) | Build versioned packages for the native desktop and fourteen standalone apps from pinned commits; no installation required. |
+| [Compositor design](docs/bd-desktop/compositor.md) | Replaceable layout policy, authoritative compositor state and explicit shell actions. |
+| [Day-one desktop plumbing](docs/operations/desktop-plumbing.md) | Protocol scope, private desktop service integration, and security/presentation acceptance gates. |
+| [Vesper Linux live image profile](docs/operations/live-image.md) | Experimental Archiso staging and VM-first boot plan; image build/boot not yet verified. |
+| [Release-ready archives](docs/operations/release-packages.md) | Independent five-app PKGBUILDs, checksummed development tarballs; no automatic release. |
+| [Arch split packages](docs/operations/arch-packages.md) | Build versioned packages for the native desktop and fourteen standalone apps from pinned commits; no installation required. |
 | [Weft](https://github.com/vesper-dynamics/weft) · [Chat](https://github.com/vesper-dynamics/bd-chat) | Standalone shell and native conversation. |
 | [Baby Dragon Player](https://github.com/vesper-dynamics/bd-player) · [MP3 Diags](https://github.com/vesper-dynamics/bd-mp3diags) | Standalone native music tools, with MPRIS in the player. |
 | [Baby Dragon Video](https://github.com/vesper-dynamics/bd-video) | Native local movie playback, timeline, audio tracks and subtitles. |
@@ -293,7 +271,7 @@ Close that window to exit. For the complete staged app suite, read
 <img src="assets/suite-marks.svg" width="840" alt="Distinct Baby Dragon repository marks, shown together in the shared dark and lavender family style">
 
 The vector marks are new navigational symbols for the component repositories.
-Existing player and MP3 Diags mascot artwork stays unchanged. See [visual identity](docs/visual-identity.md) for the mark palette, staging rules, and how to update the atlas.
+Existing player and MP3 Diags mascot artwork stays unchanged. See [visual identity](docs/operations/visual-identity.md) for the mark palette, staging rules, and how to update the atlas.
 
 ## Interface frameworks
 
@@ -302,7 +280,7 @@ Existing player and MP3 Diags mascot artwork stays unchanged. See [visual identi
 | Terminal application | [`bd-ui` framework guide](https://github.com/vesper-dynamics/bd-ui/blob/main/docs/framework.md) for Ratatui layouts, widgets, typed input, and incremental rendering. [`bd-terminal`](https://github.com/vesper-dynamics/bd-terminal) handles terminal I/O and screen lifecycle. | [Spool](https://github.com/vesper-dynamics/spool) for Git and inline diffs. [bd-showcase](https://github.com/vesper-dynamics/bd-showcase) for reusable widgets. |
 | Native graphical application | [`bd-gui` framework guide](https://github.com/vesper-dynamics/bd-gui#build-a-native-application) for GPUI window setup, labeled controls, panel layout, and semantic colors. The application owns focus, actions, and transitions. | [bd-edit](https://github.com/vesper-dynamics/bd-edit) for native document editing. |
 
-Both frameworks use the visual roles in [`bd-theme`](https://github.com/vesper-dynamics/bd-theme). Native windows share Material Symbols Rounded, shape and density tokens, accessible focus, and header/menu primitives in bd-gui. Follow the [UX contract](docs/ux-design-direction.md#11-one-product-wide-design-system) and [review standard](docs/style.md) before adding app-specific controls. Keep editing, Git, and collaboration logic in their domain crates so a terminal and a graphical app can use the same operations. Spool and bd-vcs both use [`bd-git`](https://github.com/vesper-dynamics/bd-git) for Git and in-place diffs.
+Both frameworks use the visual roles in [`bd-theme`](https://github.com/vesper-dynamics/bd-theme). Native windows share Material Symbols Rounded, shape and density tokens, accessible focus, and header/menu primitives in bd-gui. Follow the [UX contract](docs/bd-ux/overview.md) and [review standard](docs/operations/style.md) before adding app-specific controls. Keep editing, Git, and collaboration logic in their domain crates so a terminal and a graphical app can use the same operations. Spool and bd-vcs both use [`bd-git`](https://github.com/vesper-dynamics/bd-git) for Git and in-place diffs.
 
 ## Try the independent work surfaces
 
@@ -310,58 +288,22 @@ Open bd-chat for conversation, bd-edit for text and Markdown, or bd-vcs for repo
 
 ## Find one place to start
 
-Run these commands from this repository with Python 3.11 or later. Each topic is a short, standalone reading guide. The guide never reads logs, calls a model or executes the commands it displays.
+The [documentation](docs/design.md) contains the design by subject. The guide finds the relevant documents and source owners without loading their contents into the conversation. Run it with Python 3.11 or later:
 
 ```sh
 ./scripts/guide
 ./scripts/guide --find verification
 ./scripts/guide bd-editor
-./scripts/guide applications
+./scripts/guide --find applications
 ./scripts/guide --deps weft
 ./scripts/guide --check
 ```
 
-For a change spanning applications, read one workflow. [Shell submission](topics/submission.md) follows a proposal through human review. [Local context](topics/evidence.md) follows evidence to a model. [Command design](topics/utility.md) follows a process query to JSON. [Terminal applications](topics/applications.md) traces a live, searchable table from input to screen and back to the shell. [Project boundaries](topics/topology.md) explains the dependency direction.
-
-## Current projects
-
-| Repository | Responsibility | Start here |
-| --- | --- | --- |
-| [bd-chat](https://github.com/vesper-dynamics/bd-chat) | Native conversation and activity. | [README](https://github.com/vesper-dynamics/bd-chat) |
-| [bd-vcs](https://github.com/vesper-dynamics/bd-vcs) | Native Git inspection and diff navigation. | [README](https://github.com/vesper-dynamics/bd-vcs) |
-| [Spool](https://github.com/vesper-dynamics/spool) | Navigate Git files, branches, commits and in-place inline diffs in the terminal. | [src/app.rs](https://github.com/vesper-dynamics/spool/blob/main/src/app.rs) |
-| [bd-collaboration](https://github.com/vesper-dynamics/bd-collaboration) | Keep attributed messages, review decisions and transferable revolving context. | [src/lib.rs](https://github.com/vesper-dynamics/bd-collaboration/blob/main/src/lib.rs) |
-| [bd-git](https://github.com/vesper-dynamics/bd-git) | Inspect an explicit Git worktree through gix. | [src/lib.rs](https://github.com/vesper-dynamics/bd-git/blob/main/src/lib.rs) |
-| [bd-gui](https://github.com/vesper-dynamics/bd-gui) | Share GPUI window defaults, controls and semantic colors. | [src/lib.rs](https://github.com/vesper-dynamics/bd-gui/blob/main/src/lib.rs) |
-| [bd-search](https://github.com/vesper-dynamics/bd-search) | Rank borrowed text with bounded queries and stable results. | [src/query.rs](https://github.com/vesper-dynamics/bd-search/blob/main/src/query.rs) |
-| [bd-edit](https://github.com/vesper-dynamics/bd-edit) | Standalone native editor with shared documents, project navigation, search, tabs, splits and deliberate saves. | [src/view/mod.rs](https://github.com/vesper-dynamics/bd-edit/blob/main/src/view/mod.rs) |
-| [bd-editor](https://github.com/vesper-dynamics/bd-editor) | Edit replicated commands and shared documents with human and assistant contributions. | [src/buffer/proposal.rs](https://github.com/vesper-dynamics/bd-editor/blob/main/src/buffer/proposal.rs) |
-| [bd-praxis](https://github.com/vesper-dynamics/bd-praxis) | Track revisions, attempts and evidence for a goal. | [src/verification.rs](https://github.com/vesper-dynamics/bd-praxis/blob/main/src/verification.rs) |
-| [bd-context](https://github.com/vesper-dynamics/bd-context) | Select evidence and assemble requests within explicit budgets. | [src/context/chat.rs](https://github.com/vesper-dynamics/bd-context/blob/main/src/context/chat.rs) |
-| [bd-provider](https://github.com/vesper-dynamics/bd-provider) | Validate model profiles and transport local or explicit external requests. | [src/settings.rs](https://github.com/vesper-dynamics/bd-provider/blob/main/src/settings.rs) |
-| [bd-agent](https://github.com/vesper-dynamics/bd-agent) | Coordinate local tool rounds, worker selection and reviewed proposals. | [src/host.rs](https://github.com/vesper-dynamics/bd-agent/blob/main/src/host.rs) |
-| [bd-terminal](https://github.com/vesper-dynamics/bd-terminal) | Own a prompt or alternate screen, decode keys and restore terminal state. | [src/lib.rs](https://github.com/vesper-dynamics/bd-terminal/blob/main/src/lib.rs) |
-| [bd-theme](https://github.com/vesper-dynamics/bd-theme) | Provide stable visual roles independently of the renderer. | [src/lib.rs](https://github.com/vesper-dynamics/bd-theme/blob/main/src/lib.rs) |
-| [bd-ui](https://github.com/vesper-dynamics/bd-ui) | Compose applications with reusable surfaces, typed input, text views, charts and data grids. | [src/lib.rs](https://github.com/vesper-dynamics/bd-ui/blob/main/src/lib.rs) |
-| [bd-cli](https://github.com/vesper-dynamics/bd-cli) | Parse verbs, validate options and supply completion, help and JSON discovery. | [src/lib.rs](https://github.com/vesper-dynamics/bd-cli/blob/main/src/lib.rs) |
-| [bd-showcase](https://github.com/vesper-dynamics/bd-showcase) | Run a shared editor, live synthetic monitor and widget gallery. | [src/view.rs](https://github.com/vesper-dynamics/bd-showcase/blob/main/src/view.rs) |
-| [bd-monitor](https://github.com/vesper-dynamics/bd-monitor) | Live CPU/core graphs, RAM, GPU, disk/network rates and process tree. | [src/lib.rs](https://github.com/vesper-dynamics/bd-monitor/blob/main/src/lib.rs) |
-| [bd-files](https://github.com/vesper-dynamics/bd-files) | Native split-pane folder browser with tabs, filter, previews and explicit reviewed file operations. | [src/lib.rs](https://github.com/vesper-dynamics/bd-files/blob/main/src/lib.rs) |
-| [bd-convert](https://github.com/vesper-dynamics/bd-convert) | Batch audio conversion to MP3, LAME V0 by default, no source writes. | [src/lib.rs](https://github.com/vesper-dynamics/bd-convert/blob/main/src/lib.rs) |
-| [bd-video](https://github.com/vesper-dynamics/bd-video) | Local video playback, subtitles, tracks and explicit file selection. | [src/lib.rs](https://github.com/vesper-dynamics/bd-video/blob/main/src/lib.rs) |
-| [bd-viewer](https://github.com/vesper-dynamics/bd-viewer) | Local images, PDF pages, fit/zoom/pan, EXIF and explicitly captured screenshots. | [src/lib.rs](https://github.com/vesper-dynamics/bd-viewer/blob/main/src/lib.rs) |
-| [bd-settings](https://github.com/vesper-dynamics/bd-settings) | Control Center with shared appearance and reviewed service controls. | [src/lib.rs](https://github.com/vesper-dynamics/bd-settings/blob/main/src/lib.rs) |
-| [bd-portal](https://github.com/vesper-dynamics/bd-portal) | Private XDG Desktop Portal Settings and native file chooser backend. | [src/lib.rs](https://github.com/vesper-dynamics/bd-portal/blob/main/src/lib.rs) |
-| [bd-polkit](https://github.com/vesper-dynamics/bd-polkit) | Native Polkit prompt and mock authority protocol fixture, with no production authorization. | [src/lib.rs](https://github.com/vesper-dynamics/bd-polkit/blob/main/src/lib.rs) |
-| [bd-lock](https://github.com/vesper-dynamics/bd-lock) | Development-only session-lock protocol probe; no real authentication or live lock. | [src/main.rs](https://github.com/vesper-dynamics/bd-lock/blob/main/src/main.rs) |
-| [bd-greeter](https://github.com/vesper-dynamics/bd-greeter) | Native login design and isolated greetd protocol development fixture (not real authentication). | [src/lib.rs](https://github.com/vesper-dynamics/bd-greeter/blob/main/src/lib.rs) |
-| [bd-fetch](https://github.com/vesper-dynamics/bd-fetch) | Fast theme-aware system and hardware snapshots, including AMD GPU telemetry and structured JSON. | [src/lib.rs](https://github.com/vesper-dynamics/bd-fetch/blob/main/src/lib.rs) |
-| [bd-process](https://github.com/vesper-dynamics/bd-process) | Inspect Linux processes in a live terminal or as plain text and JSON. | [src/lib.rs](https://github.com/vesper-dynamics/bd-process/blob/main/src/lib.rs) |
-| [weft](https://github.com/vesper-dynamics/weft) | Run a persistent Brush shell with a collaborative prompt and optional assistance. | [shell/src/editor/submission.rs](https://github.com/vesper-dynamics/weft/blob/main/shell/src/editor/submission.rs) |
+The [application index](docs/bd-apps/overview.md), [architecture](docs/architecture.md) and [operations](docs/operations/overview.md) are the starting points. Source repositories are listed by the guide and pinned in [revisions.toml](revisions.toml).
 
 ## Build your own application
 
-Run `(cd ../bd-showcase && cargo run --release --locked)` for the [gallery](topics/bd-showcase.md). Press `0` from Overview to compare animated indicators and `c` on any page for sample code. Read the [small downstream program](scripts/downstream.rs) to exercise the six packaged libraries together without a shell. Run `python3 scripts/downstream-test.py` with a populated Cargo cache and Python 3.12+ to verify the packaged crates. This uses a temporary local patch for unpublished versions.
+Run `(cd ../bd-showcase && cargo run --release --locked)` for the [gallery](docs/bd-apps/bd-showcase.md). Press `0` from Overview to compare animated indicators and `c` on any page for sample code. Read the [small downstream program](scripts/downstream.rs) to exercise the six packaged libraries together without a shell. Run `python3 scripts/downstream-test.py` with a populated Cargo cache and Python 3.12+ to verify the packaged crates. This uses a temporary local patch for unpublished versions.
 
 ## Run something
 

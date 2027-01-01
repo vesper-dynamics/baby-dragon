@@ -4,13 +4,11 @@ Updated 2026-12-31.
 
 ## True now
 
-- Goal: a working distribution with this desktop by mid-January 2027, reached by
-  living in it while AIs update it.
 - The desktop runs on the development workstation (one 3440×1440 screen) from a spare text
   console with `~/bd-dev session`. Real use has confirmed sound, log out, smooth
   animation and Settings growing out of quick settings.
 - `~/bd-dev` updates live programs as whole, restorable sets. A failed build or
-  check changes nothing. See [live updates](docs/development-overlay.md).
+  check changes nothing. See [live updates](docs/operations/development-overlay.md).
 - Synweft split into independent bd-chat and bd-vcs; Markdown preview now lives in bd-edit.
 - [revisions.toml](revisions.toml) records the commit of all 43 sibling
   repositories that belong together.

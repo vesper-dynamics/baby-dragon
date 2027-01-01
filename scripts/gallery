@@ -109,7 +109,7 @@ def app_cards(items):
                          '<a href="#interface-frameworks">Explore the shared frameworks</a> '
                          'and create another native Baby Dragon application.</td>')
         lines.append("</tr>")
-    lines.extend(["</table>", "", "[Screenshot sources and capture notes](docs/screenshots.md)."])
+    lines.extend(["</table>", "", "[Screenshot sources and capture notes](docs/operations/screenshots.md)."])
     return "\n".join(lines)
 
 
@@ -143,7 +143,7 @@ def shell_cards(items):
                 '</td>',
             ])
         lines.append("</tr>")
-    lines.extend(["</table>", "", "[More captures and reproducible sources](docs/screenshots.md)."])
+    lines.extend(["</table>", "", "[More captures and reproducible sources](docs/operations/screenshots.md)."])
     return "\n".join(lines)
 
 
@@ -169,7 +169,7 @@ def render_credits(records):
     ]
     for row in records:
         link = f"https://github.com/vesper-dynamics/{row['repo']}/blob/{row['commit']}/{row['source']}"
-        lines.append(f"| {row['title']} | [PNG]({link}) | [PNG](../assets/screenshots/{row['output']}) |")
+        lines.append(f"| {row['title']} | [PNG]({link}) | [PNG](../../assets/screenshots/{row['output']}) |")
     lines += ["", "The dark and light shell previews use the selectable Split presentation.",
               "Native app captures use the shared dark appearance in a single private",
               "virtual output, with synthetic folders, documents and silent media.",
@@ -215,7 +215,7 @@ def refresh():
     readme = HOME / "README.md"
     rendered = render_readme(readme.read_text(), records)
     credits = render_credits(records)
-    destinations = [OUT, MANIFEST, readme, HOME / "docs/screenshots.md",
+    destinations = [OUT, MANIFEST, readme, HOME / "docs/operations/screenshots.md",
                     *(OUT / row["output"] for row, _ in prepared)]
     if any(path.is_symlink() or path.resolve() != path for path in destinations):
         raise ValueError("Gallery destinations must stay in the repository")
@@ -224,7 +224,7 @@ def refresh():
         (OUT / row["output"]).write_bytes(data)
     MANIFEST.write_text(json.dumps({"version": 1, "captures": records}, indent=2) + "\n")
     readme.write_text(rendered)
-    (HOME / "docs/screenshots.md").write_text(credits)
+    (HOME / "docs/operations/screenshots.md").write_text(credits)
 
 
 def check():
@@ -248,7 +248,7 @@ def check():
                 or list(png_size(gallery)) != row["dimensions"]):
             raise ValueError(f"Stale screenshot: {repo}")
     readme = (HOME / "README.md").read_text()
-    if render_readme(readme, records) != readme or (HOME / "docs/screenshots.md").read_text() != render_credits(records):
+    if render_readme(readme, records) != readme or (HOME / "docs/operations/screenshots.md").read_text() != render_credits(records):
         raise ValueError("Stale gallery links or source notes")
     print(f"{len(records)} genuine screenshot sources and gallery copies verified")
 

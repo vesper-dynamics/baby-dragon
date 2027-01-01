@@ -5,7 +5,7 @@ adds only its purpose, where to start and the limits that are special to it.
 
 ## Start
 
-1. Find the owner: `./scripts/guide --find TERM`, or open one file in [topics](topics).
+1. Find the owner with `./scripts/guide --find TERM`, or start in [design](docs/design.md).
 2. Read that repository's AGENTS.md and HANDOFF.md, then the test for the behavior.
 3. Run `git status` and `git log -5` in every repository you will touch.
 
@@ -21,7 +21,7 @@ adds only its purpose, where to start and the limits that are special to it.
 
 - Change live programs only with `~/bd-dev update NAME`. It builds committed
   code, runs the checks and switches a whole set. `~/bd-dev restore` goes back.
-  See [live updates](docs/development-overlay.md).
+  See [live updates](docs/operations/development-overlay.md).
 - A compositor change needs a new session. Say so; never end the user's session.
 - Leave `/usr`, pacman, login settings and running programs alone. Stop only
   what you started.
@@ -31,7 +31,7 @@ adds only its purpose, where to start and the limits that are special to it.
 - One behavior at a time. Start from a failing check and keep the diff small.
 - Small files with one purpose, each opened by a `//!` ownership header.
   Document public items and explain constraints, not syntax. See
-  [style](docs/style.md), and [UX direction](docs/ux-design-direction.md) for
+  [style](docs/operations/style.md), and [UX direction](docs/bd-ux/overview.md) for
   anything visible.
 - When a shared contract changes, test a real consumer too.
 

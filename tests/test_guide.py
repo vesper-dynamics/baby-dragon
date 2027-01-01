@@ -113,8 +113,23 @@ class Guide(unittest.TestCase):
     def test_minimal_slice(self):
         page = subprocess.check_output([GUIDE, "bd-editor"])
         self.assertLessEqual(len(page), 4096)
-        self.assertIn(b"bd-editor/src/buffer/proposal.rs", page)
+        self.assertIn(b"docs/bd-apps/bd-edit.md", page)
+        self.assertIn(b"../bd-editor/AGENTS.md", page)
+        self.assertIn(b"../bd-editor/HANDOFF.md", page)
         self.assertNotIn(b"bd-process/src", page)
+
+    def test_all_repositories_route_to_existing_documents(self):
+        guide = load_guide()
+        for owner in guide.ALL_PROJECTS:
+            page = subprocess.check_output([GUIDE, owner], text=True)
+            self.assertIn(f"Design: {guide.document(owner).relative_to(guide.HOME)}", page)
+            self.assertIn(f"../{owner}/AGENTS.md", page)
+            self.assertLess(len(page), 4096)
+
+    def test_search_returns_document_path_without_body(self):
+        result = subprocess.check_output([GUIDE, "--find", "contextual control islands"], text=True)
+        self.assertIn("docs/bd-ux/surfaces-and-islands.md", result)
+        self.assertNotIn("Related actions and information form", result)
 
     def test_arbitrary_paths_are_rejected(self):
         result = subprocess.run([GUIDE, "../README"], capture_output=True)
