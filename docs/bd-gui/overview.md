@@ -9,7 +9,7 @@
 - Shared typed action/command registry, keyboard traversal, shortcuts and availability; menus and callbacks produce intent, and hosts recheck actual authority.
 - Virtualized lists and trees, scrollbars, split panes, menus, dialogs, typed drag proposals, draft settings, modal focus isolation and restoration.
 - Continuous work surfaces animate the arrangement of persistent content and contextual regions using shared motion. The initial surface supports a collapsible leading or trailing side region with a stable edge toggle; the graphical showcase demonstrates this behavior.
-- Contextual islands share the compact, expanded and dismissed presentation lifecycle. Anchored geometry expands into the same surface while activity state remains with its owner. The activity island reference demonstrates reversible expansion and retained draft content.
+- Contextual islands share the compact, expanded and dismissed presentation lifecycle. Anchored geometry expands into the same surface from the leading, center or trailing edge, keeping the compact controls stationary while the corner shape transforms. Activity state remains with its owner. The activity island reference demonstrates reversible expansion, independent work controls and retained draft content.
 - Native text fields, Unicode selection, caret, clipboard, UTF-16 composition, and bd-editor-backed multiline document fields for bd-edit and bd-chat. Document widgets do not perform file I/O.
 - Keyboard/accessibility semantics: focus stops, accessible text runs and modal titles. Real screen-reader, mixed-direction and physical IME behavior remains an acceptance test.
 
