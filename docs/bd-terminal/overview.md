@@ -11,7 +11,7 @@ The terminal framework has four crates: `bd-terminal`, `bd-ui`, `bd-theme`, and 
 
 `bd-search` supports the framework’s lists and filters through bounded, cancellable, stable ranking, quoted phrases/regex, exclusions, weighted fields and UTF-8 highlights. The same search library serves the launcher, document search and app lists.
 
-Shared semantic themes include a monochrome terminal fallback; graphical applications follow the shared desktop appearance. The renderer-neutral command registry, virtual row and draft models can be reused by native bd-gui without Ratatui or terminal I/O.
+Shared semantic themes include a monochrome terminal fallback; both graphical and terminal applications inherit the shared saved appearance through `bd-theme` (falling back to `Dragon`), while preserving explicit overrides and `NO_COLOR`. The renderer-neutral command registry, virtual row and draft models can be reused by native bd-gui without Ratatui or terminal I/O.
 
 ## Related design and contracts
 
