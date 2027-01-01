@@ -10,7 +10,7 @@
 | [ChatGPT](https://chatgpt.com/) | Conversational surface, bottom composer, messages/results above, activity/thread context and explicit controls |
 | [Visual Studio Code](https://code.visualstudio.com/) | Discoverable commands, keyboard navigation, context-sensitive actions; avoid adopting the permanent dense IDE layout |
 | [Smooth](https://github.com/fursonek/smooth) | Unified shell interactions and interactive compact activity representations; inspiration only, GPL-3.0 repository, do not copy implementation |
-| [Hull](https://github.com/vyeos/hull) | Separate top-left spaces, central information, top-right system controls, dynamic dock, motion and placement behavior; MIT repo, study with proper licensing and attribution |
+| [Hull](https://github.com/vyeos/hull) | Separate shell roles, adaptable control sizes and placement, direct visual arrangement and input-responsive motion; MIT repo, study with proper licensing and attribution |
 | [Reel](https://github.com/vyeos/reel) and related vyeos tools | Content-first media, minimal controls that appear when needed, practical clean native app behavior; review each project's own license |
 | [Material Design](https://m3.material.io/) and [Material Symbols](https://developers.google.com/fonts/docs/material_symbols) | Familiar controls, semantic colors and states, accessible hierarchy; original appearance and coherent solid-first design |
 | Scott Jenson's attention-oriented ideas | Quiet peripheral availability and intentional focus composition, not forced tiling or over-automation |

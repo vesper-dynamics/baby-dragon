@@ -37,7 +37,7 @@ The header remains minimal, with space for the content rather than redundant lab
 
 ## 1.3 Contextual control islands
 
-Related actions and information form compact islands around the primary work surface. Each island has a distinct purpose and a natural position in relation to the content and the other controls. Together they create a coherent interface without filling the surface with permanent toolbars or unrelated controls.
+Related actions and information form compact islands around the primary work surface. Each island has a distinct purpose and a natural position in relation to the content and the other controls. Together they create a coherent interface without filling the surface with permanent toolbars or unrelated controls. A control adapts its presentation to the available space and task: a compact volume control and its detailed mixer access the same live state and operations. The control retains its identity and interaction semantics wherever it belongs, whether within an app, island or shell surface.
 
 The composition follows the activity. An island reveals the controls that are useful in the moment, expands when more detail is needed and recedes smoothly when attention returns to the content. The underlying work retains its position and continuity throughout. The compact control and the expanded surface read as one object changing form: its anchor stays fixed, its outline continuously reshapes, and the originating controls remain in reach. Unrelated islands and click targets stay where they were. Motion clarifies this relationship rather than decorating it.
 

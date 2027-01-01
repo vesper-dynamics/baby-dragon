@@ -17,7 +17,7 @@ With our GPU-accelerated GPUI foundation, design changes in focus as continuous 
 | Handoff / detach | Keep the same activity/state while presentation changes between surfaces |
 | Notification / progress | Briefly request appropriate attention; no permanent attention-stealing motion |
 
-Use a small shared motion vocabulary in bd-gui: feedback, reveal, morph and leave should feel related everywhere. Movement has a natural beginning and end, responds immediately to changes in intent, and never feels abrupt or exaggerated. Choose the actual curves and speeds in the implementation by observing the live desktop; this design does not prescribe timings, numerical ranges or animation formulas. Honor user feedback and reduced motion.
+Use a small shared motion vocabulary in bd-gui: feedback, reveal, morph and leave should feel related everywhere. Movement has a natural beginning and end, responds immediately to changes in intent, and never feels abrupt or exaggerated. Choose the actual curves and speeds in the implementation by observing the live desktop; this design does not prescribe timings, numerical ranges or animation formulas. Pointer and touch transitions follow their visible origin; keyboard-invoked surfaces may appear immediately when a transition would delay interaction. Typing and focus are ready on invocation, not at animation completion. Honor user feedback and reduced motion.
 
 ## State continuity
 
