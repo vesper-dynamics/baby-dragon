@@ -18,8 +18,9 @@
 
 ## Broken or untested
 
-- Local bd-skills MCP discovery and retrieval are verified; production AI client
-  configuration and use are not yet verified.
+- Codex, Claude Desktop and Antigravity have bd-skills configured; the
+  configured commands pass MCP discovery and retrieval. Client-session discovery
+  remains to be verified.
 - No Bluetooth pairing. No screen lock until `swaylock` is installed, and it is opt-in.
 - `bdctl` is proven in nested sessions, not yet on the real console.
 - One monitor only. Hotplug, suspend and resume are untested.
