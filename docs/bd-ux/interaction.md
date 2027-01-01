@@ -25,10 +25,9 @@ Make context visible and predictable, not clever or mysterious. User control alw
 
 | Primary sheet | Essential/resting | Contextual actions |
 | --- | --- | --- |
-| Edit | Document and basic file/window controls | Find, selection/review, project navigation on demand |
+| Edit | Document and basic file/window controls | Find, selection/review, project navigation and synchronized Markdown preview on demand |
 | VCS | Relevant repository state and selected diff | File/hunk actions, staging/commit/review, branches/history when requested |
 | Chat | Conversation and bottom composer | Attach current target, review, provider/diagnostics on demand; no permanent usage flex |
-| Notes | Note and useful navigation | Tags/backlinks, Markdown preview, scoped collaboration |
 | Music | Library/search, actual current playback | Transport/queue and output where relevant, separate now-playing mini |
 | Video | Picture | Transport, seek/audio/subtitles on deliberate input; true fullscreen |
 
