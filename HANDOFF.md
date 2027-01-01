@@ -10,7 +10,7 @@ Updated 2026-12-31.
 - `~/bd-dev` updates live programs as whole, restorable sets. A failed build or
   check changes nothing. See [live updates](docs/operations/development-overlay.md).
 - Synweft split into independent bd-chat and bd-vcs; Markdown preview now lives in bd-edit.
-- [revisions.toml](revisions.toml) records the commit of all 43 sibling
+- [revisions.toml](revisions.toml) records the commit of all 44 sibling
   repositories that belong together.
 - `bdctl` tells people and AIs what is live, what the desktop is doing and how
   the last session ended. See [bd-bridge](../bd-bridge/README.md).

@@ -17,7 +17,7 @@ PROJECTS = (
     "bd-provider", "bd-search", "bd-showcase", "bd-terminal", "bd-theme", "bd-ui", "weft",
     "bd-collaboration", "bd-git", "bd-gui", "bd-chat", "bd-vcs", "spool", "bd-desktop", "bd-compositor",
     "bd-viewer", "bd-settings", "bd-greeter", "bd-lock", "bd-portal", "bd-polkit",
-    "vesper-setup", "bd-installer", "bd-video", "bd-convert",
+    "vesper-setup", "bd-installer", "bd-video", "bd-convert", "bd-skills",
 )
 # These additional independently versioned applications and components are pinned,
 # but not yet in the strict guided-project/documentation schema.
@@ -52,6 +52,7 @@ ROUTES = {
     "bd-praxis": "bd-intelligence/praxis.md",
     "bd-bridge": "bd-intelligence/local-ai-integration.md",
     "bd-mcp": "bd-intelligence/local-ai-integration.md",
+    "bd-skills": "bd-intelligence/skills.md",
     "bd-testkit": "operations/style.md",
     "bd-installer": "operations/installers.md",
     "vesper-setup": "operations/installers.md",
