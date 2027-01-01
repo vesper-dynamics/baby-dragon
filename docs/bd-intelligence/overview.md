@@ -13,7 +13,7 @@ The enduring thing is the work and the collaboration, not the software presentin
 | [Collaboration](bd-collaboration.md) | Where continuity lives: active CRDT-based revolving windows, selective merging, longer-term storage, activity identity, participants, decisions and relationships |
 | [Praxis](praxis.md) | How work proceeds: goals, constraints, plans, bounded operations, observation, verification and adaptation |
 | [Agents and models](agents-and-models.md) | Reasoning, coordination, model/worker selection, provider transport, budgets and explicit data egress |
-| [Skills](skills.md) | Reusable working practices that agents discover and load for the task at hand |
+| [bd-skills](skills.md) | Reusable working practices that agents discover and load for the task at hand |
 | [Local AI integration](local-ai-integration.md) | Shared native capability access: bd-bridge, bdctl, bd-mcp, providers, session identity, grants and diagnostic history |
 
 Existing independent libraries (bd-collaboration, bd-context, bd-editor, bd-praxis, bd-agent and bd-provider) supply reusable foundations. The bridge exposes real capabilities; app/service owners implement them. [bd-chat](../bd-apps/bd-chat.md) is a native conversation and activity surface, not the intelligence system itself.

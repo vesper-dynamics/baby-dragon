@@ -14,4 +14,17 @@ distinguishes the two categories.
 
 bd-skills serves the local collection through MCP and provides a native
 terminal browser. All clients use the same source rather than maintaining
-separate copies of the guidance.
+separate copies of the guidance. Discovery returns compact names, descriptions
+and categories; retrieval returns the selected skill content. Related skills can
+be retrieved together as the current task needs them.
+
+Development foundations describe shared engineering, components, experience,
+repository organization, documentation, verification and data integrity. Task
+skills compose the appropriate foundations for design, building, redesign,
+modification, shared component work, suite changes and investigation. The skills
+provide common direction while leaving task-specific decisions with the
+participants.
+
+The collection is maintained in the independent `bd-skills` repository. See
+[contributing](../../CONTRIBUTING.md) for the development entry point and
+`bd-skills/README.md` for the local server and terminal browser.

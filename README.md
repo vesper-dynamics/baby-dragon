@@ -220,7 +220,9 @@ their own identities. This repository is the integration map, not a monolith.
 
 ## Designed for AI-led development
 
-The [development philosophy](docs/development-philosophy.md) explains how independent, understandable components support people and AI working together. The [architecture](docs/architecture.md) maps the system; each repository owns its implementation, contributor entry points and tests. See [contributing](CONTRIBUTING.md).
+The [development philosophy](docs/development-philosophy.md) explains how independent, understandable components support people and AI working together. The [architecture](docs/architecture.md) maps the system; each repository owns its implementation, contributor entry points and tests.
+
+[bd-skills](docs/bd-intelligence/skills.md) provides a shared library of concise task workflows and development foundations. Agents discover and retrieve relevant guidance through local MCP rather than loading every development document into context. A native terminal browser makes the same collection available to people. See [contributing](CONTRIBUTING.md) for the entry point.
 
 ## Desktop foundations
 
@@ -278,7 +280,7 @@ Existing player and MP3 Diags mascot artwork stays unchanged. See [visual identi
 | Build | Start here | Running example |
 | --- | --- | --- |
 | Terminal application | [`bd-ui` framework guide](https://github.com/vesper-dynamics/bd-ui/blob/main/docs/framework.md) for Ratatui layouts, widgets, typed input, and incremental rendering. [`bd-terminal`](https://github.com/vesper-dynamics/bd-terminal) handles terminal I/O and screen lifecycle. | [Spool](https://github.com/vesper-dynamics/spool) for Git and inline diffs. [bd-showcase](https://github.com/vesper-dynamics/bd-showcase) for reusable widgets. |
-| Native graphical application | [`bd-gui` framework guide](https://github.com/vesper-dynamics/bd-gui#build-a-native-application) for GPUI window setup, labeled controls, panel layout, and semantic colors. The application owns focus, actions, and transitions. | [bd-edit](https://github.com/vesper-dynamics/bd-edit) for native document editing. |
+| Native graphical application | [`bd-gui` framework guide](https://github.com/vesper-dynamics/bd-gui#build-a-native-application) for GPUI window setup, labeled controls, panel layout, and semantic colors. The framework supplies shared controls and motion; the application owns domain actions and state. | [bd-edit](https://github.com/vesper-dynamics/bd-edit) for native document editing. |
 
 Both frameworks use the visual roles in [`bd-theme`](https://github.com/vesper-dynamics/bd-theme). Native windows share Material Symbols Rounded, shape and density tokens, accessible focus, and header/menu primitives in bd-gui. Follow the [UX contract](docs/bd-ux/overview.md) and [review standard](docs/operations/style.md) before adding app-specific controls. Keep editing, Git, and collaboration logic in their domain crates so a terminal and a graphical app can use the same operations. Spool and bd-vcs both use [`bd-git`](https://github.com/vesper-dynamics/bd-git) for Git and in-place diffs.
 
@@ -302,6 +304,8 @@ The [documentation](docs/design.md) contains the design by subject. The guide fi
 The [application index](docs/bd-apps/overview.md), [architecture](docs/architecture.md) and [operations](docs/operations/overview.md) are the starting points. Source repositories are listed by the guide and pinned in [revisions.toml](revisions.toml).
 
 ## Build your own application
+
+Use `bd-app-design` to develop the design with an agent or `bd-app-build` to implement the agreed functionality.
 
 Run `(cd ../bd-showcase && cargo run --release --locked)` for the [gallery](docs/bd-apps/bd-showcase.md). Press `0` from Overview to compare animated indicators and `c` on any page for sample code. Read the [small downstream program](scripts/downstream.rs) to exercise the six packaged libraries together without a shell. Run `python3 scripts/downstream-test.py` with a populated Cargo cache and Python 3.12+ to verify the packaged crates. This uses a temporary local patch for unpublished versions.
 

@@ -1,7 +1,5 @@
 # Baby Dragon · handoff
 
-Updated 2026-12-31.
-
 ## True now
 
 - The desktop runs on the development workstation (one 3440×1440 screen) from a spare text
@@ -10,6 +8,8 @@ Updated 2026-12-31.
 - `~/bd-dev` updates live programs as whole, restorable sets. A failed build or
   check changes nothing. See [live updates](docs/operations/development-overlay.md).
 - Synweft split into independent bd-chat and bd-vcs; Markdown preview now lives in bd-edit.
+- [bd-skills](docs/bd-intelligence/skills.md) supplies shared task and foundation
+  skills. All repository entry points route through the shared AGENTS.md.
 - [revisions.toml](revisions.toml) records the commit of all 44 sibling
   repositories that belong together.
 - `bdctl` tells people and AIs what is live, what the desktop is doing and how
@@ -18,6 +18,8 @@ Updated 2026-12-31.
 
 ## Broken or untested
 
+- Local bd-skills MCP discovery and retrieval are verified; production AI client
+  configuration and use are not yet verified.
 - No Bluetooth pairing. No screen lock until `swaylock` is installed, and it is opt-in.
 - `bdctl` is proven in nested sessions, not yet on the real console.
 - One monitor only. Hotplug, suspend and resume are untested.

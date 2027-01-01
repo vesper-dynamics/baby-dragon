@@ -16,7 +16,7 @@ The design is organized into subject areas. Each area describes its purpose, rel
 | [bd-desktop](bd-desktop/overview.md) | The native desktop, shell, HUD, compositor, display, window and session behavior. |
 | [bd-gui](bd-gui/overview.md) | Shared graphical framework, reusable components, rendering and native visual foundations. |
 | [bd-terminal](bd-terminal/overview.md) | Shared terminal framework, terminal application presentation, input and command-line interface design. |
-| [bd-intelligence](bd-intelligence/overview.md) | Attention, continuous context management, collaboration and storage, Praxis, agents, models and local capability integration. |
+| [bd-intelligence](bd-intelligence/overview.md) | Attention, continuous context management, collaboration and storage, Praxis, agents, models, skills and local capability integration. |
 | [bd-activity-management](bd-activity-management/overview.md) | Activity-centered workflows and spaces, including ordinary workspaces, isolated, disposable and protected environments. |
 | [bd-connect](bd-connect/overview.md) | Integration with phones, devices, peripherals, external services and the surrounding environment. |
 | [bd-apps](bd-apps/overview.md) | Individual application designs, their focused work surfaces, domain behavior and relationships with the rest of the environment. |

@@ -25,6 +25,7 @@ Baby Dragon is a modular, AI-native Linux desktop and application environment, i
 | [Collaboration](bd-intelligence/bd-collaboration.md) | Active revolving windows, selective merging, persistent activity and knowledge |
 | [Praxis](bd-intelligence/praxis.md) | Objectives, task state, operations and verification |
 | [Agents and models](bd-intelligence/agents-and-models.md) | Reasoning, worker coordination and model transport |
+| [bd-skills](bd-intelligence/skills.md) | Local discovery and retrieval of reusable task and foundation skills |
 | [Local AI integration](bd-intelligence/local-ai-integration.md) | bd-bridge, bdctl, bd-mcp and authorized native capability access |
 | bd-editor | Shared document state, anchors, revisions and editing semantics |
 

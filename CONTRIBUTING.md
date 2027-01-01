@@ -4,25 +4,18 @@ Keep sibling directories under a common parent. The outer directory is a contain
 
 ## Work with an agent
 
-The [AI-led development approach](README.md#designed-for-ai-led-development) applies across the project family. Give the agent a behavior to change, a concrete success condition, and the scope it may edit. Find the relevant document with `./scripts/guide --find TERM` and read the owning repository's `AGENTS.md` and `HANDOFF.md`.
+The [development philosophy](docs/development-philosophy.md) applies across the
+project family. [bd-skills](docs/bd-intelligence/skills.md) supplies the shared
+working practices and task workflows. Ask for the appropriate task skill, then
+describe the behavior to build or change. The [agent entry point](AGENTS.md)
+explains discovery and local access.
 
-Reproduce the behavior with a focused check, then read the public interface and its callers. Keep edits in the owning crate and exercise a real consumer when a shared contract changes. Record the commands and observed results so the person reviewing the change or the next agent can reproduce them.
+## Interface review
 
-## Review how it feels, not just how it builds
-
-Read the [UX direction](docs/bd-ux/overview.md) and
-[interface review standard](docs/operations/style.md#interface-verification)
-before changing a visible behavior. Use the same bd-theme roles, bd-gui
-components and familiar input conventions across apps. Controls must open
-their related surfaces in place; do not hide unrelated navigation or consume
-the user's drag region. Exercise a real populated window as well as the
-empty state, and record actual keyboard/pointer behavior. Keep optional glass
-and compositor-dependent enhancements separate from the solid baseline.
-
-After review, capture the owning app on a disposable nested display with
-synthetic data, commit its screenshot, then refresh the main
-[gallery](docs/operations/screenshots.md). Never capture the host display, actual
-documents or personal media.
+The [UX direction](docs/bd-ux/overview.md) describes the shared experience;
+[interface verification](docs/operations/style.md#interface-verification)
+provides concrete review context. For screenshot updates, see the
+[gallery guide](docs/operations/screenshots.md).
 
 ## Narrow checkout
 
@@ -46,4 +39,4 @@ The integration check verifies document routes, project metadata, dependency ord
 ./scripts/guide --revisions
 ```
 
-See [working rules](AGENTS.md), [style](docs/operations/style.md) and [repository boundaries](docs/architecture.md). When coordinating a change, land dependencies first, verify callers and update the checkpoint last. A changed revision is a review signal. Do not reset local work to make it disappear.
+See [working guidance](AGENTS.md) and [repository boundaries](docs/architecture.md). A revision mismatch identifies work that differs from the recorded integration checkpoint.

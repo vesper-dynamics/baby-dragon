@@ -1,5 +1,8 @@
 # Writing software others can change
 
+[bd-skills](../bd-intelligence/skills.md) provides the shared engineering, UX and
+testing foundations. These review examples complement that guidance.
+
 Start a module with a short statement of responsibility. A reader should know what it accepts, what it returns and which effects belong elsewhere. Keep public Rustdoc close to the interface. State units, ownership, bounds, error behavior and a minimal example where useful.
 
 Give names to the values a reviewer would otherwise have to infer. Separate validation, work and commit with blank lines. Use comments to explain why order matters, why data is excluded or what would break if a guard disappeared. Delete commentary that simply narrates the next line. Keep transformations readable before formatting.
