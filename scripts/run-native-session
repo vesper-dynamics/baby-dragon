@@ -91,14 +91,10 @@ fi
 [ -x "$desktop" ] && [ -x "$compositor" ] && [ -x "$bus" ] || {
     echo "Build or install the Baby Dragon session first." >&2; exit 2;
 }
-# Prefer Baby Dragon's native terminal; Foot remains a dependable recovery tool.
-if command -v bd-ember >/dev/null; then
-    terminal=bd-ember
-elif command -v foot >/dev/null; then
-    terminal=foot
-else
-    echo "Install Ember or Foot before starting the session." >&2; exit 2
-fi
+# The shell opens the terminal chosen in Settings, and falls back to one of these.
+command -v bd-ember >/dev/null || command -v foot >/dev/null || {
+    echo "Install Ember or Foot before starting the session." >&2; exit 2;
+}
 # Many ordinary apps, VLC included, still need X11 to show a window.
 if [ "$xwayland" = on ] || { [ -z "$xwayland" ] && command -v Xwayland >/dev/null; }; then
     set -- "$@" --xwayland on
@@ -114,6 +110,7 @@ exec "$bus" ${bridge:+"$bridge" session --} "$compositor" --drm "$@" \
     --shell-arg --panel --shell-arg --panel-default-reserve --shell-arg --live-tasks \
     --shell-arg --background --shell-arg --notifications --shell-arg --tray \
     --shell-arg --panel-default-edge --shell-arg bottom --shell-arg --system-status --shell-arg --media-controls \
-    --shell-arg --terminal-program --shell-arg "$terminal" \
+    --shell-arg --terminal-program --shell-arg "$desktop" --shell-arg --terminal-arg --shell-arg --run-terminal \
     --launcher-program "$desktop" --launcher-arg --launcher \
-    --launcher-arg --terminal-program --launcher-arg "$terminal" --terminal-program "$terminal"
+    --launcher-arg --terminal-program --launcher-arg "$desktop" --launcher-arg --terminal-arg --launcher-arg --run-terminal \
+    --terminal-program "$desktop" --terminal-arg --run-terminal
