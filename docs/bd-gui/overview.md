@@ -8,6 +8,7 @@
 - Automatic semantic appearance inheritance from `bd-theme` (`start_theme_sync` inherits `Theme::PRODUCT_DEFAULT` when no saved user preference exists, with `start_theme_sync_with_preview` reserved for preview surfaces): fifteen desktop palettes (Dragon, Dark, Light, Vesper, Obsidian, Dawn, Aurora, Ember, Matrix, Ocean, Forest, Rose, Solar, Arctic and Midnight), stable role IDs, scaled typography, labels, focus and contrast cues. Explicitly saved settings and appearance bundles are shared live across participating open apps; no file is written merely by starting an app.
 - Shared typed action/command registry, keyboard traversal, shortcuts and availability; menus and callbacks produce intent, and hosts recheck actual authority.
 - Virtualized lists and trees, scrollbars, split panes, menus, dialogs, typed drag proposals, draft settings, modal focus isolation and restoration.
+- Continuous work surfaces animate the arrangement of persistent content and contextual regions using shared motion. The initial surface supports a collapsible leading or trailing side region with a stable edge toggle; the graphical showcase demonstrates this behavior.
 - Native text fields, Unicode selection, caret, clipboard, UTF-16 composition, and bd-editor-backed multiline document fields for bd-edit and bd-chat. Document widgets do not perform file I/O.
 - Keyboard/accessibility semantics: focus stops, accessible text runs and modal titles. Real screen-reader, mixed-direction and physical IME behavior remains an acceptance test.
 
