@@ -1,6 +1,6 @@
 # Generated with scripts/package-arch. Build only; makepkg does not install.
 pkgbase=baby-dragon
-pkgname=(baby-dragon-session bd-compositor bd-desktop weft synweft spool bd-player bd-mp3diags bd-files bd-ember bd-monitor bd-fetch bd-viewer bd-settings bd-notes bd-edit bd-video bd-convert)
+pkgname=(baby-dragon-session bd-compositor bd-desktop weft bd-chat bd-vcs spool bd-player bd-mp3diags bd-files bd-ember bd-monitor bd-fetch bd-viewer bd-settings bd-edit bd-video bd-convert)
 pkgver=@VERSION@
 pkgrel=8
 pkgdesc='Baby Dragon native Linux desktop and independent Rust applications'
@@ -17,7 +17,7 @@ sha256sums=('@SHA256@')
 options=('!buildflags' '!lto' '!debug')
 
 # All local sibling dependencies and lockfiles are in the verified archive.
-_build_repos=(bd-compositor bd-desktop weft synweft spool bd-player bd-mp3diags bd-files bd-ember bd-monitor bd-fetch bd-viewer bd-settings bd-notes bd-edit bd-video bd-convert)
+_build_repos=(bd-compositor bd-desktop weft bd-chat bd-vcs spool bd-player bd-mp3diags bd-files bd-ember bd-monitor bd-fetch bd-viewer bd-settings bd-edit bd-video bd-convert)
 _gui_depends=('glibc' 'gcc-libs' 'libxcb' 'libxkbcommon' 'libxkbcommon-x11' 'wayland'
               'fontconfig' 'freetype2' 'vulkan-icd-loader' 'vulkan-driver' 'ttf-font' 'hicolor-icon-theme')
 prepare() {
@@ -58,7 +58,7 @@ check() {
             *) commands+=("$repo");;
         esac
         case "$repo" in
-            bd-desktop|weft|synweft|bd-player|bd-mp3diags|bd-files|bd-ember|bd-monitor|bd-viewer|bd-settings|bd-notes|bd-edit|bd-video|bd-convert)
+            bd-desktop|weft|bd-chat|bd-vcs|bd-player|bd-mp3diags|bd-files|bd-ember|bd-monitor|bd-viewer|bd-settings|bd-edit|bd-video|bd-convert)
                 for file in "$srcdir/source/$repo/assets/"*.desktop; do
                     desktop-file-validate "$file"
                 done;;
@@ -139,10 +139,15 @@ package_weft() {
     depends=('glibc' 'gcc-libs' 'hicolor-icon-theme')
     _stage_app weft org.babydragon.weft weft
 }
-package_synweft() {
-    pkgdesc='Native collaborative editor'
+package_bd-chat() {
+    pkgdesc='Native conversation and collaboration'
     depends=("${_gui_depends[@]}")
-    _stage_app synweft org.babydragon.synweft synweft
+    _stage_app bd-chat org.babydragon.chat bd-chat
+}
+package_bd-vcs() {
+    pkgdesc='Native graphical version control'
+    depends=("${_gui_depends[@]}")
+    _stage_app bd-vcs org.babydragon.vcs bd-vcs
 }
 package_spool() {
     pkgdesc='Terminal Git interface with inline diffs'
@@ -201,11 +206,6 @@ package_bd-settings() {
         install -Dm644 "$srcdir/source/bd-settings/assets/bundles/vesper-dusk/$bundle" \
             "$pkgdir/usr/share/baby-dragon/bundles/vesper-dusk/$bundle"
     done
-}
-package_bd-notes() {
-    pkgdesc='Native plain-folder Markdown notebook'
-    depends=("${_gui_depends[@]}")
-    _stage_app bd-notes org.babydragon.notes bd-notes
 }
 
 package_bd-edit() {

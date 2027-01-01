@@ -78,12 +78,12 @@ def fixture():
     pictures = tmp / "Pictures"
     subprocess.run([root / "bd-viewer/scripts/fixture", pictures], check=True)
     shutil.copyfile(wallpaper, pictures / "Vesper Dusk.png")
-    notebook = tmp / "Notebook"
-    (notebook / "Projects").mkdir(parents=True)
-    overview = notebook / "01-Overview.md"
-    overview.write_text("# Baby Dragon Notebook\n\nA quiet workspace for everyday tasks.\n\n## Next steps\n- Review the design\n- Test the interface\n- Keep the content first\n\n#desktop #rust\n[[Projects/Design]]\n")
-    (notebook / "Projects/Design.md").write_text("# Design\nSee [[01-Overview]].\n")
-    (notebook / "Release.md").write_text("# Release notes\nA synthetic example.\n")
+    # Use an actual synthetic Git repository for the native version-control window.
+    subprocess.run(["git", "init", "-q", str(project)], check=True)
+    subprocess.run(["git", "-C", str(project), "add", "."], check=True)
+    subprocess.run(["git", "-C", str(project), "-c", "user.name=Fixture", "-c", "user.email=fixture@example.invalid", "commit", "-qm", "Initial files"], check=True)
+    with (project / "README.md").open("a") as file:
+        file.write("\nReview repository changes.\n")
     video_dir = Path(tempfile.mkdtemp(prefix="bd-video-smoke.", dir="/tmp"))
     clip = video_dir / "Vesper Dusk.mp4"
     subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-i", wallpaper, "-vf",
@@ -94,8 +94,8 @@ def fixture():
         ("bd-files", [files]), ("bd-edit", ["--split", project, project / "README.md", project / "src/main.rs"]),
         ("bd-player", [music]), ("bd-video", ["--private-fixture", clip]),
         ("bd-convert", [converter]), ("bd-monitor", ["--fixture", monitor]),
-        ("bd-viewer", [pictures / "Vesper Dusk.png"]), ("bd-notes", [notebook]),
-        ("bd-settings", ["--fixture", "appearance"]), ("synweft", ["--file", overview]),
+        ("bd-viewer", [pictures / "Vesper Dusk.png"]),
+        ("bd-settings", ["--fixture", "appearance"]), ("bd-chat", []), ("bd-vcs", [project]),
         ("bd-mp3diags", [diagnostics]),
     ]
 

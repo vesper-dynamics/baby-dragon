@@ -10,7 +10,7 @@ bounded projection is not the durable state.
 
 Distinguish foreign scope, missing coverage and an unknown reference. The
 host supplies authorization and trusted snapshot storage; the editor owns
-anchors. Check the [Synweft consumer](synweft.md) after contract changes.
+anchors. Check the [bd-chat consumer](bd-chat.md) after contract changes.
 
 The separate [activity book](../../bd-collaboration/src/book.rs) stores typed,
 compact local observations, not authored messages/decisions. Default 30-day

@@ -22,7 +22,7 @@ in the `vesper-setup` checkout after building selected siblings:
 work=$(mktemp -d)
 mkdir "$work/prefix"
 ./target/debug/vesper-setup plan --source "$(realpath ..)" \
-  --prefix "$work/prefix" --profile debug --apps bd-files,bd-notes
+  --prefix "$work/prefix" --profile debug --apps bd-files,bd-edit
 ```
 
 This previews a selection into a disposable prefix, not the real home.

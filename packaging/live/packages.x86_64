@@ -77,7 +77,8 @@ baby-dragon-session
 bd-compositor
 bd-desktop
 weft
-synweft
+bd-chat
+bd-vcs
 spool
 bd-player
 bd-video
@@ -90,5 +91,4 @@ bd-monitor
 bd-fetch
 bd-viewer
 bd-settings
-bd-notes
 bd-edit

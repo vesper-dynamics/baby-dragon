@@ -15,7 +15,7 @@ HOME = Path(__file__).resolve().parents[1]
 ROOT = HOME.parent
 PACKAGING = HOME / "packaging/arch"
 RELEASE_APPS = ("bd-player", "bd-mp3diags", "bd-files", "bd-monitor", "bd-fetch")
-INDEPENDENT_APPS = (*RELEASE_APPS, "bd-settings", "bd-edit", "bd-ember", "bd-video", "bd-convert", "bd-notes", "bd-viewer")
+INDEPENDENT_APPS = (*RELEASE_APPS, "bd-settings", "bd-edit", "bd-ember", "bd-video", "bd-convert", "bd-chat", "bd-vcs", "bd-viewer")
 SESSION_PACKAGES = ("baby-dragon-session", "bd-compositor", "bd-desktop")
 EXTRA = (
     "LICENSE", "scripts/private-bus", "scripts/run-native-session",

@@ -87,7 +87,8 @@ does not register a session or install anything on the host. Do not add
 | bd-compositor | Nested + DRM/KMS compositor with optional XWayland |
 | bd-desktop | Desktop shell, panel, notifications and launcher |
 | weft | Interactive shell |
-| synweft | Collaborative editor |
+| bd-chat | Native conversation |
+| bd-vcs | Graphical version control |
 | spool | Terminal Git interface |
 | bd-player | Native music player with MPRIS |
 | bd-video | Native local movie player (libmpv) |
@@ -99,7 +100,6 @@ does not register a session or install anything on the host. Do not add
 | bd-fetch | Terminal hardware and system summary (bdfetch) |
 | bd-viewer | Image and PDF viewer (optional Poppler) |
 | bd-settings | Control Center and reviewed service controls |
-| bd-notes | Plain Markdown notebook using the shared editor |
 | bd-ember | Native GPU-rendered terminal emulator |
 
 Each binary and desktop asset is owned by its respective package. Cargo dependency license declarations and available bundled notice texts are included with each app; review upstream notices before public binary redistribution. No install
@@ -176,7 +176,7 @@ If you have installed the complete eighteen-package development set and want to 
 native session before running:
 
 ```sh
-sudo pacman -R baby-dragon-session bd-compositor bd-desktop weft synweft spool bd-player bd-mp3diags bd-files bd-monitor bd-fetch bd-viewer bd-settings bd-notes bd-edit bd-video bd-convert bd-ember
+sudo pacman -R baby-dragon-session bd-compositor bd-desktop weft bd-chat bd-vcs spool bd-player bd-mp3diags bd-files bd-monitor bd-fetch bd-viewer bd-settings bd-edit bd-video bd-convert bd-ember
 ```
 
 Omit any package you did not install or want to keep. This removes only

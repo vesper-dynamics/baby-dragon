@@ -61,11 +61,13 @@ class Guidance(unittest.TestCase):
 
 
 class Guide(unittest.TestCase):
-    def test_synweft_checkout_and_headless_boundaries(self):
-        deps = subprocess.check_output([GUIDE, "--deps", "synweft"], text=True).splitlines()
-        self.assertEqual(set(deps), {
-            "synweft", "bd-editor", "bd-search", "bd-collaboration", "bd-gui", "bd-theme", "bd-git", "bd-ui",
-        })
+    def test_separate_chat_and_vcs_checkout_boundaries(self):
+        chat = set(subprocess.check_output([GUIDE, "--deps", "bd-chat"], text=True).splitlines())
+        vcs = set(subprocess.check_output([GUIDE, "--deps", "bd-vcs"], text=True).splitlines())
+        self.assertTrue({"bd-chat", "bd-collaboration", "bd-gui"} <= chat)
+        self.assertTrue({"bd-vcs", "bd-git", "bd-gui"} <= vcs)
+        self.assertNotIn("bd-vcs", chat)
+        self.assertNotIn("bd-chat", vcs)
         for owner in ("bd-git", "bd-collaboration"):
             self.assertEqual(subprocess.check_output([GUIDE, "--deps", owner], text=True).splitlines(), [owner])
 

@@ -70,7 +70,7 @@ class ArchPackage(unittest.TestCase):
 
     def test_split_staging_owns_only_its_files(self):
         packages = ("baby-dragon-session", "bd-compositor", "bd-desktop", "weft",
-                    "synweft", "spool", "bd-player", "bd-mp3diags", "bd-files", "bd-monitor", "bd-viewer", "bd-settings", "bd-notes", "bd-edit", "bd-video", "bd-convert", "bd-ember", "bd-fetch")
+                    "bd-chat", "bd-vcs", "spool", "bd-player", "bd-mp3diags", "bd-files", "bd-monitor", "bd-viewer", "bd-settings", "bd-edit", "bd-video", "bd-convert", "bd-ember", "bd-fetch")
         with tempfile.TemporaryDirectory() as tmp:
             directory = Path(tmp)
             source = directory / "source"

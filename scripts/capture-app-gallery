@@ -3,7 +3,7 @@
 set -euo pipefail
 root=$(cd "$(dirname "$0")/.." && pwd)
 if [[ "${1:-}" != --isolated ]]; then
-    apps=(bd-files bd-edit bd-player bd-video bd-convert bd-monitor bd-viewer bd-notes bd-settings synweft bd-mp3diags)
+    apps=(bd-files bd-edit bd-player bd-video bd-convert bd-monitor bd-viewer bd-settings bd-chat bd-vcs bd-mp3diags)
     for app in "${apps[@]}"; do
         (cd "$root/../$app" && cargo build --locked --bin "$app")
     done

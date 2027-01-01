@@ -164,7 +164,7 @@ with tempfile.TemporaryDirectory(prefix="bd-session-smoke.") as directory:
         session=start("second")
         address,cookie,comp,status=ready(session)
         assert status["apps"]==[] and status["restore_candidates"]==["bd-files"]
-        assert not query(address,cookie,"restore",app="synweft")["ok"]
+        assert not query(address,cookie,"restore",app="bd-chat")["ok"]
         assert query(address,cookie,"restore",app="bd-files")["ok"]
         until(lambda:windows(session,1))
         status=query(address,cookie,"status")

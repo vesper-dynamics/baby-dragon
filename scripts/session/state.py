@@ -6,8 +6,8 @@ from pathlib import Path
 import secrets
 import stat
 
-APPS = frozenset(("bd-files", "bd-monitor", "bd-viewer", "bd-settings", "bd-notes", "bd-edit",
-                  "bd-player", "bd-video", "bd-convert", "bd-mp3diags", "synweft"))
+APPS = frozenset(("bd-files", "bd-monitor", "bd-viewer", "bd-settings", "bd-edit",
+                  "bd-player", "bd-video", "bd-convert", "bd-mp3diags", "bd-chat", "bd-vcs"))
 LIMIT = 8192
 FLAGS = os.O_NOFOLLOW | os.O_NONBLOCK | os.O_CLOEXEC
 

@@ -11,7 +11,8 @@ ROOT = Path(__file__).resolve().parents[2]
 APPS = {
     "bd-desktop": "org.babydragon.launcher.window",
     "weft": "org.babydragon.weft",
-    "synweft": "org.babydragon.synweft",
+    "bd-chat": "org.babydragon.chat",
+    "bd-vcs": "org.babydragon.vcs",
     "bd-player": "org.babydragon.player",
     "bd-video": "org.babydragon.video",
     "bd-convert": "org.babydragon.convert",
@@ -21,7 +22,6 @@ APPS = {
     "bd-monitor": "org.babydragon.monitor",
     "bd-viewer": "org.babydragon.viewer",
     "bd-settings": "org.babydragon.settings",
-    "bd-notes": "org.babydragon.notes",
     "bd-edit": "org.babydragon.edit",
 }
 

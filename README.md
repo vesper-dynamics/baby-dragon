@@ -119,7 +119,7 @@ Folder-first file management with built-in archives.
 <td width="50%" valign="top">
 <a href="https://github.com/vesper-dynamics/bd-edit"><img src="assets/screenshots/bd-edit.png" width="420" alt="Vesper Edit running with example data"></a><br>
 <strong><a href="https://github.com/vesper-dynamics/bd-edit">Vesper Edit</a></strong><br>
-Native text and source editing.
+Native text, code and Markdown editing.
 </td>
 <td width="50%" valign="top">
 <a href="https://github.com/vesper-dynamics/bd-player"><img src="assets/screenshots/bd-player.png" width="420" alt="Baby Dragon Player running with example data"></a><br>
@@ -141,26 +141,26 @@ Picture-first local video with controls that disappear while watching.
 </tr>
 <tr>
 <td width="50%" valign="top">
-<a href="https://github.com/vesper-dynamics/synweft"><img src="assets/screenshots/synweft.png" width="420" alt="Synweft running with example data"></a><br>
-<strong><a href="https://github.com/vesper-dynamics/synweft">Synweft</a></strong><br>
-A native workspace for human–AI collaboration.
+<a href="https://github.com/vesper-dynamics/bd-chat"><img src="assets/screenshots/bd-chat.png" width="420" alt="Baby Dragon Chat running with example data"></a><br>
+<strong><a href="https://github.com/vesper-dynamics/bd-chat">Baby Dragon Chat</a></strong><br>
+Native conversation and collaboration.
 </td>
+<td width="50%" valign="top">
+<a href="https://github.com/vesper-dynamics/bd-vcs"><img src="assets/screenshots/bd-vcs.png" width="420" alt="Baby Dragon Version Control running with example data"></a><br>
+<strong><a href="https://github.com/vesper-dynamics/bd-vcs">Baby Dragon Version Control</a></strong><br>
+Graphical Git inspection and diffs.
+</td>
+</tr>
+<tr>
 <td width="50%" valign="top">
 <a href="https://github.com/vesper-dynamics/bd-monitor"><img src="assets/screenshots/bd-monitor.png" width="420" alt="Baby Dragon Monitor running with example data"></a><br>
 <strong><a href="https://github.com/vesper-dynamics/bd-monitor">Baby Dragon Monitor</a></strong><br>
 CPU, memory, GPU and process inspection.
 </td>
-</tr>
-<tr>
 <td width="50%" valign="top">
 <a href="https://github.com/vesper-dynamics/bd-viewer"><img src="assets/screenshots/bd-viewer.png" width="420" alt="Image &amp; PDF Viewer running with example data"></a><br>
 <strong><a href="https://github.com/vesper-dynamics/bd-viewer">Image &amp; PDF Viewer</a></strong><br>
 Browse local images and PDF documents.
-</td>
-<td width="50%" valign="top">
-<a href="https://github.com/vesper-dynamics/bd-notes"><img src="assets/screenshots/bd-notes.png" width="420" alt="Baby Dragon Notes running with example data"></a><br>
-<strong><a href="https://github.com/vesper-dynamics/bd-notes">Baby Dragon Notes</a></strong><br>
-Plain Markdown, searchable folders and backlinks.
 </td>
 </tr>
 <tr>
@@ -283,7 +283,7 @@ Close that window to exit. For the complete staged app suite, read
 | [Vesper Linux live image profile](docs/live-image.md) | Experimental Archiso staging and VM-first boot plan; image build/boot not yet verified. |
 | [Release-ready archives](docs/release-packages.md) | Independent five-app PKGBUILDs, checksummed development tarballs; no automatic release. |
 | [Arch split packages](docs/arch-packages.md) | Build versioned packages for the native desktop and fourteen standalone apps from pinned commits; no installation required. |
-| [Weft](https://github.com/vesper-dynamics/weft) · [Synweft](https://github.com/vesper-dynamics/synweft) | Standalone shell and collaborative editor. |
+| [Weft](https://github.com/vesper-dynamics/weft) · [Chat](https://github.com/vesper-dynamics/bd-chat) | Standalone shell and native conversation. |
 | [Baby Dragon Player](https://github.com/vesper-dynamics/bd-player) · [MP3 Diags](https://github.com/vesper-dynamics/bd-mp3diags) | Standalone native music tools, with MPRIS in the player. |
 | [Baby Dragon Video](https://github.com/vesper-dynamics/bd-video) | Native local movie playback, timeline, audio tracks and subtitles. |
 | [Baby Dragon Convert](https://github.com/vesper-dynamics/bd-convert) | Local audio conversion, LAME V0, reviewed outputs and cover/tag preservation. |
@@ -300,15 +300,13 @@ Existing player and MP3 Diags mascot artwork stays unchanged. See [visual identi
 | Build | Start here | Running example |
 | --- | --- | --- |
 | Terminal application | [`bd-ui` framework guide](https://github.com/vesper-dynamics/bd-ui/blob/main/docs/framework.md) for Ratatui layouts, widgets, typed input, and incremental rendering. [`bd-terminal`](https://github.com/vesper-dynamics/bd-terminal) handles terminal I/O and screen lifecycle. | [Spool](https://github.com/vesper-dynamics/spool) for Git and inline diffs. [bd-showcase](https://github.com/vesper-dynamics/bd-showcase) for reusable widgets. |
-| Native graphical application | [`bd-gui` framework guide](https://github.com/vesper-dynamics/bd-gui#build-a-native-application) for GPUI window setup, labeled controls, panel layout, and semantic colors. The application owns focus, actions, and transitions. | [Synweft](https://github.com/vesper-dynamics/synweft) for editor, conversation, and Git views. |
+| Native graphical application | [`bd-gui` framework guide](https://github.com/vesper-dynamics/bd-gui#build-a-native-application) for GPUI window setup, labeled controls, panel layout, and semantic colors. The application owns focus, actions, and transitions. | [bd-edit](https://github.com/vesper-dynamics/bd-edit) for native document editing. |
 
-Both frameworks use the visual roles in [`bd-theme`](https://github.com/vesper-dynamics/bd-theme). Native windows share Material Symbols Rounded, shape and density tokens, accessible focus, and header/menu primitives in bd-gui. Follow the [UX contract](docs/ux-design-direction.md#11-one-product-wide-design-system) and [review standard](docs/style.md) before adding app-specific controls. Keep editing, Git, and collaboration logic in their domain crates so a terminal and a graphical app can use the same operations. Spool and Synweft both use [`bd-git`](https://github.com/vesper-dynamics/bd-git) for Git and in-place diffs.
+Both frameworks use the visual roles in [`bd-theme`](https://github.com/vesper-dynamics/bd-theme). Native windows share Material Symbols Rounded, shape and density tokens, accessible focus, and header/menu primitives in bd-gui. Follow the [UX contract](docs/ux-design-direction.md#11-one-product-wide-design-system) and [review standard](docs/style.md) before adding app-specific controls. Keep editing, Git, and collaboration logic in their domain crates so a terminal and a graphical app can use the same operations. Spool and bd-vcs both use [`bd-git`](https://github.com/vesper-dynamics/bd-git) for Git and in-place diffs.
 
-## Try Synweft
+## Try the independent work surfaces
 
-Run `(cd ../synweft && cargo run --locked)` on a Linux desktop to try [First light](https://github.com/vesper-dynamics/synweft). A local space holds project folders and tabs. Each draft keeps its own conversation. Ctrl+2 expands the sidebar discussion and F11 focuses the editor. Select a passage, press Ctrl+L and post a local note. After editing above it, click its reference. Add `-- --project . --file README.md --repo .` to open a local draft and read Git status once. Ctrl+S saves a new copy. The [interaction guide](https://github.com/vesper-dynamics/synweft/blob/main/docs/interface.md) shows the running application.
-
-Use `./scripts/guide --deps synweft` for the checkout list. Read [the workspace decision](docs/decisions/0003-synweft.md) for ownership and [the task route](topics/synweft.md) to trace a review through the libraries.
+Open bd-chat for conversation, bd-edit for text and Markdown, or bd-vcs for repository inspection. Use `./scripts/guide --deps NAME` for the required sibling checkouts.
 
 ## Find one place to start
 
@@ -329,7 +327,8 @@ For a change spanning applications, read one workflow. [Shell submission](topics
 
 | Repository | Responsibility | Start here |
 | --- | --- | --- |
-| [Synweft](https://github.com/vesper-dynamics/synweft) | Edit a local draft, discuss a passage and review an example change. | [src/workspace.rs](https://github.com/vesper-dynamics/synweft/blob/main/src/workspace.rs) |
+| [bd-chat](https://github.com/vesper-dynamics/bd-chat) | Native conversation and activity. | [README](https://github.com/vesper-dynamics/bd-chat) |
+| [bd-vcs](https://github.com/vesper-dynamics/bd-vcs) | Native Git inspection and diff navigation. | [README](https://github.com/vesper-dynamics/bd-vcs) |
 | [Spool](https://github.com/vesper-dynamics/spool) | Navigate Git files, branches, commits and in-place inline diffs in the terminal. | [src/app.rs](https://github.com/vesper-dynamics/spool/blob/main/src/app.rs) |
 | [bd-collaboration](https://github.com/vesper-dynamics/bd-collaboration) | Keep attributed messages, review decisions and transferable revolving context. | [src/lib.rs](https://github.com/vesper-dynamics/bd-collaboration/blob/main/src/lib.rs) |
 | [bd-git](https://github.com/vesper-dynamics/bd-git) | Inspect an explicit Git worktree through gix. | [src/lib.rs](https://github.com/vesper-dynamics/bd-git/blob/main/src/lib.rs) |
@@ -352,7 +351,6 @@ For a change spanning applications, read one workflow. [Shell submission](topics
 | [bd-video](https://github.com/vesper-dynamics/bd-video) | Local video playback, subtitles, tracks and explicit file selection. | [src/lib.rs](https://github.com/vesper-dynamics/bd-video/blob/main/src/lib.rs) |
 | [bd-viewer](https://github.com/vesper-dynamics/bd-viewer) | Local images, PDF pages, fit/zoom/pan, EXIF and explicitly captured screenshots. | [src/lib.rs](https://github.com/vesper-dynamics/bd-viewer/blob/main/src/lib.rs) |
 | [bd-settings](https://github.com/vesper-dynamics/bd-settings) | Control Center with shared appearance and reviewed service controls. | [src/lib.rs](https://github.com/vesper-dynamics/bd-settings/blob/main/src/lib.rs) |
-| [bd-notes](https://github.com/vesper-dynamics/bd-notes) | Plain-folder Markdown notes, shared editor, search, tags and backlinks. | [src/lib.rs](https://github.com/vesper-dynamics/bd-notes/blob/main/src/lib.rs) |
 | [bd-portal](https://github.com/vesper-dynamics/bd-portal) | Private XDG Desktop Portal Settings and native file chooser backend. | [src/lib.rs](https://github.com/vesper-dynamics/bd-portal/blob/main/src/lib.rs) |
 | [bd-polkit](https://github.com/vesper-dynamics/bd-polkit) | Native Polkit prompt and mock authority protocol fixture, with no production authorization. | [src/lib.rs](https://github.com/vesper-dynamics/bd-polkit/blob/main/src/lib.rs) |
 | [bd-lock](https://github.com/vesper-dynamics/bd-lock) | Development-only session-lock protocol probe; no real authentication or live lock. | [src/main.rs](https://github.com/vesper-dynamics/bd-lock/blob/main/src/main.rs) |

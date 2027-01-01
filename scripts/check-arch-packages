@@ -12,7 +12,8 @@ EXPECTED = {
     "bd-desktop": ("bd-desktop",),
     "bd-ember": ("bd-ember",),
     "weft": ("weft",),
-    "synweft": ("synweft",),
+    "bd-chat": ("bd-chat",),
+    "bd-vcs": ("bd-vcs",),
     "spool": ("spool",),
     "bd-player": ("bd-player",),
     "bd-video": ("bd-video",),
@@ -23,26 +24,25 @@ EXPECTED = {
     "bd-fetch": ("bdfetch",),
     "bd-viewer": ("bd-viewer",),
     "bd-settings": ("bd-settings",),
-    "bd-notes": ("bd-notes",),
     "bd-edit": ("bd-edit",),
 }
 DESKTOPS = {
     "bd-ember": "org.babydragon.ember",
     "bd-desktop": "org.babydragon.launcher.window", "weft": "org.babydragon.weft",
-    "synweft": "org.babydragon.synweft", "bd-player": "org.babydragon.player", "bd-video": "org.babydragon.video", "bd-convert": "org.babydragon.convert",
+    "bd-chat": "org.babydragon.chat", "bd-vcs": "org.babydragon.vcs", "bd-player": "org.babydragon.player", "bd-video": "org.babydragon.video", "bd-convert": "org.babydragon.convert",
     "bd-mp3diags": "org.babydragon.mp3diags",
     "bd-files": "org.babydragon.files", "bd-monitor": "org.babydragon.monitor",
     "bd-viewer": "org.babydragon.viewer", "bd-settings": "org.babydragon.settings",
-    "bd-notes": "org.babydragon.notes", "bd-edit": "org.babydragon.edit",
+    "bd-edit": "org.babydragon.edit",
 }
 RELEASE_APPS = {"bd-player", "bd-mp3diags", "bd-files", "bd-monitor", "bd-fetch"}
-INDEPENDENT_APPS = RELEASE_APPS | {"bd-settings", "bd-edit", "bd-ember", "bd-video", "bd-convert", "bd-notes", "bd-viewer"}
+INDEPENDENT_APPS = RELEASE_APPS | {"bd-settings", "bd-edit", "bd-ember", "bd-video", "bd-convert", "bd-chat", "bd-vcs", "bd-viewer"}
 SESSION_PACKAGES = {"baby-dragon-session", "bd-compositor", "bd-desktop"}
 PRE_EMBER_GROUP = set(EXPECTED) - {"bd-ember"}
 PRE_CONVERT_GROUP = PRE_EMBER_GROUP - {"bd-convert"}
 PRE_VIDEO_GROUP = PRE_CONVERT_GROUP - {"bd-video"}
 PRE_EDIT_GROUP = PRE_VIDEO_GROUP - {"bd-edit"}
-LEGACY_GROUP = PRE_EDIT_GROUP - {"bd-viewer", "bd-settings", "bd-notes"}
+LEGACY_GROUP = PRE_EDIT_GROUP - {"bd-viewer", "bd-settings"}
 METADATA = {".PKGINFO", ".BUILDINFO", ".MTREE"}
 
 

@@ -22,14 +22,14 @@ class SessionTests(unittest.TestCase):
             state = State(path)
             try:
                 self.assertFalse(path.exists())
-                state.checkpoint({"bd-notes"}, "running")
-                self.assertEqual(inspect(path), ({"bd-notes"}, "running"))
+                state.checkpoint({"bd-chat"}, "running")
+                self.assertEqual(inspect(path), ({"bd-chat"}, "running"))
                 self.assertEqual(path.stat().st_mode & 0o777, 0o600)
                 with self.assertRaises((OSError, ValueError)):
                     State(path)
-                state.checkpoint({"bd-notes", "bd-files"}, "crashed")
+                state.checkpoint({"bd-chat", "bd-files"}, "crashed")
                 payload = json.loads(path.read_text())
-                self.assertEqual(payload["apps"], ["bd-files", "bd-notes"])
+                self.assertEqual(payload["apps"], ["bd-chat", "bd-files"])
                 self.assertNotIn("path", payload)
                 path.write_text(json.dumps({"version":1,"apps":["bd-monitor"],"status":"clean"}))
                 with self.assertRaises(ValueError):
@@ -45,7 +45,7 @@ class SessionTests(unittest.TestCase):
             for invalid in (
                     {"version":1,"apps":["/bin/sh"],"status":"clean"},
                     {"version":1,"apps":["bd-files","bd-files"],"status":"clean"},
-                    {"version":1,"apps":["bd-notes"],"status":"clean","argv":["x"]},
+                    {"version":1,"apps":["bd-chat"],"status":"clean","argv":["x"]},
                     {"version":2,"apps":[],"status":"running"}):
                 with self.assertRaises(ValueError):
                     validate(invalid)
@@ -68,7 +68,7 @@ class SessionTests(unittest.TestCase):
         self.assertEqual(local_app_args("bd-video", ["/movie with spaces.mkv"]), ["/movie with spaces.mkv"])
         self.assertEqual(local_app_args("bd-edit", ["--", "/one.rs", "/second file"]), ["/one.rs", "/second file"])
         for app, args in (("bd-files", ["--anything"]), ("bd-monitor", ["/fixture"]),
-                          ("bd-viewer", ["/fixture", "extra"]), ("bd-video", ["/a.mp4", "/b.mp4"]), ("bd-video", ["--helper"]), ("bd-convert", ["--apply"]), ("bd-convert", ["/x"]*17), ("bd-notes", ["x"]), ("bd-edit", ["--", "--help"]), ("bd-edit", ["/x"]*17)):
+                          ("bd-viewer", ["/fixture", "extra"]), ("bd-video", ["/a.mp4", "/b.mp4"]), ("bd-video", ["--helper"]), ("bd-convert", ["--apply"]), ("bd-convert", ["/x"]*17), ("bd-chat", ["x"]), ("bd-edit", ["--", "--help"]), ("bd-edit", ["/x"]*17)):
             with self.assertRaises(ValueError):
                 local_app_args(app, args)
 

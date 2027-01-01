@@ -2,7 +2,7 @@
 
 ## 0.5.0-dev · First graphical workspace
 
-- Added [Synweft](topics/synweft.md), [bd-gui](topics/bd-gui.md), [bd-git](topics/bd-git.md) and [bd-collaboration](topics/bd-collaboration.md) to discovery and aggregate checks. The first sample links a keyboard-editable draft to an example conversation and explicit review.
+- Added Synweft (retired), [bd-gui](topics/bd-gui.md), [bd-git](topics/bd-git.md) and [bd-collaboration](topics/bd-collaboration.md) to discovery and aggregate checks. The first sample links a keyboard-editable draft to an example conversation and explicit review.
 
 ## 0.5.0-dev · Activity indicators
 

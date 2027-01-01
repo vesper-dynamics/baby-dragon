@@ -30,8 +30,8 @@ import tomllib
 # they always come from one snapshot. Apps can move on their own.
 CORE = ("bd-compositor", "bd-desktop", "bd-settings")
 APPS = ("bd-files", "bd-edit", "bd-ember")
-OPTIONAL = ("bd-player", "bd-video", "bd-notes", "bd-viewer", "bd-convert",
-            "bd-monitor", "bd-mp3diags", "synweft", "spool")
+OPTIONAL = ("bd-player", "bd-video", "bd-chat", "bd-vcs", "bd-viewer", "bd-convert",
+            "bd-monitor", "bd-mp3diags", "spool")
 # Lets local assistants ask about the session. It travels with the core, but a
 # set without it still starts.
 BRIDGE = ("bd-bridge", "bdctl", "bd-mcp")

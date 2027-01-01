@@ -17,7 +17,7 @@ from .state import APPS, State
 
 MAX_CHILDREN = 16
 START_TIMEOUT = 14
-PATH_APPS = {"bd-files", "bd-viewer", "bd-notes", "bd-edit", "bd-video", "bd-convert"}
+PATH_APPS = {"bd-files", "bd-viewer", "bd-vcs", "bd-edit", "bd-video", "bd-convert"}
 
 
 class Child:

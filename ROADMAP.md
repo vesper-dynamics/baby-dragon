@@ -28,7 +28,7 @@ development surfaces, not a claim that every UX proposal works.
 
 ## Synweft
 
-Exercise Wayland title bar controls, physical typing, IMEs, clipboard, accessibility and save dialogs using [the Synweft guide](../synweft/docs/interface.md). Next, preserve the activity through restart and resolve external edits before offering in-place saves. Use the [ownership decision](docs/decisions/0003-synweft.md) to keep collaboration storage, document authority, Git and presentation independently testable. Broader observation, persistent attention indexes and a shared service remain future experiments.
+Build out the independent [chat](topics/bd-chat.md), [editor](topics/bd-edit.md) and [version-control](topics/bd-vcs.md) applications a piece at a time.
 
 ## Stabilize the current applications
 
@@ -67,9 +67,8 @@ testable app before integrating into the desktop.
   bd-editor, bd-gui, bd-search and bd-git. Bounded project tree/search, tabs,
   split panes, explicit atomic save/copy and desktop-specific MIME defaults.
   Next real physical input, source grammars and explicit LSP integration.
-- **bd-notes (initial available):** ordinary Markdown folders, shared **bd-editor** document storage,
-  edit/selection/undo and proposals; the app owns tags, backlinks, fuzzy jump and
-  split Markdown preview. No separate editor engine or mandatory database.
+- **bd-chat:** native conversation and collaboration.
+- **bd-vcs:** native graphical Git inspection and diffs; shares bd-git with spool.
 - **bd-settings (initial available):** shared appearance, reviewed audio/connectivity
   controls and validated native display startup choices. Apps read confirmed settings; the hub validates drafts and
   writes only on explicit apply. Never change host Plasma settings implicitly.

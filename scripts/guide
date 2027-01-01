@@ -15,8 +15,8 @@ SECTIONS = ["True now", "Broken or untested", "Next"]
 PROJECTS = (
     "bd-agent", "bd-cli", "bd-context", "bd-edit", "bd-editor", "bd-fetch", "bd-files", "bd-monitor", "bd-praxis", "bd-process",
     "bd-provider", "bd-search", "bd-showcase", "bd-terminal", "bd-theme", "bd-ui", "weft",
-    "bd-collaboration", "bd-git", "bd-gui", "synweft", "spool", "bd-desktop", "bd-compositor",
-    "bd-viewer", "bd-settings", "bd-notes", "bd-greeter", "bd-lock", "bd-portal", "bd-polkit",
+    "bd-collaboration", "bd-git", "bd-gui", "bd-chat", "bd-vcs", "spool", "bd-desktop", "bd-compositor",
+    "bd-viewer", "bd-settings", "bd-greeter", "bd-lock", "bd-portal", "bd-polkit",
     "vesper-setup", "bd-installer", "bd-video", "bd-convert",
 )
 # These additional independently versioned applications and components are pinned,
@@ -106,7 +106,7 @@ def check():
     """Validate source pointers and local links without fetching anything."""
     for name in TOPICS:
         body = topic(name)
-        for target in re.findall(r"`((?:bd-[a-z]+|weft|synweft|spool)/[a-zA-Z0-9_./-]+)`", body):
+        for target in re.findall(r"`((?:bd-[a-z]+|weft|spool)/[a-zA-Z0-9_./-]+)`", body):
             path = ROOT / target
             if path.resolve() != path or not path.is_file():
                 raise ValueError(f"stale pointer in {name}: {target}")

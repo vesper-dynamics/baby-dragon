@@ -18,9 +18,8 @@ Use `bd-editor/src/document/replica/checkpoint.rs` and `bd-editor/examples/recov
 
 For command completion, `src/engine.rs` consumes Enter while a menu is visible. Only a separate submission reaches the host. Test with `cargo test --locked --test editing` and Weft’s `scripts/editor-test.py`.
 
-For document modes open `bd-editor/src/document/bindings.rs` and run `cargo test --locked --lib bindings` in bd-editor. Hosts apply a command against the same snapshot and keep normal mode local to the document. See `synweft/src/keys.rs` for register and clipboard handling.
+For document modes open `bd-editor/src/document/bindings.rs` and run `cargo test --locked --lib bindings` in bd-editor. Hosts apply a command against the same snapshot and keep normal mode local to the document. See `bd-gui/src/document.rs` for native document integration.
 
 `bd-editor/src/document/session.rs` supplies a bounded multiline native
 editing session over the same indexed document, with UTF-16 range translation,
-temporary preedit and committed undo/redo. bd-notes should use this editor
-foundation; notes own metadata and filesystem policy, not another text engine.
+temporary preedit and committed undo/redo. bd-edit uses this editor foundation for text, source and Markdown.

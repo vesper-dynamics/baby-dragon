@@ -4,7 +4,7 @@
     {
       "repo": "bd-desktop",
       "source": "assets/screenshots/split-apps.png",
-      "commit": "18e9e005ee01ce70972b3d2da07e7c8fff21ea55",
+      "commit": "a82589017104fb0a6e9c549a0d6a7cee0b37f8e9",
       "title": "Baby Dragon desktop",
       "caption": "Actual nested Baby Dragon Split desktop: four quiet regions and the Apps grid with bottom input.",
       "output": "desktop.png",
@@ -18,7 +18,7 @@
     {
       "repo": "bd-desktop",
       "source": "assets/screenshots/split-apps-light.png",
-      "commit": "18e9e005ee01ce70972b3d2da07e7c8fff21ea55",
+      "commit": "a82589017104fb0a6e9c549a0d6a7cee0b37f8e9",
       "title": "Light mode",
       "caption": "The same Split palette in Material Light.",
       "output": "shell-split-apps-light.png",
@@ -32,7 +32,7 @@
     {
       "repo": "bd-desktop",
       "source": "assets/screenshots/split-media.png",
-      "commit": "18e9e005ee01ce70972b3d2da07e7c8fff21ea55",
+      "commit": "a82589017104fb0a6e9c549a0d6a7cee0b37f8e9",
       "title": "Interactive media",
       "caption": "The active media mini appears beside the centred app dock.",
       "output": "shell-split-media.png",
@@ -46,7 +46,7 @@
     {
       "repo": "bd-desktop",
       "source": "assets/screenshots/split-search.png",
-      "commit": "18e9e005ee01ce70972b3d2da07e7c8fff21ea55",
+      "commit": "a82589017104fb0a6e9c549a0d6a7cee0b37f8e9",
       "title": "Search",
       "caption": "The palette shrinks to matching apps above the input.",
       "output": "shell-split-search.png",
@@ -60,7 +60,7 @@
     {
       "repo": "bd-desktop",
       "source": "assets/screenshots/split-notice.png",
-      "commit": "18e9e005ee01ce70972b3d2da07e7c8fff21ea55",
+      "commit": "a82589017104fb0a6e9c549a0d6a7cee0b37f8e9",
       "title": "Information island",
       "caption": "The clock briefly expands for a notification.",
       "output": "shell-split-notice.png",
@@ -74,7 +74,7 @@
     {
       "repo": "bd-desktop",
       "source": "assets/screenshots/split-calendar.png",
-      "commit": "18e9e005ee01ce70972b3d2da07e7c8fff21ea55",
+      "commit": "a82589017104fb0a6e9c549a0d6a7cee0b37f8e9",
       "title": "Calendar",
       "caption": "The calendar opens directly below the information island.",
       "output": "shell-split-calendar.png",
@@ -88,7 +88,7 @@
     {
       "repo": "bd-desktop",
       "source": "assets/screenshots/split-history.png",
-      "commit": "18e9e005ee01ce70972b3d2da07e7c8fff21ea55",
+      "commit": "a82589017104fb0a6e9c549a0d6a7cee0b37f8e9",
       "title": "Notification history",
       "caption": "Notices remain available after the temporary pulse.",
       "output": "shell-split-history.png",
@@ -102,7 +102,7 @@
     {
       "repo": "bd-desktop",
       "source": "assets/screenshots/split-settings.png",
-      "commit": "18e9e005ee01ce70972b3d2da07e7c8fff21ea55",
+      "commit": "a82589017104fb0a6e9c549a0d6a7cee0b37f8e9",
       "title": "Quick settings",
       "caption": "System controls only; unavailable devices stay unavailable.",
       "output": "shell-split-settings.png",
@@ -116,7 +116,7 @@
     {
       "repo": "bd-desktop",
       "source": "assets/screenshots/split-rest.png",
-      "commit": "18e9e005ee01ce70972b3d2da07e7c8fff21ea55",
+      "commit": "a82589017104fb0a6e9c549a0d6a7cee0b37f8e9",
       "title": "At rest",
       "caption": "The four distinct areas leave the desktop clear.",
       "output": "shell-split-rest.png",
@@ -130,12 +130,12 @@
     {
       "repo": "bd-ember",
       "source": "assets/screenshots/main.png",
-      "commit": "72f73d795c7551519d1b3df8bacb230d71e7587c",
+      "commit": "9f43de0afcb62749813ae7b742ea50bea91b2fd2",
       "title": "Ember",
       "caption": "Native GPU-rendered terminal emulator backed by libghostty-vt.",
       "output": "bd-ember.png",
-      "source_sha256": "2ea70db16164cef6ca5e1f38c26cb3af03fa262ada0e3c433fa75f73ec6d979c",
-      "gallery_sha256": "6300141e0791508d8e8984d205b31f2769aead5d9f96959ead979c3b828f4054",
+      "source_sha256": "fe16f47b9a5a8c1864ae27b3285779f9626a8a3d5afc2aafaf40359d5d1a7b10",
+      "gallery_sha256": "90aa842a1ca589f53d7c444f45afc194d0cb1a8ac0dde187d22479846bd52784",
       "dimensions": [
         720,
         430
@@ -144,7 +144,7 @@
     {
       "repo": "bd-files",
       "source": "assets/screenshots/main.png",
-      "commit": "59fb22dd38b58d5f2de59f00f9c548dad51f6c42",
+      "commit": "467148d7692680ab4a86185701f7d2aebe44711f",
       "title": "Baby Dragon Files",
       "caption": "Folder-first file management with built-in archives.",
       "output": "bd-files.png",
@@ -158,9 +158,9 @@
     {
       "repo": "bd-edit",
       "source": "assets/screenshots/main.png",
-      "commit": "0df2a916f50e26841fc449af4bb87ca3327ca377",
+      "commit": "a96b6d4430e7c602aed42f0ebe09b45cdba6b4b9",
       "title": "Vesper Edit",
-      "caption": "Native text and source editing.",
+      "caption": "Native text, code and Markdown editing.",
       "output": "bd-edit.png",
       "source_sha256": "28a84fdbcb16048de866571c0f38cbbfc81a7f9cb55bd26105d77726e0d4851f",
       "gallery_sha256": "dcb86dc5e820cde3030c0a378563e512c5b504018087cfdd20a29288fc088cb1",
@@ -172,7 +172,7 @@
     {
       "repo": "bd-player",
       "source": "assets/screenshots/main.png",
-      "commit": "c37668d7b974963085f7a45f0c0618db224c637f",
+      "commit": "f32649ab9716869354f37815a58c5e718bdb9d86",
       "title": "Baby Dragon Player",
       "caption": "Your music, folders and queues, with contextual search and floating playback islands.",
       "output": "bd-player.png",
@@ -186,7 +186,7 @@
     {
       "repo": "bd-convert",
       "source": "assets/screenshots/main.png",
-      "commit": "541a534605ba147b941e586018d3ac84ae3f4867",
+      "commit": "2fcf3ba4efd1534d567331c6695cfa3d0b887333",
       "title": "Baby Dragon Convert",
       "caption": "Convert albums to LAME MP3 V0 with tags and artwork.",
       "output": "bd-convert.png",
@@ -200,7 +200,7 @@
     {
       "repo": "bd-video",
       "source": "assets/screenshots/main.png",
-      "commit": "b90ad0124ae9e5452159bf7faddbeb2bbd0fa820",
+      "commit": "fa1c60c4997abb95287136d4347dbbda734e1993",
       "title": "Baby Dragon Video",
       "caption": "Picture-first local video with controls that disappear while watching.",
       "output": "bd-video.png",
@@ -212,23 +212,37 @@
       ]
     },
     {
-      "repo": "synweft",
+      "repo": "bd-chat",
       "source": "assets/screenshots/main.png",
-      "commit": "585b2b06679fd0eb90ad38ded16dba1a09b10239",
-      "title": "Synweft",
-      "caption": "A native workspace for human\u2013AI collaboration.",
-      "output": "synweft.png",
-      "source_sha256": "ae28994b2091a4b7ae1afa632c1efb344a674920c28ba9338f6e0cdbbade5b6d",
-      "gallery_sha256": "b3bda16098cc0a85cbea215de90b484a97833473fbe6a5cf390389f2a6b41609",
+      "commit": "736fcf9ba497468fda4f18514a2384c878635119",
+      "title": "Baby Dragon Chat",
+      "caption": "Native conversation and collaboration.",
+      "output": "bd-chat.png",
+      "source_sha256": "ea9b4fc03159c7a061b9ff84297420481ce148873c5e2d3d17a06c5d762fd221",
+      "gallery_sha256": "0cb2c4286943a2846dc3b00266585659fa0b478a4e2697b28c5f3b2b5eb427ad",
       "dimensions": [
         720,
-        450
+        441
+      ]
+    },
+    {
+      "repo": "bd-vcs",
+      "source": "assets/screenshots/main.png",
+      "commit": "c28ab64888baa753488cad8db1d3198f28849aea",
+      "title": "Baby Dragon Version Control",
+      "caption": "Graphical Git inspection and diffs.",
+      "output": "bd-vcs.png",
+      "source_sha256": "3f5d27f9d0cbbd05a95e4eefa78bd20489ad7271e02c0dee3e07f5d3eb0ee322",
+      "gallery_sha256": "938b69341016478dcc3fee251edf72333ec6cf9009032bb17e667f9e434fb210",
+      "dimensions": [
+        720,
+        441
       ]
     },
     {
       "repo": "bd-monitor",
       "source": "assets/screenshots/main.png",
-      "commit": "ba6ecc92e4f239d6f308d8fceb04c1cded41c6ad",
+      "commit": "b760014da2e5d4639f8a8d6890d6ec989845e75e",
       "title": "Baby Dragon Monitor",
       "caption": "CPU, memory, GPU and process inspection.",
       "output": "bd-monitor.png",
@@ -242,7 +256,7 @@
     {
       "repo": "bd-viewer",
       "source": "assets/screenshots/main.png",
-      "commit": "a8bdde97f2696a937bb48c97eace57aff4ce87a5",
+      "commit": "f73ad7734b31fb1b8418c5f82d5e11ce69abba90",
       "title": "Image & PDF Viewer",
       "caption": "Browse local images and PDF documents.",
       "output": "bd-viewer.png",
@@ -254,23 +268,9 @@
       ]
     },
     {
-      "repo": "bd-notes",
-      "source": "assets/screenshots/main.png",
-      "commit": "ae9df146f4c06d880b5dc3405ec74faa8e380d1d",
-      "title": "Baby Dragon Notes",
-      "caption": "Plain Markdown, searchable folders and backlinks.",
-      "output": "bd-notes.png",
-      "source_sha256": "0e751101d56b350e6ebc91ae4dab10cc9fb98ca2319cb7d59d84bdec53e42538",
-      "gallery_sha256": "70399de3d3e9fd020a35c5c44af75e6b9cb03316015542c85663c52e87b8126f",
-      "dimensions": [
-        720,
-        450
-      ]
-    },
-    {
       "repo": "bd-settings",
       "source": "assets/screenshots/main.png",
-      "commit": "59b4bb2bb8aaa77a6c89104ff4597060ccd254f2",
+      "commit": "a693dd3f5feef4d38ce3c828962a2bd28d76d330",
       "title": "Control Center",
       "caption": "Shared appearance and deliberate system controls.",
       "output": "bd-settings.png",
@@ -284,7 +284,7 @@
     {
       "repo": "bd-mp3diags",
       "source": "assets/screenshots/main.png",
-      "commit": "a9dfb590f1f73566a79c2d357da669c24cfac25b",
+      "commit": "3e6803ed3a3017650e96504b24b5e80f9336a1f8",
       "title": "MP3 Diags",
       "caption": "Diagnose MP3 files before explicitly repairing them.",
       "output": "bd-mp3diags.png",
@@ -298,7 +298,7 @@
     {
       "repo": "weft",
       "source": "assets/screenshots/main.png",
-      "commit": "bf2bc6f194ee313c9eba10b09e35498512a49035",
+      "commit": "958c82afc30e0fd0c4279d05a165ffb7784f4cd2",
       "title": "Weft",
       "caption": "A persistent shell with optional collaboration.",
       "output": "weft.png",
@@ -312,7 +312,7 @@
     {
       "repo": "spool",
       "source": "assets/screenshots/main.png",
-      "commit": "04ed14a138d5da8a2bb15598b8e4bdb958bf83cf",
+      "commit": "2105d1d2538488102439822f623d3cc39e1605ca",
       "title": "Spool",
       "caption": "Terminal Git with inline diffs.",
       "output": "spool.png",
@@ -326,7 +326,7 @@
     {
       "repo": "bd-fetch",
       "source": "assets/screenshots/main.png",
-      "commit": "1511fd7ef1b34c18ddac44f04e58abeaaa34dad4",
+      "commit": "dc95f91374ac335a6d1ea5e0bf27bc67e1eadc33",
       "title": "bd-fetch",
       "caption": "Fast Linux hardware and system summaries.",
       "output": "bd-fetch.png",
@@ -340,7 +340,7 @@
     {
       "repo": "bd-process",
       "source": "assets/screenshots/main.png",
-      "commit": "e8e924d42e4e0d3687a0941027359a17e1a8f427",
+      "commit": "be2cc3835fe2094c8f295d85ec83a8decddda720",
       "title": "bd-process",
       "caption": "Live process inspection and structured output.",
       "output": "bd-process.png",
@@ -354,7 +354,7 @@
     {
       "repo": "bd-showcase",
       "source": "assets/screenshots/main.png",
-      "commit": "4ea1a47c3a50b48bc1c3a35e843ce242bc6de6e5",
+      "commit": "7d6dd9c74597405229c613b6098c84054dd6d552",
       "title": "Showcase",
       "caption": "Explore reusable native desktop and terminal controls.",
       "output": "bd-showcase.png",
