@@ -17,6 +17,10 @@ Keep display output, compositor input, app launch, networking, IPC, authenticati
 
 bd-gui should own reusable native chrome, the one shared titlebar and drag behavior, contextual control/island presentation, motion primitives, accessible focus/navigation, and shared visual tokens with bd-theme. App-specific UI consumes those contracts rather than copying controls. The [bd-ux standard](../bd-ux/overview.md) sets the experience, [app designs](../bd-apps/overview.md) set domain needs, and the [local integration](../bd-intelligence/local-ai-integration.md) defines what crosses app boundaries. Keep renderer-neutral pieces reusable by [bd-terminal](../bd-terminal/overview.md) without coupling their I/O. Actual implemented APIs/tests belong in the source repo, not this design note.
 
+## Header menu pattern
+
+Applications with several named menu groups use a reusable expandable header region. The ordinary contextual content and the named groups occupy the same allocated area; neighbouring actions, navigation and window controls retain their positions. The shared component handles expansion, group switching and dismissal, while the application supplies its menu groups, actions and the work surface to which focus returns. Simple anchored menus remain appropriate for applications with fewer controls.
+
 ## Checks
 
 Run `./scripts/check` from bd-gui. The native/headless gallery verifies painting, typing, tab traversal, disabled actions, Unicode preedit and commit, document undo, million-row virtualization, modal focus restoration and typed drop rejection. Private compositor tests exercise real rendering and theme synchronization. Real physical input/drag, external file drops, accessibility and mixed-DPI work still needs testing.
