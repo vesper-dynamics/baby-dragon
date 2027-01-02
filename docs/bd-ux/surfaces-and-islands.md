@@ -31,7 +31,9 @@ The application header combines window chrome, relevant controls and context int
 
 - **Left:** application actions, with an expanding menu for deeper controls where useful.
 - **Middle:** contextual information and navigation, such as the current location, document or active tabs.
-- **Right:** window controls.
+- **Right:** window controls. A few contextual actions may sit immediately before them.
+
+When space runs out the middle yields: it shortens or scrolls while the actions and window controls keep their place.
 
 The header remains minimal, with space for the content rather than redundant labels or additional toolbars. Its visibility follows the activity: some applications keep it present, while immersive surfaces reveal it when needed and let it recede afterwards. Content can also stand on its own without a header.
 
@@ -40,6 +42,21 @@ The header remains minimal, with space for the content rather than redundant lab
 Related actions and information form compact islands around the primary work surface. Each island has a distinct purpose and a natural position in relation to the content and the other controls. Together they create a coherent interface without filling the surface with permanent toolbars or unrelated controls. A control adapts its presentation to the available space and task: a compact volume control and its detailed mixer access the same live state and operations. The control retains its identity and interaction semantics wherever it belongs, whether within an app, island or shell surface.
 
 The composition follows the activity. An island reveals the controls that are useful in the moment, expands when more detail is needed and recedes smoothly when attention returns to the content. The underlying work retains its position and continuity throughout. The compact control and the expanded surface read as one object changing form: its anchor stays fixed, its outline continuously reshapes, and the originating controls remain in reach. Unrelated islands and click targets stay where they were. Motion clarifies this relationship rather than decorating it.
+
+## 1.4 Choosing a surface
+
+Use the lightest surface that serves the moment.
+
+| Surface | When it fits | Work behind it |
+| --- | --- | --- |
+| Menu | Choosing one action or value | Visible; an outside click dismisses and still reaches its target |
+| Popover | Brief detail or a few controls belonging to one trigger | As for a menu |
+| Side region or inspector | Navigation or properties used alongside the work | Visible and usable; the work makes room |
+| Sheet | A longer secondary task that is finished and then put away | Visible and in place |
+| Island | Ongoing activity or live controls worth keeping in reach | Visible and usable |
+| Dialog | A decision that must come before anything else | Visible and in place, but inert |
+
+A context menu opens at the pointer and offers actions for what is under it; each remains available by another route. Opening any of these surfaces leaves the work's position, selection and draft unchanged.
 
 ## 2. Desktop HUD
 
