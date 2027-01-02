@@ -9,6 +9,38 @@ Give names to the values a reviewer would otherwise have to infer. Separate vali
 
 Use stable Rustfmt with each repository's settings. Keep Python and shell scripts readable with named functions, explicit errors and short control flow. Limit a source slice by behavior. A file-size target alone does not make a design understandable.
 
+## Independent versioning
+
+Each application and library has an independent plain semantic version in its
+Cargo manifest. Versions describe compatibility and meaningful release
+checkpoints, not individual commits. Use no suite-wide version bump or
+`-dev` suffix. Documentation-only changes need no source version change.
+
+For shared packages before 1.0, compatible improvements use patch versions;
+an incompatible public API change advances the minor version. At 1.0 and
+above, ordinary SemVer major, minor and patch conventions apply. A first-party
+path dependency specifies the compatible Cargo caret range with the minimum
+version providing the required API:
+
+| Requirement | Compatible versions | Next incompatible boundary |
+| --- | --- | --- |
+| `^0.5.0` | `>=0.5.0, <0.6.0` | `0.6.0` |
+| `^0.1.0` | `>=0.1.0, <0.2.0` | `0.2.0` |
+| `^1.2.0` | `>=1.2.0, <2.0.0` | `2.0.0` |
+
+For `0.0.x`, Cargo treats a patch advance as a compatibility boundary.
+Maintain each lockfile and the central revision map to reproduce the exact
+integration checkpoint. A compatible library update may require refreshing
+consumer lockfiles and rebuilding linked binaries, not changing their own
+source versions or manifest requirements. A breaking API change requires a
+coordinated consumer migration and verification. Keep unrelated external
+dependency versions unchanged in a versioning-only pass.
+
+Source versions and build snapshot identifiers are distinct. The
+[Arch package workflow](arch-packages.md) records exact source closures and
+maintains its existing snapshot version order; publishing or installing
+packages is a separate operation.
+
 ## Review checklist
 
 - Can a human reproduce this from public inputs and one test?

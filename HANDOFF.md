@@ -13,6 +13,8 @@
 - [bd-skills](docs/bd-intelligence/skills.md) supplies shared task and foundation
   skills, including focused Rust implementation and public API conventions.
   All repository entry points route through the shared AGENTS.md.
+- Applications and libraries have independent plain versions, compatible path
+  dependency requirements and locked integration revisions. See [versioning](docs/operations/style.md#independent-versioning).
 - [revisions.toml](revisions.toml) records the commit of all 44 sibling
   repositories that belong together.
 - `bdctl` tells people and AIs what is live, what the desktop is doing and how
