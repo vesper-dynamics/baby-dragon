@@ -12,7 +12,8 @@
   [terminal framework](docs/bd-terminal/overview.md).
 - [bd-skills](docs/bd-intelligence/skills.md) supplies shared task and foundation
   skills, including focused Rust implementation and public API conventions.
-  All repository entry points route through the shared AGENTS.md.
+  All repository entry points route through the shared AGENTS.md. The guide
+  provides exact owner routes, ranked document discovery and reverse dependencies.
 - Applications and libraries have independent plain versions, compatible path
   dependency requirements and locked integration revisions. See [versioning](docs/operations/style.md#independent-versioning).
 - [revisions.toml](revisions.toml) records the commit of all 44 sibling
@@ -25,7 +26,7 @@
 
 - Codex, Claude Desktop and Antigravity have bd-skills configured; the
   configured commands pass MCP discovery and retrieval. Client-session discovery
-  remains to be verified.
+  remains to be verified for Codex and Antigravity; Claude has retrieved skills.
 - No Bluetooth pairing. No screen lock until `swaylock` is installed, and it is opt-in.
 - `bdctl` is proven in nested sessions, not yet on the real console.
 - One monitor only. Hotplug, suspend and resume are untested.

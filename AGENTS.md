@@ -12,8 +12,9 @@ Shared working practices live in [bd-skills](../bd-skills/README.md).
 2. If MCP is unavailable, use the local collection at `../bd-skills/skills/`.
    Each named directory contains its `SKILL.md`. Read `bd-development-workflow`
    and the relevant task or foundations, not the entire collection.
-3. Find the source owner with `./scripts/guide --find TERM` and consult its
-   AGENTS.md, HANDOFF.md and relevant [design](docs/design.md).
+3. Use `./scripts/guide NAME` to locate a known owner, or `--find TERM` for
+   an unknown subject. Follow the returned source and design routes. For a
+   shared change, `--consumers NAME` locates affected repositories.
 
 The skills describe the current development direction. Existing code and older
 patterns are context, not a reason to expand the agreed task.

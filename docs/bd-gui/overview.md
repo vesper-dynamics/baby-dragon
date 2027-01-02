@@ -1,21 +1,39 @@
 # bd-gui — shared native GUI framework
 
-`bd-gui` is the sole graphical interface gateway for native Baby Dragon applications and desktop surfaces. It owns the pinned GPUI and `gpui_platform` (0.3.0) foundation and is organized into six areas: `runtime` (application and window lifecycle, rendering, platform surfaces), `primitives` (layout, drawing, text, images, input, focus), `components` (reusable controls, fields, lists, menus, icons, widgets), `surfaces` (window chrome, `WorkSurface`, `Island`, overlays, temporary presence), `motion` (shared animation and retargeting), and `appearance` (semantic styling and inherited `bd-theme` appearance). Applications compose their own interfaces through `bd-gui` without depending on GPUI directly. Each item has one name, available from the crate root or its area; constructors that can fail are `try_new` with a typed error, and settings use `with_*`. Document state and action authority remain in the application or the shared domain crate, not in a widget. See [desktop](../bd-desktop/overview.md), [shared UX](../bd-ux/overview.md), [architecture](../architecture.md) and [individual app designs](../bd-apps/overview.md).
+`bd-gui` is the sole graphical interface gateway for native Baby Dragon applications and desktop surfaces. GPUI and its platform integration are internal to the framework. Applications compose their own interfaces through `bd-gui` without depending on GPUI directly. Public interfaces follow the shared API language. Document state and action authority remain in the application or the shared domain crate, not in a widget. See [desktop](../bd-desktop/overview.md), [shared UX](../bd-ux/overview.md), [architecture](../architecture.md) and [individual app designs](../bd-apps/overview.md).
 
 ## What the crate supplies
 
-- Application and window lifecycle (`RuntimeApp`, `ShutdownPolicy`, `AppWindowSpec` builders, `open_window`, `open_window_with_guard`, `install_close_guard`, `spawn_and_activate`, `is_client_decorated`), validated window identity, logical sizing and negotiated native/client decorations; explicit background, full-span panel, centered dock, passive notification/edge overlay, detached popover and launcher surfaces with validated `LayerMargins` and `LayerKeyboard`, display queries (`DisplayInfo`, `window_display`, `observe_display_changes`), and native surface lifecycle/handoff helpers (`dismiss_surface`, `toggle_surface`, `set_pass_through`, `set_input_bounds`, `after_painted`). Native popups request a grab and have an in-window fallback if unavailable.
-- Automatic semantic appearance inheritance from `bd-theme` (`start_theme_sync` inherits `Theme::PRODUCT_DEFAULT` when no saved user preference exists, with `start_theme_sync_with_preview` reserved for preview surfaces): fifteen dark and light desktop palettes (Dragon, Dark, Light, Vesper, Obsidian, Dawn, Aurora, Ember, Matrix, Ocean, Forest, Rose, Solar, Arctic and Midnight), `SurfaceRole` hierarchy (`Canvas`, `Content`, `Raised`, `Selected`, `Overlay`), scaled `TextRole` typography, `Space`/`Density` proportions, `Shape`/`BorderRole`/`Elevation` depth, and consistent `ButtonVariant`/`InteractionState` styling (resting, hover, pressed, selected, coexisting focus ring, disabled). Explicitly saved settings and appearance bundles are shared live across participating open apps; no file is written merely by starting an app.
-- Shared composition primitives (`bd_gui::primitives`): curated GPUI composition exports (`ui` and `prelude`), overflow-safe adaptable layout (`region`, `clipped`, `SizeClass`, `split_proportion`), custom canvas/icon/image drawing (`paint_rounded_rect`, `paint_rule`, `icon_glyph`, `graphic_image`), keyboard/pointer/wheel direct manipulation (`DragThreshold`, `LinearTrack`, `wheel_step`, key intent helpers), focus continuity and accessibility (`FocusReturn`, `focus_ring`, `focusable_region`, `keyboard_group`), tracked scrolling (`scroll_area`, `ScrollPosition`), and typed local drag-and-drop (`drag`).
-- Shared typed action/command registry, keyboard traversal, shortcuts and availability; menus and callbacks produce intent, and hosts recheck actual authority.
-- Reusable component families (`bd_gui::components`) adaptable to `PresentationMode::{Compact, Detailed}`: actions (`switch_control`, `segmented_control`, `toolbar`, buttons, icons), inputs (`search_bar`, `numeric_input`, `checkbox_row`, `radio_option`, `range_slider`, `color_picker`, `TextField`, `Slider`, `DocumentField`), navigation (`tab_strip`, `breadcrumbs`, `action_palette`, `pagination`, `header_menu`), collections (`tree_row`, `data_table`, `grid_view`, `virtual_list`, `scrollbar`), feedback (`status_indicator`, `tooltip_card`, `alert_banner`, `confirm_dialog`, `ModalScope`, progress/badges), monitoring (`line_graph`, `sparkline`, `radial_gauge`, `bar_gauge`, `bar_chart`, `level_meter`, `live_metric_card`), and production/media (`scrubber`, `time_ruler`, `timeline`, `track_header`, `waveform_view`, `thumbnail_strip`, `precision_knob`, `media_controls`). Components accept data and emit intent; domain engines retain authority.
-- Virtualized lists and trees, scrollbars, split panes, menus, dialogs, typed drag proposals, draft settings, modal focus isolation and restoration.
-- Shared motion (`bd_gui::motion`): interruptible `MotionValue` retargeting, `MotionKind`/`MotionPolicy` (reduced motion and keyboard-immediate), `FeedbackMotion`, `MotionPoint`/`MotionSize`/`MotionRect`, `SurfaceTransform` (coordinating bounds, opacity, clipping and native input regions from one sample), `ContextChrome`, and `request_frame_if_moving` with zero idle frames after settle.
-- Complete reusable surfaces (`bd_gui::surfaces`): `AppHeader` (unified left actions/expanding menu, middle context that yields when space is short + drag space, right contextual actions then window controls), `WorkSurface` and `SplitWorkspace` (optional collapsible leading sidebar and trailing inspector, optional smooth split primary sheet, resizable edges), `Island` and `control_island`, `AnchoredPopover`, `PopupMenu` and `select_field` attached to their trigger or the pointer, `SideSheet` (all with interruptible motion and `FocusReturn`), `ImmersiveSurface` (auto-receding header/controls with fullscreen support), `chrome`, `overlay`, and `presence`.
-- Continuous work surfaces animate the arrangement of persistent content and contextual regions using shared motion. The initial surface supports a collapsible leading or trailing side region with a stable edge toggle; the graphical showcase demonstrates this behavior.
-- Contextual islands share the compact, expanded and dismissed presentation lifecycle. Anchored geometry expands into the same surface from the leading, center or trailing edge, keeping the compact controls stationary while the corner shape transforms. Activity state remains with its owner. The activity island reference demonstrates reversible expansion, independent work controls and retained draft content.
-- Native text fields, Unicode selection, caret, clipboard, UTF-16 composition, and bd-editor-backed multiline document fields for bd-edit and bd-chat. Document widgets do not perform file I/O.
-- Keyboard/accessibility semantics: focus stops, accessible text runs and modal titles. Real screen-reader, mixed-direction and physical IME behavior remains an acceptance test.
+| Area | Design responsibility |
+| --- | --- |
+| Runtime | Application and window lifecycle, native identity, decoration, display and platform surfaces; negotiated popups and safe handoff. |
+| Primitives | Layout, drawing, text, focus and input; adaptable geometry, tracked scrolling and typed local drag. |
+| Components | Shared controls, fields, menus, commands, collections, feedback, monitoring and production/media widgets. Components accept data and emit intent. |
+| Surfaces | Continuous work surfaces, contextual islands, header menus, sheets, split regions, popovers and immersive controls. |
+| Motion | Retargetable transitions and coordinated geometry, opacity, clipping and input regions; honour reduced motion and idle when settled. |
+| Appearance | Inherited semantic roles, typography, density, shape, elevation and interaction states. |
+
+The ordinary appearance follows the saved shared preference and defaults to Dragon. Fifteen dark and light palettes belong to bd-theme; explicit theme previews are reserved for surfaces that preview appearance. Starting an application does not write settings.
+
+A continuous work surface preserves the work while its regions rearrange.
+Use optional collapsible leading navigation and trailing inspectors, with a
+stable edge toggle, and resizable split views when the work benefits from
+two concurrent views. Islands reveal contextual controls through reversible
+expansion, keeping compact controls anchored and preserving their activity
+state. Immersive content can recede its chrome without losing access to controls.
+
+Shared controls support keyboard and pointer interaction, wheel adjustment,
+consistent hover, pressed, selection and focus states, synchronized scrolling
+and virtualization for large collections. Dialogs preserve the visible work
+behind them, isolate focus and restore it upon dismissal. Document editing
+uses bd-editor-backed state rather than performing file I/O in a widget.
+Accessibility, focus continuity and visual alignment are part of each shared
+component's contract.
+
+For implemented names, signatures and examples, use the owning
+[foundation contract](https://github.com/vesper-dynamics/bd-gui/blob/main/docs/foundation.md)
+(`bd-gui/docs/foundation.md` in the checkout) and the public areas in
+`bd-gui/src/lib.rs`.
 
 Keep display output, compositor input, app launch, networking, IPC, authentication and file mutations in separate owning projects. A GUI action is never an authorization by itself.
 
@@ -30,5 +48,3 @@ Applications with several named menu groups use a reusable expandable header reg
 ## Checks
 
 Run `./scripts/check` from bd-gui. The native/headless gallery verifies painting, typing, tab traversal, disabled actions, Unicode preedit and commit, document undo, million-row virtualization, modal focus restoration and typed drop rejection. Private compositor tests exercise real rendering and theme synchronization. Real physical input/drag, external file drops, accessibility and mixed-DPI work still needs testing.
-
-Source: [foundation contract](https://github.com/vesper-dynamics/bd-gui/blob/main/docs/foundation.md), [bd-gui](https://github.com/vesper-dynamics/bd-gui), and owning app HANDOFF.md files.

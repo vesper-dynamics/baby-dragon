@@ -18,11 +18,17 @@ separate copies of the guidance. Discovery returns compact names, descriptions
 and categories; retrieval returns the selected skill content. Related skills can
 be retrieved together as the current task needs them.
 
+The [project guide](../../scripts/guide) complements the catalogue: exact owner
+routes identify the relevant documents and source; ranked subject search and
+dependency/consumer lookup scope larger work. Neither tool loads the entire
+project into an agent’s context.
+
 Development foundations describe shared engineering, Rust implementation, API
 design, components, experience,
 repository organization, documentation, verification and data integrity. Task
 skills compose the appropriate foundations for design, building, redesign,
-modification, shared component work, suite changes and investigation. The skills
+modification, shared component construction and modification, suite changes and
+investigation. The skills
 provide common direction while leaving task-specific decisions with the
 participants.
 

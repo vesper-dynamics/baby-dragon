@@ -26,7 +26,10 @@ This fits the broader [intelligence architecture](bd-intelligence/overview.md): 
 
 Documentation provides a useful representation of the current system for people and AI. The overall design communicates purpose and relationships. Subject documents describe individual areas. Repository guidance helps a contributor find the relevant code and understand local concerns. Implementation and verification evidence belong near the source.
 
-The repository map routes work directly to the relevant design and source owner. A handoff describes what is true now, what is broken or untested, and useful next work; Git already preserves its evolution. Shared guidance has one home, and local guidance adds only what is particular to that component. A version map makes the relationships between independently developed repositories intelligible. Keeping documents current and concise is more valuable than accumulating transcripts, stale directions or copies of the same information.
+The project guide is the navigation counterpart to bd-skills: one locates the
+relevant source owner, design and dependency relationships; the other supplies
+the practices needed for the task. Together they let an agent start with a
+small context and expand it deliberately as work requires. A handoff describes what is true now, what is broken or untested, and useful next work; Git already preserves its evolution. Shared guidance has one home, and local guidance adds only what is particular to that component. A version map makes the relationships between independently developed repositories intelligible. Keeping documents current and concise is more valuable than accumulating transcripts, stale directions or copies of the same information.
 
 ## Rapid evolution with continuity
 

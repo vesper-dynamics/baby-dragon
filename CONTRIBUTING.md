@@ -8,7 +8,8 @@ The [development philosophy](docs/development-philosophy.md) applies across the
 project family. [bd-skills](docs/bd-intelligence/skills.md) supplies the shared
 working practices and task workflows. Ask for the appropriate task skill, then
 describe the behavior to build or change. The [agent entry point](AGENTS.md)
-explains discovery and local access.
+explains discovery and local access. Use the project guide to find the owning
+source and documentation, not to load the entire suite.
 
 ## Interface review
 
@@ -19,7 +20,10 @@ provides concrete review context. For screenshot updates, see the
 
 ## Narrow checkout
 
-`./scripts/guide --deps bd-process` prints the manifests needed in this layout, dependencies first. Full validation requires all siblings. The utility can be built without Weft, and Weft needs neither the utility nor its CLI framework. The development crates resolve their Baby Dragon dependencies through sibling checkouts.
+`./scripts/guide --deps bd-process` prints the checkout set, dependencies first.
+`./scripts/guide --consumers bd-gui` lists direct and indirect consumers from
+tracked Cargo manifests (including optional, test and platform dependencies).
+It requires the full sibling checkout and does not infer runtime/IPC consumers. Full validation requires all siblings. The utility can be built without Weft, and Weft needs neither the utility nor its CLI framework. The development crates resolve their Baby Dragon dependencies through sibling checkouts.
 
 ```sh
 ./scripts/guide --find receipt

@@ -290,7 +290,7 @@ Open bd-chat for conversation, bd-edit for text and Markdown, or bd-vcs for repo
 
 ## Find one place to start
 
-The [documentation](docs/design.md) contains the design by subject. The guide finds the relevant documents and source owners without loading their contents into the conversation. Run it with Python 3.11 or later:
+The [documentation](docs/design.md) contains the design by subject. Together with [bd-skills](docs/bd-intelligence/skills.md), the project guide is the development entry point for people and AI. It returns concise routes instead of full documents; known owner names resolve directly. Run it with Python 3.11 or later:
 
 ```sh
 ./scripts/guide
@@ -298,6 +298,7 @@ The [documentation](docs/design.md) contains the design by subject. The guide fi
 ./scripts/guide bd-editor
 ./scripts/guide --find applications
 ./scripts/guide --deps weft
+./scripts/guide --consumers bd-gui
 ./scripts/guide --check
 ```
 

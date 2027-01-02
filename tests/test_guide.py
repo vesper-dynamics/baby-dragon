@@ -138,3 +138,29 @@ class Guide(unittest.TestCase):
 
     def test_search_terms_are_literal(self):
         self.assertEqual(subprocess.check_output([GUIDE, "--find", "^.*$"]), b"")
+
+    def test_exact_owner_search_is_a_route(self):
+        self.assertEqual(subprocess.check_output([GUIDE, "--find", "bd-gui"]),
+                         subprocess.check_output([GUIDE, "bd-gui"]))
+
+    def test_consumer_lookup_includes_workspace_members_and_indirect_users(self):
+        graph = load_guide()
+        direct, indirect = graph.consumers("bd-gui")
+        self.assertTrue({"bd-player", "bd-mp3diags", "bd-terminal-view", "bd-ember",
+                         "bd-viewer", "vesper-setup"} <= set(direct))
+        self.assertNotIn("bd-gui", direct + indirect)
+        self.assertNotIn("bd-process", direct + indirect)
+        direct, indirect = graph.consumers("bd-terminal")
+        self.assertIn("bd-skills", direct)
+        self.assertIn("bd-monitor", indirect)
+
+    def test_headings_rank_before_body_mentions(self):
+        guide = load_guide()
+        with tempfile.TemporaryDirectory() as temp:
+            guide.HOME = guide.DOCS = Path(temp)
+            (guide.DOCS / "a.md").write_text("# A\n\nUse focus here.\n")
+            (guide.DOCS / "b.md").write_text("# B\n\n## Focus return\n")
+            (guide.DOCS / "c.md").write_text("# Focus\n")
+            rows = list(guide.documents("focus"))
+            self.assertEqual([row.split()[0] for row in rows], ["c.md", "b.md", "a.md"])
+            self.assertIn("Focus return", rows[1])

@@ -79,16 +79,85 @@ def route(name):
 
 
 def documents(term=""):
-    """Find the owning documents, returning paths and titles rather than bodies."""
+    """Rank owning paths, titles and headings before incidental body mentions."""
     needle = term.casefold()
+    matches = []
     for path in sorted(DOCS.rglob("*.md")):
         if path.resolve() != path:
             raise ValueError(f"redirected document: {path}")
         body = path.read_text(encoding="utf-8")
         relative = path.relative_to(HOME)
-        if needle in (str(relative) + " " + body).casefold():
-            title = body.splitlines()[0].lstrip("# ")
-            yield f"{relative}  {title}"
+        title = body.splitlines()[0].lstrip("# ")
+        headings = re.findall(r"^#{2,6} (.+)$", body, re.M)
+        heading = next((h for h in headings if needle in h.casefold()), "")
+        if not needle or needle in str(relative).casefold() or needle in title.casefold():
+            priority = 0
+        elif heading:
+            priority = 1
+        elif needle in body.casefold():
+            priority = 2
+        else:
+            continue
+        label = f"{relative}  {title}"
+        if needle and priority == 1:
+            label += f" — {heading}"
+        matches.append((priority, label))
+    yield from (label for _, label in sorted(matches))
+
+
+def declared_dependencies():
+    """Collect declared sibling path dependencies from tracked Cargo manifests."""
+    graph = {}
+    for name in ALL_PROJECTS:
+        repo = ROOT / name
+        if repo.resolve() != repo or not repo.is_dir():
+            raise ValueError(f"missing or redirected checkout: {name}")
+        manifests = subprocess.check_output(
+            ["git", "-C", str(repo), "ls-files", "-z", "--", "Cargo.toml", "*/Cargo.toml"]
+        ).decode().split("\0")
+        paths = [repo / path for path in manifests if path]
+        if repo / "Cargo.toml" not in paths:
+            raise ValueError(f"missing tracked manifest: {name}")
+        for path in paths:
+            if path.resolve() != path or not path.is_file():
+                raise ValueError(f"missing or redirected manifest: {path}")
+        def read(path):
+            with path.open("rb") as stream:
+                return tomllib.load(stream)
+        workspace = read(repo / "Cargo.toml").get("workspace", {}).get("dependencies", {})
+        owners = set()
+        for path in paths:
+            data = read(path)
+            tables = [data, *data.get("target", {}).values()]
+            for table in tables:
+                for kind in ("dependencies", "dev-dependencies", "build-dependencies"):
+                    for dep, spec in table.get(kind, {}).items():
+                        if not isinstance(spec, dict):
+                            continue
+                        base = path.parent
+                        if spec.get("workspace"):
+                            spec = workspace.get(dep, {})
+                            base = repo
+                        if not isinstance(spec, dict) or "path" not in spec:
+                            continue
+                        target = (base / spec["path"]).resolve()
+                        if target.parent == ROOT and target.name in ALL_PROJECTS and target.name != name:
+                            owners.add(target.name)
+        graph[name] = owners
+    return graph
+
+
+def consumers(name):
+    """Separate immediate consumers from repositories affected indirectly."""
+    graph = declared_dependencies()
+    direct = {repo for repo, deps in graph.items() if name in deps}
+    affected = set(direct)
+    while True:
+        related = {repo for repo, deps in graph.items() if deps & affected} - {name}
+        if related <= affected:
+            break
+        affected.update(related)
+    return sorted(direct), sorted(affected - direct)
 
 
 def dependencies(name, active=()):
@@ -201,7 +270,9 @@ def main():
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("name", nargs="?", choices=ALL_PROJECTS)
     mode.add_argument("--find", metavar="TEXT")
-    mode.add_argument("--deps", choices=(*PROJECTS, *REFERENCE_REVISIONS))
+    mode.add_argument("--deps", choices=ALL_PROJECTS)
+    mode.add_argument("--consumers", choices=ALL_PROJECTS,
+                      help="direct and indirect sibling consumers from tracked Cargo manifests")
     mode.add_argument("--projects", action="store_true", help="all projects in dependency order")
     mode.add_argument("--check", action="store_true")
     mode.add_argument("--revisions", action="store_true")
@@ -218,8 +289,12 @@ def main():
         print(*ordered, sep="\n")
     elif args.deps:
         print(*dependencies(args.deps), sep="\n")
-    elif args.name:
-        print(route(args.name), end="")
+    elif args.consumers:
+        direct, indirect = consumers(args.consumers)
+        for label, names in (("Direct", direct), ("Indirect", indirect)):
+            print(f"{label}: {', '.join(names) or 'none'}")
+    elif args.name or (args.find and args.find.casefold() in ALL_PROJECTS):
+        print(route(args.name or args.find.casefold()), end="")
     else:
         for name in ALL_PROJECTS:
             if not args.find or args.find.casefold() in name.casefold():
