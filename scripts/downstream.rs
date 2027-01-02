@@ -24,16 +24,16 @@ fn main() {
 
     let mut terminal = Virtual::new(40, 6);
     terminal.push(Event::Input(Key::Enter));
-    assert_eq!(terminal.next(0).unwrap(), Event::Input(Key::Enter));
+    assert_eq!(terminal.read(std::time::Duration::ZERO).unwrap(), Event::Input(Key::Enter));
     let design = Design::parse("extends = 'paper'")
         .unwrap()
         .resolve(Depth::Ansi16);
     let (width, height) = terminal.size();
-    let mut view = Canvas::styled(width, height, design);
+    let mut view = Canvas::new(width, height, design);
     let body = view.frame(view.area(), Frame::new("Service"));
     view.label(body, "Available", Role::Success);
     terminal
-        .present(view.finish().styled_rows().unwrap())
+        .present(&view.finish().styled_rows().unwrap())
         .unwrap();
     assert!(terminal.frame().iter().any(|row| row.contains("Available")));
 }

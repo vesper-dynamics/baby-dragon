@@ -8,6 +8,8 @@
 - `~/bd-dev` updates live programs as whole, restorable sets. A failed build or
   check changes nothing. See [live updates](docs/operations/development-overlay.md).
 - Synweft split into independent bd-chat and bd-vcs; Markdown preview now lives in bd-edit.
+- Full-screen terminal applications share one event loop in bd-terminal. See the
+  [terminal framework](docs/bd-terminal/overview.md).
 - [bd-skills](docs/bd-intelligence/skills.md) supplies shared task and foundation
   skills, including focused Rust implementation and public API conventions.
   All repository entry points route through the shared AGENTS.md.

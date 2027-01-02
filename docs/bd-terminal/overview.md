@@ -1,10 +1,10 @@
 # bd-terminal — shared terminal framework
 
-The terminal framework has four crates: `bd-terminal`, `bd-ui`, `bd-theme`, and `bd-cli`. [Weft](../bd-apps/weft.md), `bd-process` and `bd-showcase` use the same pieces with their own event loops.
+The terminal framework has four crates: `bd-terminal`, `bd-ui`, `bd-theme`, and `bd-cli`. `bd-process`, `bd-skills`, `bd-showcase` and Spool share its event loop, `bd_terminal::runner`. [Weft](../bd-apps/weft.md) uses the same pieces with its own asynchronous prompt loop.
 
 | Crate | What it owns |
 |---|---|
-| `bd-terminal` | The terminal lease, raw input, decoded events, resize, alternate screen, native graphics placement, and restoration |
+| `bd-terminal` | The terminal lease, raw input, decoded events, resize, the event loop, signals, alternate screen, native graphics placement, and restoration |
 | `bd-ui` | Ratatui cells, layouts, text views, controls, searchable lists, tables, charts, and reusable surfaces |
 | `bd-theme` | Semantic roles, named themes, palette depth, and monochrome cues |
 | `bd-cli` | Command grammar, option validation, completions, help, and structured discovery and output |
@@ -23,7 +23,7 @@ Shared semantic themes include a monochrome terminal fallback; both graphical an
 
 ## Build a terminal app
 
-Use `bd-ui` for a panel, a reusable surface, or a message-driven session. Draw in memory and present through the host. The application chooses what a typed action does. Keep input ownership in a single terminal lease and release it when handing the terminal to another foreground program. Paste is one edit. Renders can reuse unchanged rows.
+Draw with `bd-ui` in memory and run the application with `bd_terminal::runner`, which handles redraws, signals, suspension and handoff. The application chooses what a typed action does. Keep input ownership in a single terminal lease and release it when handing the terminal to another foreground program. Paste is one edit. Renders can reuse unchanged rows.
 
 Weft has a native placement for direct Kwi, a retained viewport path for a verified tmux pane, and text or alternate-screen paths for other connections. The terminal crate owns placement and cleanup, the UI crate can build the surface, and Weft decides presentation for the current session.
 
