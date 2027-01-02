@@ -24,6 +24,9 @@
 
 ## Broken or untested
 
+- The full Split smoke times out on terminal launch/focus from Settings; the
+  isolated screenshot galleries and media mini passed.
+
 - Codex, Claude Desktop and Antigravity have bd-skills configured; the
   configured commands pass MCP discovery and retrieval. Client-session discovery
   remains to be verified for Codex and Antigravity; Claude has retrieved skills.

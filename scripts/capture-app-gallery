@@ -25,7 +25,7 @@ logs=$2
 tmp=$(mktemp -d /tmp/bd-daily-driver-smoke.XXXXXX)
 mkdir -p "$tmp"/{home,run,config/baby-dragon,cache,data}
 chmod 700 "$tmp/run"
-printf '{"theme":"dark"}\n' > "$tmp/config/baby-dragon/settings.json"
+printf '{"theme":"dragon"}\n' > "$tmp/config/baby-dragon/settings.json"
 env -i PATH=/usr/bin:/bin USER=fixture HOME="$tmp/home" XDG_RUNTIME_DIR="$tmp/run" \
     XDG_CONFIG_HOME="$tmp/config" XDG_CACHE_HOME="$tmp/cache" XDG_DATA_HOME="$tmp/data" \
     DBUS_SYSTEM_BUS_ADDRESS="unix:path=$tmp/no-system-bus" LIBGL_ALWAYS_SOFTWARE=1 \

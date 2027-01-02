@@ -13,7 +13,7 @@ Use the complete environment or build with individual components. Each applicati
 <!-- desktop-hero:start -->
 <a href="https://github.com/vesper-dynamics/bd-desktop"><img src="assets/screenshots/desktop.png" width="960" alt="Actual nested Baby Dragon Split desktop: four quiet regions and the Apps grid with bottom input."></a>
 
-<sub>Real nested desktop capture · Material Dark · Split preview · Vesper Dusk wallpaper</sub>
+<sub>Real nested desktop capture · Dragon appearance · Split preview · built-in wallpaper</sub>
 <!-- desktop-hero:end -->
 
 **Development preview · Linux · [MIT](LICENSE)**
@@ -40,7 +40,7 @@ Real shell surfaces, anchored to the controls that opened them.
 <tr>
 <td width="50%" valign="top">
 <img src="assets/screenshots/shell-split-apps-light.png" width="420" alt="Light mode"><br>
-<strong>Light mode</strong><br>The same Split palette in Material Light.
+<strong>Light mode</strong><br>The Split arrangement in Material Light.
 </td>
 <td width="50%" valign="top">
 <img src="assets/screenshots/shell-split-media.png" width="420" alt="Interactive media"><br>
@@ -85,7 +85,7 @@ Real shell surfaces, anchored to the controls that opened them.
 ## Applications
 
 <!-- application-gallery:start -->
-Real screenshots of the running applications, using disposable example data.
+Real screenshots of the running applications and reference frameworks, using disposable example data.
 <table>
 <tr>
 <td width="50%" valign="top">
@@ -101,8 +101,8 @@ Folder-first file management with built-in archives.
 </tr>
 <tr>
 <td width="50%" valign="top">
-<a href="https://github.com/vesper-dynamics/bd-edit"><img src="assets/screenshots/bd-edit.png" width="420" alt="Vesper Edit running with example data"></a><br>
-<strong><a href="https://github.com/vesper-dynamics/bd-edit">Vesper Edit</a></strong><br>
+<a href="https://github.com/vesper-dynamics/bd-edit"><img src="assets/screenshots/bd-edit.png" width="420" alt="Edit running with example data"></a><br>
+<strong><a href="https://github.com/vesper-dynamics/bd-edit">Edit</a></strong><br>
 Native text, code and Markdown editing.
 </td>
 <td width="50%" valign="top">
@@ -185,11 +185,15 @@ Live process inspection and structured output.
 </tr>
 <tr>
 <td width="50%" valign="top">
-<a href="https://github.com/vesper-dynamics/bd-showcase"><img src="assets/screenshots/bd-showcase.png" width="420" alt="Showcase running with example data"></a><br>
-<strong><a href="https://github.com/vesper-dynamics/bd-showcase">Showcase</a></strong><br>
-Explore reusable native desktop and terminal controls.
+<a href="https://github.com/vesper-dynamics/bd-showcase"><img src="assets/screenshots/bd-showcase.png" width="420" alt="Terminal showcase running with example data"></a><br>
+<strong><a href="https://github.com/vesper-dynamics/bd-showcase">Terminal showcase</a></strong><br>
+Explore reusable terminal controls and synthetic charts.
 </td>
-<td width="50%" valign="top"><strong>Build your own</strong><br><a href="#interface-frameworks">Explore the shared frameworks</a> and create another native Baby Dragon application.</td>
+<td width="50%" valign="top">
+<a href="https://github.com/vesper-dynamics/bd-gui"><img src="assets/screenshots/bd-gui.png" width="420" alt="Graphical framework running with example data"></a><br>
+<strong><a href="https://github.com/vesper-dynamics/bd-gui">Graphical framework</a></strong><br>
+Native surface, telemetry, input and component reference galleries.
+</td>
 </tr>
 </table>
 

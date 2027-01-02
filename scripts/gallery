@@ -22,7 +22,7 @@ MAX_THUMB = 2 * 1024 * 1024
 HERO = ("bd-desktop", "assets/screenshots/split-apps.png", "Baby Dragon desktop",
         "Actual nested Baby Dragon Split desktop: four quiet regions and the Apps grid with bottom input.")
 SHELL_DETAILS = (
-    ("split-apps-light.png", "Light mode", "The same Split palette in Material Light."),
+    ("split-apps-light.png", "Light mode", "The Split arrangement in Material Light."),
     ("split-media.png", "Interactive media", "The active media mini appears beside the centred app dock."),
     ("split-search.png", "Search", "The palette shrinks to matching apps above the input."),
     ("split-notice.png", "Information island", "The clock briefly expands for a notification."),
@@ -34,7 +34,7 @@ SHELL_DETAILS = (
 APPS = (
     ("bd-ember", "Ember", "Native GPU-rendered terminal emulator backed by libghostty-vt."),
     ("bd-files", "Baby Dragon Files", "Folder-first file management with built-in archives."),
-    ("bd-edit", "Vesper Edit", "Native text, code and Markdown editing."),
+    ("bd-edit", "Edit", "Native text, code and Markdown editing."),
     ("bd-player", "Baby Dragon Player", "Your music, folders and queues, with contextual search and floating playback islands."),
     ("bd-convert", "Baby Dragon Convert", "Convert albums to LAME MP3 V0 with tags and artwork."),
     ("bd-video", "Baby Dragon Video", "Picture-first local video with controls that disappear while watching."),
@@ -48,7 +48,8 @@ APPS = (
     ("spool", "Spool", "Terminal Git with inline diffs."),
     ("bd-fetch", "bd-fetch", "Fast Linux hardware and system summaries."),
     ("bd-process", "bd-process", "Live process inspection and structured output."),
-    ("bd-showcase", "Showcase", "Explore reusable native desktop and terminal controls."),
+    ("bd-showcase", "Terminal showcase", "Explore reusable terminal controls and synthetic charts."),
+    ("bd-gui", "Graphical framework", "Native surface, telemetry, input and component reference galleries."),
 )
 
 
@@ -87,7 +88,7 @@ def source(repo, commit, path):
 
 def app_cards(items):
     lines = [
-        "Real screenshots of the running applications, using disposable example data.",
+        "Real screenshots of the running applications and reference frameworks, using disposable example data.",
         "<table>",
     ]
     for index in range(0, len(items), 2):
@@ -117,7 +118,7 @@ def hero_markdown(item):
     return (
         f'<a href="https://github.com/vesper-dynamics/{item["repo"]}">'
         f'<img src="assets/screenshots/{item["output"]}" width="960" alt="{item["caption"]}"></a>\n\n'
-        '<sub>Real nested desktop capture · Material Dark · Split preview · Vesper Dusk wallpaper</sub>'
+        '<sub>Real nested desktop capture · Dragon appearance · Split preview · built-in wallpaper</sub>'
     )
 
 
@@ -170,13 +171,13 @@ def render_credits(records):
     for row in records:
         link = f"https://github.com/vesper-dynamics/{row['repo']}/blob/{row['commit']}/{row['source']}"
         lines.append(f"| {row['title']} | [PNG]({link}) | [PNG](../../assets/screenshots/{row['output']}) |")
-    lines += ["", "The dark and light shell previews use the selectable Split presentation.",
-              "Native app captures use the shared dark appearance in a single private",
+    lines += ["", "The Dragon and Light shell previews use the selectable Split presentation.",
+              "Native app and framework captures use the shared Dragon appearance in a private",
               "virtual output, with synthetic folders, documents and silent media.",
-              "The terminal captures retain their own verified terminal identities.",
+              "The terminal captures also use Dragon, with disposable data.",
               "", "Capture updated native surfaces from sibling checkouts:", "",
-              "```sh", "(cd ../bd-desktop && ./scripts/daily-driver-smoke --split)",
-              "(cd ../bd-desktop && ./scripts/daily-driver-smoke --split-light)",
+              "```sh", "(cd ../bd-desktop && ./scripts/daily-driver-smoke --split-capture)",
+              "(cd ../bd-desktop && ./scripts/daily-driver-smoke --split-capture-light)",
               "./scripts/capture-app-gallery", "(cd ../bd-ember && ./scripts/visual-smoke)", "```", "",
               "Inspect the resulting real frames before copying them into their owners",
               "and committing. Maintain the gallery after a reviewed screenshot update:", "",
