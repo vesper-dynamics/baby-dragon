@@ -2,9 +2,11 @@
 
 <img align="right" src="assets/repo-mark.svg" width="96" height="96" alt="Baby Dragon flame">
 
-**A desktop that gets out of your way.**
+**One environment, from the desktop to the terminal.**
 
-Baby Dragon is an AI-native Linux desktop and application suite built primarily in Rust. It provides a content-first environment with a configurable HUD, focused native applications and intelligence integrated throughout. Ordinary tools remain usable without a model or an account. It is the native desktop for Vesper Linux and can run on other Linux distributions.
+Baby Dragon is an AI-native Linux computing environment for graphical and terminal work. A content-first desktop, native applications, interactive terminal tools and command-line utilities share an interaction language, appearance and domain libraries. Intelligence is designed into the environment; ordinary tools remain usable without a model or an account.
+
+Use the complete environment or build with individual components. Each application and library is independently developed and versioned. A terminal application can use the terminal framework without the graphical framework, desktop shell or compositor; graphical applications can run on other Linux desktops. Integration does not require installing the entire suite.
 
 [Explore the apps](#applications) · [Try the desktop](#desktop-foundations) · [UX design direction](docs/bd-ux/overview.md) · [Contribute](CONTRIBUTING.md) · [Current checkpoint](HANDOFF.md) · [Roadmap](ROADMAP.md) · [Design documentation](docs/design.md)
 
@@ -14,20 +16,21 @@ Baby Dragon is an AI-native Linux desktop and application suite built primarily 
 <sub>Real nested desktop capture · Material Dark · Split preview · Vesper Dusk wallpaper</sub>
 <!-- desktop-hero:end -->
 
-**Development preview · Linux · Rust / Wayland / GPUI · [MIT](LICENSE)**
+**Development preview · Linux · [MIT](LICENSE)**
 
-The real nested desktop is runnable today. Native hardware and login remain
-experimental; Vesper Linux is not yet a verified daily-driver distribution.
+The nested desktop and standalone applications are runnable today. The
+native desktop runs on the development workstation; broader hardware support
+and login integration remain experimental.
 You can try the nested shell without replacing your current desktop or
 installing a login session.
 
-## One experience, from the bar to every app
+## One experience, across desktop and terminal
 
 > The computer should feel like a place where you do things, not a machine you have to operate. The interface stays out of the way, while everything you need remains within reach.
 
 - **One continuous surface.** Content stays central; related controls and islands emerge when useful and recede when attention returns to the work.
 - **A configurable HUD.** Spaces, information, system controls, the app dock and activity islands share a coherent visual language while adapting to the person and task.
-- **Consistent native design.** GPU-accelerated apps share controls, motion, icons and semantic themes. Dragon is the default black and blood-red appearance.
+- **Consistent design.** Native windows share controls, motion, icons and semantic themes; terminal tools share responsive interaction, rendering and the same appearance. Dragon is the default black and blood-red theme.
 
 See the [UX design](docs/bd-ux/overview.md) for the complete experience.
 
@@ -195,13 +198,12 @@ Explore reusable native desktop and terminal controls.
 
 ## Installer development
 
-Two separate tools are being developed for Vesper Linux. The
+Two separate installation tools are in development. The
 [app suite installer (vesper-setup)](https://github.com/vesper-dynamics/vesper-setup)
 reviews a user-local selection of apps and artwork without root.
 [The OS installer (bd-installer)](https://github.com/vesper-dynamics/bd-installer)
 has reviewed full-disk and sibling Btrfs plans, restricted to disposable
-virtual fixtures during development. Neither is a recommendation to
-install Vesper Linux on physical hardware. See [installer boundaries and VM gates](docs/operations/installers.md).
+virtual fixtures during development. The OS installer is not ready for use on physical hardware. See [installer boundaries and VM gates](docs/operations/installers.md).
 
 ## What makes it different?
 
@@ -215,8 +217,8 @@ install Vesper Linux on physical hardware. See [installer boundaries and VM gate
   interfaces, transparent review and reproducible checks. Replace a layout
   policy or add an app without rebuilding the system's design.
 
-Baby Dragon is independent of the Vesper Linux distribution project. The component repositories retain
-their own identities. This repository is the integration map, not a monolith.
+The component repositories retain their own identities and dependency boundaries.
+This repository is the integration map, not a monolith.
 
 ## Designed for AI-led development
 
@@ -260,7 +262,7 @@ Close that window to exit. For the complete staged app suite, read
 | `./scripts/native-desktop --build` then `--run` from a spare text VT | Direct hardware backend compiled; real rendering, input and VT recovery still need physical verification. |
 | [Compositor design](docs/bd-desktop/compositor.md) | Replaceable layout policy, authoritative compositor state and explicit shell actions. |
 | [Day-one desktop plumbing](docs/operations/desktop-plumbing.md) | Protocol scope, private desktop service integration, and security/presentation acceptance gates. |
-| [Vesper Linux live image profile](docs/operations/live-image.md) | Experimental Archiso staging and VM-first boot plan; image build/boot not yet verified. |
+| [Experimental live image profile](docs/operations/live-image.md) | Experimental Archiso staging and VM-first boot plan; image build/boot not yet verified. |
 | [Release-ready archives](docs/operations/release-packages.md) | Independent five-app PKGBUILDs, checksummed development tarballs; no automatic release. |
 | [Arch split packages](docs/operations/arch-packages.md) | Build versioned packages for the native desktop and fourteen standalone apps from pinned commits; no installation required. |
 | [Weft](https://github.com/vesper-dynamics/weft) · [Chat](https://github.com/vesper-dynamics/bd-chat) | Standalone shell and native conversation. |
@@ -277,9 +279,13 @@ Existing player and MP3 Diags mascot artwork stays unchanged. See [visual identi
 
 ## Interface frameworks
 
+Build an independent graphical, terminal or command-line tool using only the
+crates it needs. The shared frameworks do not require the desktop or compositor.
+
 | Build | Start here | Running example |
 | --- | --- | --- |
 | Terminal application | [`bd-ui` framework guide](https://github.com/vesper-dynamics/bd-ui/blob/main/docs/framework.md) for Ratatui layouts, widgets, typed input, and incremental rendering. [`bd-terminal`](https://github.com/vesper-dynamics/bd-terminal) handles terminal I/O and screen lifecycle. | [Spool](https://github.com/vesper-dynamics/spool) for Git and inline diffs. [bd-showcase](https://github.com/vesper-dynamics/bd-showcase) for reusable widgets. |
+| Command-line utility | [`bd-cli`](https://github.com/vesper-dynamics/bd-cli) for command grammar, help and structured discovery. | [bd-fetch](https://github.com/vesper-dynamics/bd-fetch) for system information. |
 | Native graphical application | [`bd-gui` framework guide](https://github.com/vesper-dynamics/bd-gui#build-a-native-application) for GPUI window setup, labeled controls, panel layout, and semantic colors. The framework supplies shared controls and motion; the application owns domain actions and state. | [bd-edit](https://github.com/vesper-dynamics/bd-edit) for native document editing. |
 
 Both frameworks use the visual roles in [`bd-theme`](https://github.com/vesper-dynamics/bd-theme). Native windows share Material Symbols Rounded, shape and density tokens, accessible focus, and header/menu primitives in bd-gui. Follow the [UX contract](docs/bd-ux/overview.md) and [review standard](docs/operations/style.md) before adding app-specific controls. Keep editing, Git, and collaboration logic in their domain crates so a terminal and a graphical app can use the same operations. Spool and bd-vcs both use [`bd-git`](https://github.com/vesper-dynamics/bd-git) for Git and in-place diffs.
