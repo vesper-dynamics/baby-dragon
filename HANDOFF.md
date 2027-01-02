@@ -9,7 +9,8 @@
   check changes nothing. See [live updates](docs/operations/development-overlay.md).
 - Synweft split into independent bd-chat and bd-vcs; Markdown preview now lives in bd-edit.
 - [bd-skills](docs/bd-intelligence/skills.md) supplies shared task and foundation
-  skills. All repository entry points route through the shared AGENTS.md.
+  skills, including focused Rust implementation and public API conventions.
+  All repository entry points route through the shared AGENTS.md.
 - [revisions.toml](revisions.toml) records the commit of all 44 sibling
   repositories that belong together.
 - `bdctl` tells people and AIs what is live, what the desktop is doing and how
